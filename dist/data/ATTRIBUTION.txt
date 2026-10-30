@@ -1,0 +1,17 @@
+Spørgsmålsbanker til Quizklubben
+
+Den store danske quiz
+Original: OpenTriviaQA af uberspot og bidragydere
+https://github.com/uberspot/OpenTriviaQA
+Distribueret som Parquet af kth8/OpenTriviaQA:
+https://huggingface.co/datasets/kth8/OpenTriviaQA
+Licens: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Bearbejdning leveret af brugeren: dansk oversættelse, kilde- og svarreparationer, sammensætning af binære spørgsmål og kontroloplysninger.
+Yderligere tilpasning til denne app: felter omdøbt og normaliseret, kilde-id'er bevaret, kontrolmarkeringer bevaret. Den bearbejdede general.json-bank er under samme CC BY-SA 4.0-licens.
+
+Disney, logik og Companion Guru
+Brugerleverede spørgsmålspakker. Kilder og kvalitetsnoter findes i de medfølgende *-readme.txt-filer. Der er ingen særskilt licenstekst i disse pakker. Ingen officielle TV-spørgsmål angives importeret i logikpakken.
+
+Importkontrollen tester struktur og sammenhæng mellem svarfelter. Den er ikke et uafhængigt faktatjek af alle spørgsmål.
