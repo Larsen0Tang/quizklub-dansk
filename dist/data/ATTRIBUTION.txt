@@ -17,15 +17,11 @@ Brugerleverede spørgsmålspakker. Kilder og kvalitetsnoter findes i de medfølg
 Importkontrollen tester struktur og sammenhæng mellem svarfelter. Den er ikke et uafhængigt faktatjek af alle spørgsmål.
 
 
-PROTOQA / POINTLESS
-8.344 anbefalede poster fra protoqa_dansk_pakke.zip. Oprindeligt ProtoQA af IESL / de oprindelige forfattere.
-Kilde: https://github.com/iesl/protoqa-data
-Artikel: https://arxiv.org/abs/2005.00771
-Kildetræ: c6c5696cd0cc18d990499a431c2923cef8003104
-Licens: Creative Commons Attribution 4.0 International (CC BY 4.0).
-https://creativecommons.org/licenses/by/4.0/
-Original licenstekst: PROTOQA-LICENSE.txt
-Ændringer: dansk oversættelse og redaktion fra brugerens pakke; Quizklub har tilpasset format, ID-præfiks og svarmatch.
-De rapporterede gruppescorer er bevaret som spilpoint. De er ikke procenter eller en dokumenteret undersøgelse af 100 danskere.
-Udeladte poster, spørgsmål uden facit og ubekræftede nulscorer er ikke importeret. Et ukendt svar får 100 efter spillereglen, aldrig automatisk 0.
-Oversættelsen er ikke menneskeligt korrekturlæst post for post. Kildens svargrupper er ikke en udtømmende liste over alle tænkelige gyldige svar.
+POINTLESS / FAKTABANK
+Brugerleveret: pointless_dansk_1000_pakke.zip, suppleret med dokumenterede aliaser fra pointless_dansk_v2_pakke.zip.
+503 komplette spørgsmål med mindst 12 forskellige gyldige svar i det angivne kilde-scope. Ældre v2-spørgsmål og point er ikke blandet ind i den nyere bank.
+Spørgsmål, scope, kilde-id'er, versioner og svar er bevaret; id-præfiks, sætbaserede familier og kompakt entitetsregister er tilføjet.
+Point er redaktionelle estimater, ikke målte procenttal eller en dokumenteret dansk spørgeskemaundersøgelse.
+Quizklub-tilpasning: 17 redaktionelle nulpointssvar i facit med færre end 50 svar giver 1 point; originalværdier og begrundelse er bevaret i data. Øvrige point er uændrede. 104 vurderede nulpointssvar er bevaret fordelt på 60 spørgsmål.
+Kilderne har forskellige vilkår, bl.a. ODbL 1.0, CC BY, CC BY-SA, CC0, Unicode License v3 og BSD-3-Clause. Samlingen er ikke generelt CC0.
+Fuld kildeangivelse, originale licenstekster fra begge pakker og importproveniens: [POINTLESS-SOURCES.txt](POINTLESS-SOURCES.txt).

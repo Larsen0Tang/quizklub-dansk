@@ -9,7 +9,7 @@ const to="const promise=Promise.resolve().then(()=>JSON.parse(document.getElemen
 if(!app.includes(from))throw new Error('Cannot replace data loader');app=app.replace(from,to);
 const manifestLoader="fetch('data/manifest.json').then(r=>{if(!r.ok)throw new Error('Spørgsmålsbanken kunne ikke hentes.');return r.json();})";
 if(!app.includes(manifestLoader))throw new Error('Cannot replace manifest loader');app=app.replace(manifestLoader,`Promise.resolve(${manifest})`);
-const credit='data:text/plain;charset=utf-8,'+encodeURIComponent(fs.readFileSync('dist/data/ATTRIBUTION.txt','utf8'));
+const credit='data:text/plain;charset=utf-8,'+encodeURIComponent(fs.readFileSync('dist/data/ATTRIBUTION.txt','utf8')+'\n\n'+fs.readFileSync('dist/data/POINTLESS-SOURCES.txt','utf8'));
 app=app.replace('href="data/ATTRIBUTION.txt"',`href="${credit}"`);
 // Isolate modules so the standalone build preserves import aliases and local names.
 const bundled=new Set(),chunks=['const __qkModules={};'];

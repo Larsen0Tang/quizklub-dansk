@@ -75,20 +75,28 @@ De visuelle og logiske udfordringer er originale, genereret lokalt og virker ogs
 POINTLESS
 Vælg 1–4 spillere eller hold og 4, 6, 8 eller 12 spørgsmål. Ingen buzzere er nødvendige.
 Alle får samme spørgsmål. Tastaturet går på tur; tryk Jeg er klar, og skriv ét svar.
-Svaret er skjult under indtastningen. Vis kan bruges til at kontrollere stavningen.
-Tryk Enter eller Lås vores svar. Alle svar og scorer afsløres først, når sidste hold har afleveret.
-Genkendte svar får svargruppens score fra pakken. Forkert eller ukendt svar, pas og timeout giver 100.
-Lavest samlet score vinder. Alle bliver i spillet; samme svar giver samme point, og lige scorer giver delt sejr.
+Svaret er synligt under indtastningen. Tryk Enter eller Lås vores svar for straks at se pointene.
+Det valgte svar vises på tavlen og kan ikke bruges igen i runden, heller ikke via synonym eller stavefejl.
+Gyldige svar giver 0–100 estimerede spilpoint. Forkert svar, pas og timeout giver 100.
+Et særligt sjældent nul giver desuden 50 bonuspoint trukket fra totalen. Totalen kan blive negativ.
+Lavest samlet score vinder. Alle bliver i spillet; lige scorer giver delt sejr.
 Startspilleren roterer efter hver runde. En valgfri timer på 20–90 sekunder begynder, når holdet er klar.
 Et uafleveret kladdesvar bliver ikke indsendt automatisk ved timeout.
-Efter afsløringen kan I rette synonymer og stavefejl til en eksisterende svargruppe, hvis alle er enige.
-Svarlisten er ikke udtømmende: et andet gyldigt svar har ingen kendt score. I kan annullere en urimelig
-runde for alle og skjule spørgsmålet fra fremtidige spil. Der opfindes ingen nye hyppighedsscorer.
-Pakken bruger 8.344 anbefalede ProtoQA-spørgsmål med 45.418 svargrupper og deres originale scorer.
-Scorerne er spilpoint, ikke procenter eller en undersøgelse af 100 danskere. Ingen nulpointssvar er angivet.
-Danske tekster er oversat i den leverede pakke og er ikke alle manuelt kontrolleret.
-Danske og originale engelske aliaser genkendes. Kilden er ProtoQA (CC BY 4.0); se ATTRIBUTION.txt.
-Spil igen bevarer hold, antal spørgsmål og timer, og blander nye spørgsmål.
+Kendte synonymer, danske bogstaver og små stavefejl genkendes. En kendt forkert identitet omskrives ikke
+til et gyldigt svar. Tvetydige eller ukendte svar pauser uret, mens holdene bekræfter den oprindelige
+betydning sammen. Søg et kendt synonym, ret stavningen eller bekræft at svaret er forkert. Pointene
+vises først efter bekræftelse. En staverevision fortsætter med den resterende tid, ikke en ny timer.
+Efter runden kan en fejlagtig fortolkning rettes. Et allerede brugt svar kan stadig ikke overtages.
+I kan annullere en fejlbehæftet runde for alle og skjule spørgsmålet fra fremtidige spil.
+503 brede spørgsmål fra pointless_dansk_1000 erstatter de åbne ProtoQA-spørgsmål. Hvert spørgsmål har
+mindst 12 gyldige svar og en komplet facitliste inden for den viste afgrænsning og frosne kildedato.
+Der er 34.535 svarmedlemskaber og 7.645 registrerede identiteter til sikker matching. V2 bruges som
+supplerende aliasgrundlag; ældre svarlister blandes ikke ind. 497 små spørgsmål er fravalgt.
+Scorerne er redaktionelle skøn over popularitet, ikke målte procenter. Ingen pakke indeholder en
+rigtig spørgeundersøgelse. 104 særligt sjældne nul-svar fordelt på 60 spørgsmål har bonus; højst
+2 procent af en facitliste må give nul. 17 kilde-nuller i små puljer er hævet til 1; originalen bevares.
+Kilder, licenser og alle tilpasninger findes i ATTRIBUTION.txt og POINTLESS-SOURCES.txt.
+Spil igen bevarer hold, emne, antal spørgsmål og timer, og blander nye spørgsmål.
 
 UNQUALIFIED HEROES
 Vælg 1–4 helte og en unik klasse hver: ridder, troldmand, præst eller tyv.
@@ -164,7 +172,7 @@ Tastatur og skærmknapper afgiver kun spilsvar i den særskilte tastaturtest.
 Vælg Brug rigtige buzzere på tilmeldingssiden for at tilmelde USB-controllerne.
 
 SPØRGSMÅL
-77.943 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 8.344.
+70.102 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 503.
 Struktur og facitfelter er automatisk kontrolleret. Indholdet er ikke fuldt faktatjekket.
 3.235 generelle spørgsmål har kildens kontrolmarkering og udelades fra spil.
 Den generelle bank indeholder også fejl i ikke-markerede spørgsmål. Brug Spring spørgsmål over og Skjul fra mine spil.
@@ -193,7 +201,7 @@ Frontend: buildless HTML/CSS/JavaScript. Spilmotorer: dist/engine.js, heroes.js,
 Fælles integration: dist/modes.js. USB: dist/buzz.js.
 Kør test: node --test tests/*.test.mjs
 Spilmotoren tester scoring, elimination, flertalsvalg, stemmelighed, ligelig rotation, timer/pauser,
-USB-bitlayout, holdte knapper og strukturen af alle 77.943 spørgsmål.
+USB-bitlayout, holdte knapper og strukturen af alle 70.102 spørgsmål.
 Controller- og tilmeldingstest dækker første tryk, Gamepad-reservevej, dobbeltinput, frakobling,
 tilmeldingsrækkefølge, adskilt testtilstand og hemmelige svar før den fælles afsløring.
 Ekstra test dækker genstart med bevarede indstillinger, tidsfrister, manglende svar, pause/genoptagelse,
@@ -201,8 +209,8 @@ separate Vennekender-timere, bombens prioritet og resultater efter tab.
 De nye tests dækker hele spil med 1–4 deltagere, samtidig skade, monsterregler, præcise protestfrister,
 ærlige runder, alle snydetyper, pointregnskab, pause/genoptagelse og bevaret opsætning ved genstart.
 Originale designikoner er SVG, og tv-programmernes grafik eller varemærker anvendes ikke som branding.
-Pointless-tests dækker aliaser, ugyldige svar, hemmeligholdelse, rotation, timerslut, pauser,
-gemte spil, genstart, rettelser, annullering af runder, dataintegritet og delt sejr.
+Pointless-tests dækker aliaser, stavefejl, tvetydighed, forkerte identiteter, synlige svar, dubletter,
+bonusnuller, rotation, timerslut, pauser, gemte spil, genstart, rettelser og dataintegritet.
 
 DEN VARME KARTOFFEL
 Standardlunten er 15 sekunder (valg: 10, 15, 20 eller 30). Hver rigtig aflevering giver fuld tid til den næste holder.

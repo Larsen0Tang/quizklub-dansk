@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "language": "da",
-  "total": 77943,
-  "defaultTotal": 74708,
+  "total": 70102,
+  "defaultTotal": 66867,
   "packs": [
     {
       "id": "general",
@@ -476,13 +476,53 @@
       "title": "Pointless · sjældne svar",
       "kind": "rarity",
       "file": "pointless.json",
-      "count": 8344,
-      "defaultCount": 8344,
+      "count": 503,
+      "defaultCount": 503,
       "reviewCount": 0,
       "categories": [
         {
-          "name": "Sjældne svar",
-          "count": 8344
+          "name": "Danske byområder",
+          "count": 78
+        },
+        {
+          "name": "Danske kommuner og regioner",
+          "count": 8
+        },
+        {
+          "name": "Film og Oscar",
+          "count": 8
+        },
+        {
+          "name": "Fodbold-VM",
+          "count": 33
+        },
+        {
+          "name": "Formel 1",
+          "count": 62
+        },
+        {
+          "name": "Grundstoffer",
+          "count": 10
+        },
+        {
+          "name": "Lande og geografi",
+          "count": 61
+        },
+        {
+          "name": "Nobelpriser",
+          "count": 62
+        },
+        {
+          "name": "Pokémon",
+          "count": 77
+        },
+        {
+          "name": "Stjerner",
+          "count": 25
+        },
+        {
+          "name": "Verdensarv",
+          "count": 79
         }
       ]
     }
