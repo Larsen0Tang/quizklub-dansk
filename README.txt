@@ -1,17 +1,19 @@
-QUIZKLUB — FIRE SPIL, ÉN SKÆRM
+QUIZKLUB — SEKS SPIL, ÉN SKÆRM
 
 Privat webudgave:
 https://quizklub-dansk-buzz.jona-larsen5340960.chatgpt.site
 
 NEMMEST: ÅBN QUIZKLUB.HTML
 Pak Quizklub-pakke.zip ud, og åbn Quizklub.html i Chrome eller Edge på en computer.
-HTML-filen indeholder alle fire spil og alle spørgsmål. Der er ingen installation.
+HTML-filen indeholder alle seks spil og alle spørgsmål. Der er ingen installation.
 Gem filen samme sted, hvis du vil bevare browserens lokale spillerindstillinger.
 USB-adgang afhænger af browserens tilladelser. Hvis den lokale fil ikke får USB-adgang,
 kan serverudgaven i kildekodepakken bruges over localhost, eller en godkendt webudgave over HTTPS.
 En indbygget app-browser kan ikke nødvendigvis åbne lokale HTML-filer. Brug din almindelige browser.
 
 SPIL
+Unqualified Heroes: Samarbejd om tre forgrenede kategoriveje, fælles liv og monsterkampe.
+Sue the Quizmaster: Besvar quizzen, fang værtens synlige snyd med rød buzzer, og saml beviser.
 Milliontrappen: 15 trin. Konkurrence med udgåede spillere eller fælles flertalsvalg.
 1 %-klubben: 15 logiske opgaver. Alle bliver i konkurrencen. Samarbejde har tre fælles fejl.
 Den varme kartoffel: Rigtigt svar sender bomben videre. Forkert svar koster 3 sekunder.
@@ -23,8 +25,10 @@ KOM I GANG
 3. Sæt Buzz-sættets USB-stik i computeren. Klik Godkend USB-sæt, og vælg enheden.
 4. Tryk én ad gangen på jeres røde buzzere. Hver controller får den næste ledige figur.
    I kan bruge hvilke som helst håndtag i sættet. Samme håndtag kan kun tilmeldes én gang.
-5. Skriv navnene under figurerne. Fortsæt, når alle er tilmeldt, og vælg Konkurrence eller Samarbejde.
+5. Skriv navnene under figurerne. Fortsæt, når alle er tilmeldt, og vælg spilindstillinger.
+   Unqualified Heroes og Sue the Quizmaster spilles altid i samarbejde.
 6. Blå=A, orange=B, grøn=C, gul=D. Rød betyder klar mellem runderne. Brug gerne F11 til fuld skærm.
+   Under heltekampe bruger rød klassens evne; hos quizværten betyder rød protest.
 7. Når alle har svaret, vises figurerne ved deres valgte svar. Svarene er hemmelige indtil da.
    I Vennekender skjules hovedpersonens valg, indtil alle andre har gættet.
 
@@ -34,14 +38,44 @@ Spil igen på resultatskærmen starter straks med samme spil, mode, spillere, co
 spørgsmålspakke, kategori og tidsindstillinger. Point nulstilles, og spørgsmålene blandes på ny.
 Opsætning indeholder en test af alle fem knapper og en hurtighedstest.
 
+UNQUALIFIED HEROES
+Vælg 1–4 helte og en unik klasse hver: ridder, troldmand, præst eller tyv.
+Vælg 4, 6 eller 8 kampe inklusive slutbossen. Ved hvert kryds stemmer alle på A, B eller C.
+Hver vej viser emne, monster, skade og belønning. Flest stemmer afgør valget; lighed giver omvalg.
+Alle svarer på samme spørgsmål. Hvert rigtigt svar giver normalt 2 skade til monstret;
+hvert forkert eller manglende svar koster holdet det viste antal liv. Begge dele sker samtidig.
+Et rigtigt svar beskytter den spiller. Holdet taber ved nul liv, også hvis monstret dør samtidig.
+Bogormen kræver et forkert svar; spejlmøllet skjuler mulighederne efter 6 sekunders hukommelsestid;
+rustgolemen kræver valg af angreb eller værn; spøgelset giver en helt rampelys; hydraen kræver
+fordeling på to rigtige svar. Ved solospil bruger hydraen ét spørgsmål.
+Brug rød én gang pr. helt pr. kamp for klassens evne, før alle har svaret.
+Forsyninger efter sejre og et lejrbål halvvejs forbedrer holdet. Rektor Hex er slutbossen.
+De syv emneområder bruger generel viden, Disney og udvalgte logikspørgsmål fra de eksisterende pakker.
+
+SUE THE QUIZMASTER
+Vælg 1–4 deltagere, 8/10/12 runder og en reaktionsfrist på 1–3 sekunder.
+Originalkortet og den underskrevne aftale bliver stående. Værten kan ændre ord eller svar,
+indføre et gebyr, regne forkert eller undlade en lovet dobbeltbonus.
+Snyd kan begynde efter første svar eller under afregningen, efter alle har svaret.
+Tryk rød inden fristen. Råb til hinanden: hver rettidig buzzer giver 100 ekstra point
+ved en rigtig anklage. Fristen regnes fra ændringen, ikke fra den første protest.
+Efter rød vælger de rettidige spillere A–D: ændret spørgsmål, ombyttede svar, regnefejl
+eller brudt bonus/regel. Flest stemmer afgør anklagen. Lighed eller ingen valg taber protesten.
+En rigtig protest annullerer tricket og giver ét bevis. Forkerte og falske protester koster 100 point.
+Ærlige runder forekommer. De sidste tre runder kombinerer to tricks og højst 2 sekunders reaktion.
+Nå både det viste pointmål og bevismål for at vinde. Spil igen bevarer hele opsætningen.
+
 TIMER, RESULTATER OG MUSIK
-Vælg Ingen tidsgrænse eller 10–120 sekunder til hvert spørgsmål i spilindstillingerne.
+Vælg Ingen tidsgrænse eller en tidsfrist til hvert spørgsmål i spilindstillingerne.
+De fire klassiske spil tilbyder 10–120 sekunder; de to nye tilbyder 15–90 sekunder.
+Quizværtens særskilte protestfrist gælder også uden spørgsmålstimer.
 Nedtællingen stopper ved pause og afsløring. En ny runde eller omstemning får den fulde tid igen.
 Manglende svar tæller som forkert i konkurrence. I samarbejde bruges de afgivne stemmer;
 hvis ingen stemmer, tæller det som en fejl. Vennekender giver hovedperson og gættere hver deres timer.
 Svarer hovedpersonen ikke, springes turen over uden point eller straf til de andre.
 I Den varme kartoffel koster et ubesvaret spørgsmål 3 sekunder af lunten og giver et nyt spørgsmål.
-Efter spillet vises point, fremskridt, figurer og konfetti. Rekorder gemmes på denne computer
+Efter spillet vises point, fremskridt og figurer. De fire klassiske spil har konfetti og lokale rekorder,
+som gemmes på denne computer
 og sammenlignes kun med samme spilopsætning, herunder mode, antal spillere og tidsgrænse.
 Original baggrundsmusik spiller efter første klik eller tastetryk: rolig quizmusik, spænding
 i de sidste sekunder og en sejrsfanfare. Musik pauses med spillet og når fanen skjules.
@@ -77,7 +111,8 @@ Generelle spørgsmål har ingen sværhedsgrader. Disney har fem redaktionelt ans
 Milliontrappen bruger Disney som standard for progression. Vælges blandet viden, prioriteres spørgsmål med niveauer (Disney).
 Vælges kun generel viden, er trappen tilfældigt blandet uden en garanteret sværhedsprogression.
 1 %-procenterne er anslåede i den leverede pakke, ikke empirisk målte løsningsrater.
-Logik og præferencer bruger deres dedikerede pakker; generel viden og Disney bruges i de to vidensspil.
+1 %-klubben og Vennekender bruger deres dedikerede pakker. Quizværten kan bruge generel viden og Disney.
+Heltenes emneområder kombinerer generel viden, Disney og logik.
 Alle fire pakker kan gennemsøges i Spørgsmålsbanken. Kilder og licenser ligger i dist/data/ATTRIBUTION.txt.
 
 GEMT PÅ COMPUTEREN
@@ -93,7 +128,8 @@ Luk serveren med Ctrl+C. Dobbeltklik på index.html virker ikke med JSON-indlæs
 Spørgsmål ligger som almindelige JSON-filer i dist/data. Uden netværk bruges systemets reservefonte.
 
 UDVIKLING OG TEST
-Frontend: buildless HTML/CSS/JavaScript. Spilmotor: dist/engine.js. USB: dist/buzz.js.
+Frontend: buildless HTML/CSS/JavaScript. Spilmotorer: dist/engine.js, heroes.js og quizmaster.js.
+Fælles integration: dist/modes.js. USB: dist/buzz.js.
 Kør test: node --test tests/*.test.mjs
 Spilmotoren tester scoring, elimination, flertalsvalg, stemmelighed, ligelig rotation, timer/pauser,
 USB-bitlayout, holdte knapper og strukturen af alle 69.599 spørgsmål.
@@ -101,4 +137,6 @@ Controller- og tilmeldingstest dækker første tryk, Gamepad-reservevej, dobbelt
 tilmeldingsrækkefølge, adskilt testtilstand og hemmelige svar før den fælles afsløring.
 Ekstra test dækker genstart med bevarede indstillinger, tidsfrister, manglende svar, pause/genoptagelse,
 separate Vennekender-timere, bombens prioritet og resultater efter tab.
+De nye tests dækker hele spil med 1–4 deltagere, samtidig skade, monsterregler, præcise protestfrister,
+ærlige runder, alle snydetyper, pointregnskab, pause/genoptagelse og bevaret opsætning ved genstart.
 Originale designikoner er SVG, og tv-programmernes grafik eller varemærker anvendes ikke som branding.

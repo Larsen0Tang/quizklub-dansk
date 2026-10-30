@@ -1,4 +1,5 @@
-import {makeGame,PERCENTAGES} from './engine.js';
+import {PERCENTAGES} from './engine.js';
+import {makeGame} from './modes.js';
 import {avatarSvg,AVATARS} from './players.js';
 
 const partyEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11,7 +12,7 @@ export function sessionSetup(s){
 }
 export function newSession(setup,questions,clock){
  const s=makeGame({...setup,questions,clock});
- s.settings={game:setup.game,mode:setup.mode,players:[...setup.players],rounds:setup.rounds,fuse:setup.fuse,cycles:setup.cycles,questionSeconds:setup.questionSeconds||0};
+ s.settings={adventureLength:setup.adventureLength,quizmasterRounds:setup.quizmasterRounds,objectionSeconds:setup.objectionSeconds,game:setup.game,mode:setup.mode,players:[...setup.players],rounds:setup.rounds,fuse:setup.fuse,cycles:setup.cycles,questionSeconds:setup.questionSeconds||0};
  s.bindings=[...setup.bindings];s.inputMode=setup.inputMode;s.pack=setup.pack;s.category=setup.category||'';
  s.unrated=s.game==='million'&&questions.some(q=>!Number.isFinite(q.difficulty));s.seen=[questions[0].id];
  return s;
