@@ -99,12 +99,12 @@ export function monsterArt(kind,mood='idle'){
  return modeArtShell(kind,MODE_ART_LABELS[kind],body,mood);
 }
 export function quizmasterArt(mood='smug'){
- mood=['smug','nervous','furious','defeated'].includes(mood)?mood:'smug';
+ mood=['smug','nervous','furious','defeated','shocked','laughing'].includes(mood)?mood:'smug';
  const face=mood==='furious'?'#efa08e':'#f4bd99';
- const label={smug:'Quizværten smiler mistænkeligt',nervous:'Quizværten bliver nervøs',furious:'Quizværten er rasende over beviserne',defeated:'Quizværten må opgive sit snyd'}[mood];
- const eye=mood==='defeated'?'<path d="M96 83q6 6 12 0m18 0q6 6 12 0" fill="none" stroke="#3c3734" stroke-width="3" stroke-linecap="round"/>':'<ellipse cx="102" cy="82" rx="8" ry="10" fill="'+MODE_ART_PAPER+'"/><ellipse cx="132" cy="82" rx="8" ry="10" fill="'+MODE_ART_PAPER+'"/><ellipse cx="'+(mood==='smug'?105:102)+'" cy="83" rx="3.5" ry="5" fill="#3c3734"/><ellipse cx="'+(mood==='smug'?135:132)+'" cy="83" rx="3.5" ry="5" fill="#3c3734"/>';
- const brows=mood==='furious'?'<path d="m91 65 20 8m13 0 20-8"/>':mood==='nervous'?'<path d="m92 70 16-9m18 0 16 9"/>':mood==='defeated'?'<path d="m94 72 15-6m17 0 14 7"/>':'<path d="m92 66 18-2m15-2 19 8"/>';
- const mouth=mood==='smug'?'<path d="M101 103q14 18 33-4-12 6-33 4" fill="'+MODE_ART_PAPER+'"/>':mood==='furious'?'<path d="M103 111q14-15 29-1" fill="none" stroke="#9b514c" stroke-width="4" stroke-linecap="round"/>':mood==='nervous'?'<path d="m104 111 7-3 7 3 7-3 7 3" fill="none" stroke="#9b6453" stroke-width="3" stroke-linecap="round"/>':'<path d="M105 111q12-8 23 0" fill="none" stroke="#9b6453" stroke-width="3" stroke-linecap="round"/>';
+ const label={shocked:'Quizværten gisper, da holdet protesterer',laughing:'Quizværten griner selvtilfreds',smug:'Quizværten smiler mistænkeligt',nervous:'Quizværten bliver nervøs',furious:'Quizværten er rasende over beviserne',defeated:'Quizværten må opgive sit snyd'}[mood];
+ const eye=['defeated','laughing'].includes(mood)?'<path d="M96 83q6 6 12 0m18 0q6 6 12 0" fill="none" stroke="#3c3734" stroke-width="3" stroke-linecap="round"/>':'<ellipse cx="102" cy="82" rx="8" ry="10" fill="'+MODE_ART_PAPER+'"/><ellipse cx="132" cy="82" rx="8" ry="10" fill="'+MODE_ART_PAPER+'"/><ellipse cx="'+(mood==='smug'?105:102)+'" cy="83" rx="3.5" ry="5" fill="#3c3734"/><ellipse cx="'+(mood==='smug'?135:132)+'" cy="83" rx="3.5" ry="5" fill="#3c3734"/>';
+ const brows=mood==='shocked'?'<path d="m91 58 19-5m15 0 19 5"/>':mood==='furious'?'<path d="m91 65 20 8m13 0 20-8"/>':mood==='nervous'?'<path d="m92 70 16-9m18 0 16 9"/>':mood==='defeated'?'<path d="m94 72 15-6m17 0 14 7"/>':'<path d="m92 66 18-2m15-2 19 8"/>';
+ const mouth=mood==='shocked'?'<ellipse cx="118" cy="111" rx="9" ry="12" fill="#78483c"/><ellipse cx="118" cy="117" rx="5" ry="3" fill="#ed9e9a"/>':mood==='laughing'?'<path d="M100 101q18 38 36-1z" fill="#78483c"/><path d="M101 101h34l-5 8h-24z" fill="#fff5df"/>':mood==='smug'?'<path d="M101 103q14 18 33-4-12 6-33 4" fill="'+MODE_ART_PAPER+'"/>':mood==='furious'?'<path d="M103 111q14-15 29-1" fill="none" stroke="#9b514c" stroke-width="4" stroke-linecap="round"/>':mood==='nervous'?'<path d="m104 111 7-3 7 3 7-3 7 3" fill="none" stroke="#9b6453" stroke-width="3" stroke-linecap="round"/>':'<path d="M105 111q12-8 23 0" fill="none" stroke="#9b6453" stroke-width="3" stroke-linecap="round"/>';
  const sweat=mood==='nervous'?'<path d="M166 81q-10 16-1 18 12 1 1-18" fill="#8ab8f0"/>':'';
  const body=`
   <path d="M79 126q-30 9-42 50l23 12 29-38m68-24q30 9 44 49l-22 13-31-37" fill="#50616b"/>
@@ -116,11 +116,11 @@ export function quizmasterArt(mood='smug'){
   <ellipse cx="77" cy="87" rx="9" ry="14" fill="${face}"/><ellipse cx="163" cy="87" rx="9" ry="14" fill="${face}"/>
   <path d="M78 80q-11-28 6-45 18-16 38-13 23-15 40 1 20 16 7 40l-8 18-7-28q-18 4-28-5-26 18-42 6z" fill="#4b4444"/>
   <path d="M90 39q17-15 36-10" stroke="#716364" stroke-width="6" fill="none" stroke-linecap="round"/>
-  ${eye}<g fill="none" stroke="#55413a" stroke-width="4" stroke-linecap="round">${brows}</g>
-  <path d="m118 88-3 10 8 1" stroke="#cc8e70" stroke-width="3" fill="none" stroke-linecap="round"/>${mouth}${sweat}
-  <g transform="rotate(-13 52 158)"><rect x="43" y="141" width="15" height="47" rx="6" fill="#caa56b"/><rect x="37" y="119" width="27" height="32" rx="13" fill="#e5d18c"/><path d="M42 130h17m-17 6h17" stroke="#bca268" stroke-width="2"/><path d="M45 158h9" stroke="#8b734e" stroke-width="3"/></g>
+  <g class="host-eyes">${eye}</g><g fill="none" stroke="#55413a" stroke-width="4" stroke-linecap="round">${brows}</g>
+  <path d="m118 88-3 10 8 1" stroke="#cc8e70" stroke-width="3" fill="none" stroke-linecap="round"/><g class="host-mouth">${mouth}</g>${sweat}
+  <g class="host-mic" transform="rotate(-13 52 158)"><rect x="43" y="141" width="15" height="47" rx="6" fill="#caa56b"/><rect x="37" y="119" width="27" height="32" rx="13" fill="#e5d18c"/><path d="M42 130h17m-17 6h17" stroke="#bca268" stroke-width="2"/><path d="M45 158h9" stroke="#8b734e" stroke-width="3"/></g>
   <ellipse cx="54" cy="167" rx="12" ry="10" fill="${face}"/>
-  <g transform="rotate(11 184 160)"><rect x="155" y="133" width="52" height="52" rx="6" fill="#c3b5e2"/><path d="m180 144 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff0c5"/><path d="M165 174h32" stroke="#8e7da9" stroke-width="3" stroke-linecap="round"/></g>
+  <g class="host-cuecard" transform="rotate(11 184 160)"><rect x="155" y="133" width="52" height="52" rx="6" fill="#c3b5e2"/><path d="m180 144 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff0c5"/><path d="M165 174h32" stroke="#8e7da9" stroke-width="3" stroke-linecap="round"/></g>
   <ellipse cx="188" cy="177" rx="12" ry="9" fill="${face}"/>
   ${mood==='furious'?'<g fill="none" stroke="#f28b87" stroke-width="4" stroke-linecap="round"><path d="M188 51h9V40m-9 20h9v11m8-20h9m-9 9h9"/></g>':modeArtSpark(195,64,'#e5d18c',9)}
   ${modeArtSpark(45,77,'#8ab8f0',6)}`;

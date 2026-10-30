@@ -57,13 +57,20 @@ Vælg 1–4 deltagere, 8/10/12 runder og en reaktionsfrist på 1–3 sekunder.
 Originalkortet og den underskrevne aftale bliver stående. Værten kan ændre ord eller svar,
 indføre et gebyr, regne forkert eller undlade en lovet dobbeltbonus.
 Snyd kan begynde efter første svar eller under afregningen, efter alle har svaret.
-Tryk rød inden fristen. Råb til hinanden: hver rettidig buzzer giver 100 ekstra point
+Snydet sker uannonceret og på varierende tidspunkter. Der er ingen synlig reaktionsnedtælling.
+Quizkortet bliver på skærmen efter første protest, og de øvrige kan stadig svare.
+Tryk rød inden fristen fra selve ændringen. Råb til hinanden: hver rettidig buzzer giver 100 ekstra point
 ved en rigtig anklage. Fristen regnes fra ændringen, ikke fra den første protest.
-Efter rød vælger de rettidige spillere A–D: ændret spørgsmål, ombyttede svar, regnefejl
+Når den skjulte frist er udløbet, får de rettidige spillere 8 sekunder til at vælge A–D: ændret spørgsmål, ombyttede svar, regnefejl
 eller brudt bonus/regel. Flest stemmer afgør anklagen. Lighed eller ingen valg taber protesten.
 En rigtig protest annullerer tricket og giver ét bevis. Forkerte og falske protester koster 100 point.
 Ærlige runder forekommer. De sidste tre runder kombinerer to tricks og højst 2 sekunders reaktion.
 Nå både det viste pointmål og bevismål for at vinde. Spil igen bevarer hele opsætningen.
+Viggo Vindfidus kommenterer spillet og reagerer med seks udtryk. Svindelmåleren stiger
+ved beviste anklager, og hans selvtillid falder. Hemmelige tricks giver ingen lyd eller humørskift.
+Buzzerlyde, fanget-fanfare, publikumsreaktioner og finale-stik følger holdets handlinger.
+Kendelser vises i ca. 4 sekunder og runderegnskaber i ca. 7, før showet går videre automatisk.
+Pause stopper både reaktionsfrister og automatiske overgange. Videre kan bruges til at gå hurtigere frem.
 
 TIMER, RESULTATER OG MUSIK
 Vælg Ingen tidsgrænse eller en tidsfrist til hvert spørgsmål i spilindstillingerne.
@@ -128,7 +135,7 @@ Luk serveren med Ctrl+C. Dobbeltklik på index.html virker ikke med JSON-indlæs
 Spørgsmål ligger som almindelige JSON-filer i dist/data. Uden netværk bruges systemets reservefonte.
 
 UDVIKLING OG TEST
-Frontend: buildless HTML/CSS/JavaScript. Spilmotorer: dist/engine.js, heroes.js og quizmaster.js.
+Frontend: buildless HTML/CSS/JavaScript. Quizværtsvisning: dist/host-view.js. Spilmotorer: dist/engine.js, heroes.js og quizmaster.js.
 Fælles integration: dist/modes.js. USB: dist/buzz.js.
 Kør test: node --test tests/*.test.mjs
 Spilmotoren tester scoring, elimination, flertalsvalg, stemmelighed, ligelig rotation, timer/pauser,

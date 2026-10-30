@@ -21,7 +21,7 @@ function bundle(name){if(bundled.has(name))return;bundled.add(name);let source=n
 }
 bundle('app.js');const js=chunks.join('\n');
 fs.writeFileSync(path.resolve('../quizklub-bundle-check.mjs'),js);
-const css=['style.css','players.css','party.css','new-modes.css'].map(f=>fs.readFileSync('dist/'+f,'utf8')).join('\n');
+const css=['style.css','players.css','party.css','new-modes.css','quizmaster-show.css'].map(f=>fs.readFileSync('dist/'+f,'utf8')).join('\n');
 const icon='data:image/svg+xml,'+encodeURIComponent(fs.readFileSync('dist/icon.svg','utf8'));
 const html=`<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101719"><title>Quizklub — saml jer om spillet</title><link rel="icon" href="${icon}"><style>${css}</style></head><body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div>${dataTags}<script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script></body></html>`;
 fs.writeFileSync(path.join(destination,'Quizklub.html'),html);

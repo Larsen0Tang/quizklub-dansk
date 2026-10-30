@@ -11,11 +11,11 @@ export function ready(s,p,now){return s.game==='heroes'?heroesReady(s,p,now):s.g
 export function advance(s,now){return s.game==='heroes'?heroesAdvance(s,now):s.game==='quizmaster'?quizmasterAdvance(s,now):oldAdvance(s,now);}
 export function tick(s,now){return s.game==='heroes'?heroesTick(s,now):s.game==='quizmaster'?quizmasterTick(s,now):oldTick(s,now);}
 export function newModeInputs(s,events,now){
- let changed=tick(s,now);const phase=s.phase;
+ const phase=s.phase;let changed=tick(s,now);if(s.phase!==phase)return changed;
  for(const event of events){
   if(s.phase!==phase){
-   if(['answer','audit'].includes(phase)&&s.phase==='objection'){
-    // Other red presses in this report can join; answer presses from before the protest are not accusations.
+   if(s.game==='quizmaster'&&['answer','audit'].includes(phase)&&['answer','audit'].includes(s.phase)){
+    // A completed answer packet can still contain timely protests from other handsets.
     if(event.type!=='buzz')continue;
    }else break;
   }
@@ -26,7 +26,7 @@ export function newModeInputs(s,events,now){
 }
 export function pause(s,now){return isNewMode(s)?modePause(s,now,tick):oldPause(s,now);}
 export function resume(s,now){return isNewMode(s)?modeResume(s,now):oldResume(s,now);}
-export function questionActive(s){return isNewMode(s)?['combat','observe','answer','audit','objection','accuse'].includes(s.phase):oldActive(s);}
+export function questionActive(s){return s.game==='quizmaster'?['answer','audit','objection','accuse','ruling','reveal'].includes(s.phase):s.game==='heroes'?['combat','observe'].includes(s.phase):oldActive(s);}
 export function resetQuestionTimer(s,now){if(isNewMode(s)){s.questionRemaining=(s.questionSeconds||0)*1000;s.questionDeadline=now+s.questionRemaining;}else oldReset(s,now);}
 export function willFinish(s){return isNewMode(s)?s.phase==='finished':oldFinish(s);}
 export function buildDeck(bank,settings,rng){if(settings.game==='heroes')return heroesDeck(bank,rng);if(settings.game==='quizmaster')return oldDeck(bank,{game:'potato',rounds:settings.quizmasterRounds||10},rng).slice(0,settings.quizmasterRounds||10);return oldDeck(bank,settings,rng);}
