@@ -1,17 +1,18 @@
-QUIZKLUB — SEKS SPIL, ÉN SKÆRM
+QUIZKLUB — SYV SPIL, ÉN SKÆRM
 
 Privat webudgave:
 https://quizklub-dansk-buzz.jona-larsen5340960.chatgpt.site
 
 NEMMEST: ÅBN QUIZKLUB.HTML
 Pak Quizklub-pakke.zip ud, og åbn Quizklub.html i Chrome eller Edge på en computer.
-HTML-filen indeholder alle seks spil og alle spørgsmål. Der er ingen installation.
+HTML-filen indeholder alle syv spil og alle spørgsmål. Der er ingen installation.
 Gem filen samme sted, hvis du vil bevare browserens lokale spillerindstillinger.
 USB-adgang afhænger af browserens tilladelser. Hvis den lokale fil ikke får USB-adgang,
 kan serverudgaven i kildekodepakken bruges over localhost, eller en godkendt webudgave over HTTPS.
 En indbygget app-browser kan ikke nødvendigvis åbne lokale HTML-filer. Brug din almindelige browser.
 
 SPIL
+Pointless: Skriv sjældne svar på tur. Laveste samlede score vinder; forkert svar koster 100.
 Unqualified Heroes: Samarbejd om tre forgrenede kategoriveje, fælles liv og monsterkampe.
 Sue the Quizmaster: Besvar quizzen, fang værtens synlige snyd med rød buzzer, og saml beviser.
 Milliontrappen: 15 trin. Konkurrence med udgåede spillere eller fælles flertalsvalg.
@@ -34,14 +35,33 @@ KOM I GANG
 
 Grøn cirkel, rød terning, gul stjerne og blå trekant følger spillerne gennem spillet.
 Figurerne tænker, låser svar, jubler og reagerer efter afsløringen. De afslører aldrig facit på forhånd.
-Alle seks spil har egen stemning, musikarrangement og tydeligere fremgang. De fire klassiske spil
+Alle syv spil har egen stemning, musikarrangement og tydeligere fremgang. De fire klassiske spil
 husker individuelle stimer og fælles pletskud; afslutningen viser højdepunkter fra den spillede tur.
 Heltenes rejse viser besøgte områder og kampresultater. Quizværtens finale fejrer beviser og protestbonus.
 Animationerne respekterer computerens indstilling for reduceret bevægelse. Musik og lyde kan slås fra.
-Når et spil vælges fra spillerummet, vælges antal og buzzere på ny. Gemte spil kræver også ny tilmelding.
+I buzzerspillene vælges antal og buzzere på ny fra spillerummet. Gemte buzzerspil kræver også ny tilmelding.
+Pointless bruger kun det fælles tastatur og kræver ingen controller-tilmelding.
 Spil igen på resultatskærmen starter straks med samme spil, mode, spillere, controller-tilknytning,
 spørgsmålspakke, kategori og tidsindstillinger. Point nulstilles, og spørgsmålene blandes på ny.
 Opsætning indeholder en test af alle fem knapper og en hurtighedstest.
+
+POINTLESS
+Vælg 1–4 spillere eller hold og 4, 6, 8 eller 12 spørgsmål. Ingen buzzere er nødvendige.
+Alle får samme spørgsmål. Tastaturet går på tur; tryk Jeg er klar, og skriv ét svar.
+Svaret er skjult under indtastningen. Vis kan bruges til at kontrollere stavningen.
+Tryk Enter eller Lås vores svar. Alle svar og scorer afsløres først, når sidste hold har afleveret.
+Genkendte svar får svargruppens score fra pakken. Forkert eller ukendt svar, pas og timeout giver 100.
+Lavest samlet score vinder. Alle bliver i spillet; samme svar giver samme point, og lige scorer giver delt sejr.
+Startspilleren roterer efter hver runde. En valgfri timer på 20–90 sekunder begynder, når holdet er klar.
+Et uafleveret kladdesvar bliver ikke indsendt automatisk ved timeout.
+Efter afsløringen kan I rette synonymer og stavefejl til en eksisterende svargruppe, hvis alle er enige.
+Svarlisten er ikke udtømmende: et andet gyldigt svar har ingen kendt score. I kan annullere en urimelig
+runde for alle og skjule spørgsmålet fra fremtidige spil. Der opfindes ingen nye hyppighedsscorer.
+Pakken bruger 8.344 anbefalede ProtoQA-spørgsmål med 45.418 svargrupper og deres originale scorer.
+Scorerne er spilpoint, ikke procenter eller en undersøgelse af 100 danskere. Ingen nulpointssvar er angivet.
+Danske tekster er oversat i den leverede pakke og er ikke alle manuelt kontrolleret.
+Danske og originale engelske aliaser genkendes. Kilden er ProtoQA (CC BY 4.0); se ATTRIBUTION.txt.
+Spil igen bevarer hold, antal spørgsmål og timer, og blander nye spørgsmål.
 
 UNQUALIFIED HEROES
 Vælg 1–4 helte og en unik klasse hver: ridder, troldmand, præst eller tyv.
@@ -79,7 +99,7 @@ Pause stopper både reaktionsfrister og automatiske overgange. Videre kan bruges
 
 TIMER, RESULTATER OG MUSIK
 Vælg Ingen tidsgrænse eller en tidsfrist til hvert spørgsmål i spilindstillingerne.
-De fire klassiske spil tilbyder 10–120 sekunder; de to nye tilbyder 15–90 sekunder.
+De fire klassiske spil tilbyder 10–120 sekunder; heltene og quizværten tilbyder 15–90 sekunder.
 Quizværtens særskilte protestfrist gælder også uden spørgsmålstimer.
 Nedtællingen stopper ved pause og afsløring. En ny runde eller omstemning får den fulde tid igen.
 Manglende svar tæller som forkert i konkurrence. I samarbejde bruges de afgivne stemmer;
@@ -115,7 +135,7 @@ Tastatur og skærmknapper afgiver kun spilsvar i den særskilte tastaturtest.
 Vælg Brug rigtige buzzere på tilmeldingssiden for at tilmelde USB-controllerne.
 
 SPØRGSMÅL
-69.599 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000.
+77.943 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 8.344.
 Struktur og facitfelter er automatisk kontrolleret. Indholdet er ikke fuldt faktatjekket.
 3.235 generelle spørgsmål har kildens kontrolmarkering og udelades fra spil.
 Den generelle bank indeholder også fejl i ikke-markerede spørgsmål. Brug Spring spørgsmål over og Skjul fra mine spil.
@@ -125,7 +145,7 @@ Vælges kun generel viden, er trappen tilfældigt blandet uden en garanteret sv�
 1 %-procenterne er anslåede i den leverede pakke, ikke empirisk målte løsningsrater.
 1 %-klubben og Vennekender bruger deres dedikerede pakker. Quizværten kan bruge generel viden og Disney.
 Heltenes emneområder kombinerer generel viden, Disney og logik.
-Alle fire pakker kan gennemsøges i Spørgsmålsbanken. Kilder og licenser ligger i dist/data/ATTRIBUTION.txt.
+Alle fem pakker kan gennemsøges i Spørgsmålsbanken. Kilder og licenser ligger i dist/data/ATTRIBUTION.txt.
 
 GEMT PÅ COMPUTEREN
 Navne, valg, skjulte spørgsmål og brugt-historik gemmes i localStorage.
@@ -140,11 +160,11 @@ Luk serveren med Ctrl+C. Dobbeltklik på index.html virker ikke med JSON-indlæs
 Spørgsmål ligger som almindelige JSON-filer i dist/data. Uden netværk bruges systemets reservefonte.
 
 UDVIKLING OG TEST
-Frontend: buildless HTML/CSS/JavaScript. Quizværtsvisning: dist/host-view.js. Spilmotorer: dist/engine.js, heroes.js og quizmaster.js.
+Frontend: buildless HTML/CSS/JavaScript. Spilmotorer: dist/engine.js, heroes.js, quizmaster.js og pointless.js.
 Fælles integration: dist/modes.js. USB: dist/buzz.js.
 Kør test: node --test tests/*.test.mjs
 Spilmotoren tester scoring, elimination, flertalsvalg, stemmelighed, ligelig rotation, timer/pauser,
-USB-bitlayout, holdte knapper og strukturen af alle 69.599 spørgsmål.
+USB-bitlayout, holdte knapper og strukturen af alle 77.943 spørgsmål.
 Controller- og tilmeldingstest dækker første tryk, Gamepad-reservevej, dobbeltinput, frakobling,
 tilmeldingsrækkefølge, adskilt testtilstand og hemmelige svar før den fælles afsløring.
 Ekstra test dækker genstart med bevarede indstillinger, tidsfrister, manglende svar, pause/genoptagelse,
@@ -152,3 +172,5 @@ separate Vennekender-timere, bombens prioritet og resultater efter tab.
 De nye tests dækker hele spil med 1–4 deltagere, samtidig skade, monsterregler, præcise protestfrister,
 ærlige runder, alle snydetyper, pointregnskab, pause/genoptagelse og bevaret opsætning ved genstart.
 Originale designikoner er SVG, og tv-programmernes grafik eller varemærker anvendes ikke som branding.
+Pointless-tests dækker aliaser, ugyldige svar, hemmeligholdelse, rotation, timerslut, pauser,
+gemte spil, genstart, rettelser, annullering af runder, dataintegritet og delt sejr.

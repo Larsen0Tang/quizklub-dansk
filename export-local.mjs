@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const destination=path.resolve(process.argv[2]||'../../outputs');fs.mkdirSync(destination,{recursive:true});
 const manifest=fs.readFileSync('dist/data/manifest.json','utf8');
-const dataTags=['general','disney','logic','personal'].map(id=>`<script type="application/json" id="pack-${id}">${fs.readFileSync('dist/data/'+id+'.json','utf8').replace(/</g,'\\u003c')}</script>`).join('\n');
+const dataTags=['general','disney','logic','personal','pointless'].map(id=>`<script type="application/json" id="pack-${id}">${fs.readFileSync('dist/data/'+id+'.json','utf8').replace(/</g,'\\u003c')}</script>`).join('\n');
 let app=fs.readFileSync('dist/app.js','utf8');
 const from="const promise=fetch('data/'+entry.file).then(r=>{if(!r.ok)throw new Error('Kunne ikke hente spørgsmålspakken.');return r.json();})";
 const to="const promise=Promise.resolve().then(()=>JSON.parse(document.getElementById('pack-'+id).textContent))";
@@ -21,7 +21,7 @@ function bundle(name){if(bundled.has(name))return;bundled.add(name);let source=n
 }
 bundle('app.js');const js=chunks.join('\n');
 fs.writeFileSync(path.resolve('../quizklub-bundle-check.mjs'),js);
-const css=['style.css','players.css','party.css','new-modes.css','quizmaster-show.css','polish.css'].map(f=>fs.readFileSync('dist/'+f,'utf8')).join('\n');
+const css=['style.css','players.css','party.css','new-modes.css','quizmaster-show.css','polish.css','pointless.css'].map(f=>fs.readFileSync('dist/'+f,'utf8')).join('\n');
 const icon='data:image/svg+xml,'+encodeURIComponent(fs.readFileSync('dist/icon.svg','utf8'));
 const html=`<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101719"><title>Quizklub — saml jer om spillet</title><link rel="icon" href="${icon}"><style>${css}</style></head><body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div>${dataTags}<script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script></body></html>`;
 fs.writeFileSync(path.join(destination,'Quizklub.html'),html);

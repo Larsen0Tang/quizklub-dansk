@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "language": "da",
-  "total": 69599,
-  "defaultTotal": 66364,
+  "total": 77943,
+  "defaultTotal": 74708,
   "packs": [
     {
       "id": "general",
@@ -469,6 +469,21 @@
         "5.000 spørgsmål bygger på 500 scenariefamilier med 10 varianter.",
         "Alle svar er præferencer; intet facit i kilden.",
         "Vælg højst én variant fra hver familie i et spil."
+      ]
+    },
+    {
+      "id": "pointless",
+      "title": "Pointless · sjældne svar",
+      "kind": "rarity",
+      "file": "pointless.json",
+      "count": 8344,
+      "defaultCount": 8344,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Sjældne svar",
+          "count": 8344
+        }
       ]
     }
   ]
