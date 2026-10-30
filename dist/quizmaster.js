@@ -1,7 +1,8 @@
 import {modeSeed,modeShuffle,modeRandom,modeAll,modeVote,modeReady} from './mode-common.js';
 
-export const ACCUSATIONS=['Spørgsmålet blev ændret','Svarmuligheder blev byttet','Regnestykket er forkert','Bonussen eller reglerne blev brudt'];
-export const HOST_TRICKS={wording:{name:'Ændret spørgsmål',accusation:0},swap:{name:'Ombyttede svar',accusation:1},arithmetic:{name:'Forkert regnestykke',accusation:2},double:{name:'Manglende dobbeltbonus',accusation:3},fee:{name:'Uanmeldt gebyr',accusation:3}};
+export const ACCUSATIONS=['Spørgsmålet eller svar-instruktionen blev ændret','To svarmuligheder byttede plads','Slutsummen er regnet forkert','Et nyt gebyr blev tilføjet'];
+export const HOST_TRICKS={wording:{name:'Ændret spørgsmål eller instruktion',accusation:0},swap:{name:'Ombyttede svar',accusation:1},arithmetic:{name:'Forkert regnestykke',accusation:2},double:{name:'Manglende dobbeltbonus',accusation:3},fee:{name:'Uanmeldt gebyr',accusation:3}};
+export function quizmasterAccusations(s){const labels=[...ACCUSATIONS];if((s.event?.type||s.lastRuling?.kind)==='double'||(s.double&&(s.event?.type||s.lastRuling?.kind)!=='fee'))labels[3]='Den lovede dobbeltbonus blev ikke udbetalt';return labels;}
 const LIVE_PHASES=['answer','audit'];
 const delay=s=>1100+Math.floor(modeRandom(s)*1900);
 
@@ -10,14 +11,14 @@ export function makeQuizmaster({players,questions,questionSeconds=25,quizmasterR
  const s={game:'quizmaster',version:2,mode:'collaborative',players:players.map(name=>({name,score:0,correct:0,objections:0})),questions,seed:modeSeed(seed),total,round:0,qIndex:0,phase:'host-briefing',answers:{},ready:[],result:null,paused:false,questionSeconds,questionRemaining:0,questionDeadline:clock,teamScore:0,evidence:0,evidenceTarget:Math.max(3,Math.ceil(total*.5)),jackpotGoal:players.length*100*total*.4,objectionSeconds:Math.max(1,Math.min(3,Number(objectionSeconds)||3)),history:[],won:false,showStartedAt:clock,banterIndex:0,showCue:0,showCueType:null};
  const lesson=modeShuffle(s,['swap','arithmetic','wording','double','fee']);
  const honest=1+Math.floor(modeRandom(s)*Math.max(1,total-5));
- s.plans=Array.from({length:total},(_,i)=>i>=total-3?[lesson[i%5],lesson[(i+2)%5]]:i===honest||i===honest+2?[]:[lesson[i%5]]);
+ s.version=3;s.plans=Array.from({length:total},(_,i)=>i<total-3&&(i===honest||i===honest+2)?[]:[lesson[i%5]]);
  return s;
 }
 function cue(s,type){s.showCue=(s.showCue||0)+1;s.showCueType=type;}
 function beginRound(s,now){
  s.qIndex=s.round;s.original={...s.questions[s.qIndex],options:[...s.questions[s.qIndex].options]};
  s.liveOptions=[...s.original.options];s.liveMap=[0,1,2,3];s.liveInstruction='Vælg det rigtige svar.';s.liveQuestion=s.original.question;s.liveFee=0;
- s.plan=[...s.plans[s.round]];s.eventIndex=0;s.event=null;s.lastRuling=null;s.auditStarted=false;s.auditDeadline=null;s.nextEventAt=null;s.frozenAt=null;s.falseUsed=false;s.protestOpen=false;s.transitionDeadline=null;
+ s.plan=s.plans[s.round].slice(0,1);s.eventIndex=0;s.event=null;s.lastRuling=null;s.auditStarted=false;s.auditDeadline=null;s.nextEventAt=null;s.frozenAt=null;s.falseUsed=false;s.protestOpen=false;s.transitionDeadline=null;s.accusationLabels=null;s.protestReason=null;
  s.answers={};s.ready=[];s.result=null;s.caught=[];s.missed=[];s.objections=[];s.accusations={};s.bonus=0;s.penalties=0;s.bankBefore=s.teamScore;s.earned=0;s.claimedAward=0;s.claimedTotal=s.teamScore;
  s.double=s.plan.includes('double')||s.round%3===2;s.rate=s.double?200:100;s.finale=s.round>=s.total-3;s.reaction=(s.finale?Math.min(2,s.objectionSeconds):s.objectionSeconds)*1000;
  s.phase='answer';s.questionRemaining=(s.questionSeconds||0)*1000;s.questionDeadline=now+s.questionRemaining;s.banterAt=now+4200;s.banterIndex=s.round;
@@ -30,7 +31,7 @@ function queueEvent(s,now){
  if((earlyType(type)&&Object.keys(s.answers).length>0)||s.auditStarted)s.nextEventAt=now+delay(s);
 }
 function originalAward(s){return Object.values(s.answers).filter(a=>a===s.original.answer).length*s.rate;}
-function stolenFor(s,type){return type==='double'?s.earned/2:type==='fee'||type==='arithmetic'?100:Math.min(s.earned,100);}
+function stolenFor(s,type){return type==='double'?s.earned/2:type==='fee'||type==='arithmetic'?100:0;}
 function updateLedger(s){
  s.earned=originalAward(s);const types=[...s.missed,...(s.event?[s.event.type]:[])];
  const theft=types.reduce((n,t)=>n+stolenFor(s,t),0),arithmetic=types.filter(t=>t==='arithmetic').length*100;
@@ -61,7 +62,7 @@ function finishRound(s,now){
  s.result={answers:{...s.answers},answer:s.original.answer,correctPlayers:correct,earned:s.earned,stolen:theft,bonus:s.bonus,penalty:s.penalties,caught:[...s.caught],missed:[...s.missed],honest:s.plan.length===0,bankBefore:s.bankBefore,total:s.teamScore};
  s.history.push({round:s.round+1,...s.result});s.phase='reveal';s.ready=[];s.transitionDuration=6500;s.transitionDeadline=now+s.transitionDuration;cue(s,'receipt');
 }
-function openAccusation(s,now){s.returnPhase=s.phase;s.frozenAt=now;s.protestOpen=false;s.phase='accuse';s.accuseDeadline=now+8000;}
+function openAccusation(s,now){s.returnPhase=s.phase;s.frozenAt=now;s.protestOpen=false;s.phase='accuse';s.accuseDeadline=now+12000;s.accusationLabels=quizmasterAccusations(s);}
 export function quizmasterQuestion(s){return s.original||s.questions[s.qIndex];}
 export function quizmasterInput(s,player,choice,now){
  if(s.paused||!s.players[player]||!Number.isInteger(choice)||choice<0||choice>3)return false;
@@ -80,20 +81,24 @@ export function quizmasterBuzz(s,player,now){
  if(s.protestOpen){if(now>=s.objectionDeadline||s.objections.includes(player))return false;s.objections.push(player);cue(s,'buzz');return true;}
  const valid=!!s.event&&now<s.event.deadline;if(!valid&&s.falseUsed)return false;
  s.objectionDeadline=valid?s.event.deadline:now+s.reaction;s.objectionValid=valid;s.protestOpen=true;s.objections=[player];s.accusations={};
+ s.protestReason=valid?null:s.missed.length?'late':'no-change';
  if(!valid){s.falseUsed=true;s.nextEventAt=null;}
  cue(s,'buzz');return true;
 }
 function ruleOnObjection(s,now){
- const vote=modeVote(s.accusations,4),expected=s.objectionValid&&s.event?HOST_TRICKS[s.event.type].accusation:null,success=expected!==null&&vote.choice===expected,kind=s.event?.type;
+ const vote=modeVote(s.accusations,4),expected=s.objectionValid&&s.event?HOST_TRICKS[s.event.type].accusation:null,correctAccusers=s.objections.filter(i=>s.accusations[i]===expected),success=expected!==null&&correctAccusers.length>0,kind=s.event?.type;
  if(success){
   s.evidence++;s.bonus+=s.objections.length*100;for(const i of s.objections){s.players[i].objections++;s.players[i].score+=100;}
   finishEvent(s,true,now);s.liveQuestion=s.original.question;s.liveInstruction='Vælg det rigtige svar.';s.liveOptions=[...s.original.options];s.liveMap=[0,1,2,3];s.liveFee=0;
  }else{s.penalties+=100;if(s.objectionValid)finishEvent(s,false,now);}
- s.lastRuling={success,expected,choice:vote.choice,kind,players:[...s.objections],bonus:success?s.objections.length*100:0,falseAlarm:!s.objectionValid};
+ s.lastRuling={success,expected,choice:vote.choice,kind,players:[...s.objections],correctAccusers,expectedLabel:expected===null?null:(s.accusationLabels||quizmasterAccusations(s))[expected],bonus:success?s.objections.length*100:0,falseAlarm:!s.objectionValid,reason:s.protestReason};
  s.phase='ruling';s.ready=[];s.transitionDuration=3800;s.transitionDeadline=now+s.transitionDuration;updateLedger(s);cue(s,success?'caught':'rejected');
 }
 function upgrade(s,now){
- if(s.version===2)return;s.version=2;s.showStartedAt=now;s.banterIndex=0;s.banterAt=now+4200;s.showCue=0;
+ if(s.version===3)return;s.version=3;s.showStartedAt=now;s.banterIndex=0;s.banterAt=now+4200;s.showCue=0;
+ s.plans=s.plans.map(p=>p.slice(0,1));
+ if(s.plan){s.plan=s.event?[s.event.type]:s.plan.slice(0,1);s.eventIndex=s.event?0:Math.min(s.eventIndex,1);if(s.eventIndex>=s.plan.length)s.nextEventAt=null;}
+ if(s.phase==='accuse')s.accusationLabels=quizmasterAccusations(s);
  if(s.phase==='objection'){s.phase=s.returnPhase||'answer';s.protestOpen=true;s.accusations={};if(Number.isFinite(s.frozenAt))s.questionDeadline+=now-s.frozenAt;s.frozenAt=null;}
  if(['ruling','reveal'].includes(s.phase)){s.transitionDuration=s.phase==='ruling'?3800:6500;s.transitionDeadline=now+s.transitionDuration;}
 }

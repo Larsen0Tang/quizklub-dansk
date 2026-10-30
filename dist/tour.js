@@ -1,10 +1,11 @@
 import {modeSeed,modeRandom,modeShuffle,modeReady} from './mode-common.js';
-import {TOUR_REGIONS,tourGenerated} from './tour-challenges.js';
+import {TOUR_REGIONS,tourGenerated,tourMatches} from './tour-challenges.js';
 
 export function tourDeck(bank,settings={},rng=Math.random){
  const shuffled=items=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  const valid=bank.filter(q=>!q.needsReview&&q.options?.length===4);
- const trivia=shuffled(valid.filter(q=>q.kind==='trivia'&&Number.isInteger(q.answer))).slice(0,100);
+ const pools=['university',...TOUR_REGIONS.filter(r=>r.categories).map(r=>r.id)].flatMap(id=>shuffled(valid.filter(q=>tourMatches(q,id))).slice(0,id==='university'?60:32));
+ const trivia=[...new Map(pools.map(q=>[q.id,q])).values()];
  const personal=shuffled(valid.filter(q=>q.kind==='personal')).slice(0,60);
  if(trivia.length<4||((settings.players||1)>1&&personal.length<2))throw Error('Verdensrejsen mangler viden- eller venne-spørgsmål.');
  return [...trivia,...personal];
@@ -20,10 +21,11 @@ export function tourEligible(s){
  return [];
 }
 function timer(s,now){s.questionRemaining=s.questionSeconds*1000;s.questionDeadline=now+s.questionRemaining;}
-function sourceQuestion(s,kind){let pool=s.questions.filter(q=>q.kind===kind&&!s.usedIds.includes(q.id));if(!pool.length)pool=s.questions.filter(q=>q.kind===kind);if(!pool.length)throw Error('Spørgsmålspakken er tom.');const q=pool[Math.floor(modeRandom(s)*pool.length)];s.usedIds.push(q.id);s.qIndex=s.questions.indexOf(q);return {...q,options:[...q.options]};}
+export function tourAvailable(s,region){return region==='neighbourhood'?s.players.length>1:s.questions.some(q=>tourMatches(q,region))||!TOUR_REGIONS.find(r=>r.id===region)?.categories;}
+function sourceQuestion(s,kind,region){const matches=q=>kind==='personal'?q.kind===kind:tourMatches(q,region);let pool=s.questions.filter(q=>matches(q)&&!s.usedIds.includes(q.id));if(!pool.length)pool=s.questions.filter(matches);if(!pool.length)throw Error('Spørgsmålspakken er tom.');const q=pool[Math.floor(modeRandom(s)*pool.length)];s.usedIds.push(q.id);s.qIndex=s.questions.indexOf(q);return {...q,options:[...q.options]};}
 function challenge(s,region){
  s.region=region;s.answers={};s.ready=[];s.result=null;s.secret=null;s.subject=null;
- s.challenge=['university','neighbourhood'].includes(region)?sourceQuestion(s,region==='university'?'trivia':'personal'):tourGenerated(s,region);
+ s.challenge=['university','neighbourhood'].includes(region)||TOUR_REGIONS.find(r=>r.id===region)?.categories?sourceQuestion(s,region==='neighbourhood'?'personal':'trivia',region):tourGenerated(s,region);
  if(region==='neighbourhood'){const p=s.players[s.active];s.subject=(s.active+1+p.friendVisits%(s.players.length-1))%s.players.length;p.friendVisits++;}
  s.phase='tour-brief';
 }
@@ -47,9 +49,9 @@ export function tourInput(s,player,choice,now=0){
  const phase=s.phase;if(tourTick(s,now)&&s.phase!==phase)return true;
  if(s.phase==='tour-map'){
   if(player!==s.active)return false;
-  if(choice===3){s.page=1-s.page;return true;}
+  if(choice===3){s.page=(s.page+1)%Math.ceil(TOUR_REGIONS.length/3);return true;}
   const r=TOUR_REGIONS[s.page*3+choice];
-  if(s.players[player].stamps.includes(r.id)||(r.id==='neighbourhood'&&s.players.length===1))return false;
+  if(!r||s.players[player].stamps.includes(r.id)||!tourAvailable(s,r.id))return false;
   s.players[player].location=r.id;challenge(s,r.id);return true;
  }
  if(s.phase==='tour-secret'){

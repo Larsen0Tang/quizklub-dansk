@@ -12,7 +12,7 @@ kan serverudgaven i kildekodepakken bruges over localhost, eller en godkendt web
 En indbygget app-browser kan ikke nødvendigvis åbne lokale HTML-filer. Brug din almindelige browser.
 
 SPIL
-The Questionable World Tour: Rejs mellem seks evner, saml fire stempler, og vind finalen i centrum.
+The Questionable World Tour: Rejs mellem 15 emner og evner, saml fire stempler, og vind finalen i centrum.
 Pointless: Skriv sjældne svar på tur. Laveste samlede score vinder; forkert svar koster 100.
 Unqualified Heroes: Samarbejd om tre forgrenede kategoriveje, fælles liv og monsterkampe.
 Sue the Quizmaster: Besvar quizzen, fang værtens synlige snyd med rød buzzer, og saml beviser.
@@ -48,10 +48,12 @@ Opsætning indeholder en test af alle fem knapper og en hurtighedstest.
 
 THE QUESTIONABLE WORLD TOUR
 Den tvivlsomme verdensrejse spilles med 1–4 spillere eller hold og de sædvanlige buzzere.
-Den rejsende vælger en region med A–C. D skifter mellem de to sider med tre rejsemål hver.
+Den rejsende vælger en region med A–C. D skifter mellem fem sider med tre rejsemål hver.
 Alle svarer på udfordringen, men kun den rejsende får et stempel ved et rigtigt svar.
 De øvriges rigtige svar tælles også i passet; de afgør ikke, hvem der vinder rejsen.
 Universitetet bruger generel viden og Disney fra de eksisterende pakker.
+Nye destinationer: Geografi, Flag, Historie, Ordsprog, Dyr, Naturvidenskab, Sport, Musik og Film.
+Hvert emne har sin egen spørgsmålspulje. Flag vises som tegninger; ordsprog har danske svar.
 Udkigsposten viser et torv med 12 motiver; efter kiggetiden ændres præcis ét motiv.
 Mindernes Allé viser en rækkefølge med fem eller seks ting. De skjules, før spørgsmålet vises.
 Det Skæve Tårn laver logikopgaver med adgangskrav, talrækker og rækkefølger.
@@ -59,12 +61,12 @@ Målemarkerne viser bolsjer eller en delvist farvet mark; vælg det nærmeste sk
 Nabolaget bruger Vennekender: en anden spiller låser sit valg først, derefter gætter de øvrige.
 Naboen kan ikke selv gætte; rollen fordeles mellem de andre ved gentagne besøg.
 Svar skjules, til alle har svaret eller svartiden er slut. Figurerne vises ved valgene bagefter.
-Saml fire forskellige stempler. De to øvrige regioner kan fravælges helt.
+Saml fire forskellige stempler. Du vælger frit fire af de 15 regioner.
 Tryk rød på kortet på din tur for at rejse til centrum, når du har mindst fire stempler.
 Finalen vælger tre forskellige indsamlede regioner. To rigtige svar vinder; to fejl afslutter forsøget.
 Et tabt forsøg bevarer passets stempler, og du kan prøve centrum igen på din næste tur.
 Første spiller gennem finalen vinder. Ingen bliver elimineret. I solo er Nabolaget lukket;
-fire af de fem andre regioner er nok. Et stempel kan ikke samles to gange.
+fire af de 14 andre regioner er nok. Et stempel kan ikke samles to gange.
 Kiggetiden er 6, 8 eller 12 sekunder. En valgfri svartimer starter med fuld tid efter kiggetiden.
 Rød betyder klar mellem faser; alle skal trykke, eller værten kan bruge skærmens næste-knap.
 Pause, gemt spil og Spil igen bevarer timer, hold og controller-tilknytninger.
@@ -111,10 +113,12 @@ Snydet sker uannonceret og på varierende tidspunkter. Der er ingen synlig reakt
 Quizkortet bliver på skærmen efter første protest, og de øvrige kan stadig svare.
 Tryk rød inden fristen fra selve ændringen. Råb til hinanden: hver rettidig buzzer giver 100 ekstra point
 ved en rigtig anklage. Fristen regnes fra ændringen, ikke fra den første protest.
-Når den skjulte frist er udløbet, får de rettidige spillere 8 sekunder til at vælge A–D: ændret spørgsmål, ombyttede svar, regnefejl
-eller brudt bonus/regel. Flest stemmer afgør anklagen. Lighed eller ingen valg taber protesten.
+Når den skjulte frist er udløbet, får de rettidige spillere 12 sekunder til at vælge A–D: ændret spørgsmål, ombyttede svar, regnefejl
+eller et konkret gebyr/den manglende dobbeltbonus. Den relevante anklage er altid blandt de fire.
+Én korrekt anklage fra en rettidig buzzer er nok for hele holdet; uenighed kan ikke annullere den.
 En rigtig protest annullerer tricket og giver ét bevis. Forkerte og falske protester koster 100 point.
-Ærlige runder forekommer. De sidste tre runder kombinerer to tricks og højst 2 sekunders reaktion.
+Ærlige runder forekommer. Der er højst ét trick pr. spørgsmål, også i finalen med højst 2 sekunders reaktion.
+Ændret spørgsmål eller ombyttede svar ændrer ikke også regnskabet.
 Nå både det viste pointmål og bevismål for at vinde. Spil igen bevarer hele opsætningen.
 Viggo Vindfidus kommenterer spillet og reagerer med seks udtryk. Svindelmåleren stiger
 ved beviste anklager, og hans selvtillid falder. Hemmelige tricks giver ingen lyd eller humørskift.
@@ -199,3 +203,7 @@ De nye tests dækker hele spil med 1–4 deltagere, samtidig skade, monsterregle
 Originale designikoner er SVG, og tv-programmernes grafik eller varemærker anvendes ikke som branding.
 Pointless-tests dækker aliaser, ugyldige svar, hemmeligholdelse, rotation, timerslut, pauser,
 gemte spil, genstart, rettelser, annullering af runder, dataintegritet og delt sejr.
+
+DEN VARME KARTOFFEL
+Standardlunten er 15 sekunder (valg: 10, 15, 20 eller 30). Hver rigtig aflevering giver fuld tid til den næste holder.
+Forkert svar trækker 3 sekunder uden nulstilling. Spillet bruger korte, lette hverdagsspørgsmål med egne kategorier.

@@ -8,7 +8,7 @@ import {newSession,sessionSetup} from '../dist/celebration.js';
 const bank=[...Array.from({length:16},(_,i)=>({id:'t'+i,kind:'trivia',question:'Spørgsmål '+i,options:['Ja','Nej','Måske','Aldrig'],answer:i%4})),...Array.from({length:8},(_,i)=>({id:'p'+i,kind:'personal',question:'Vælg '+i,options:['Flyve','Svømme','Løbe','Danse'],answer:null}))];
 const names=['Anna','Bo','Clara','Dan'];
 function game(n=2,extras={}){return makeTour({players:names.slice(0,n),questions:bank,seed:12345,...extras});}
-function visit(s,region,now=0){if(s.phase==='tour-intro')tourAdvance(s,now);assert.equal(s.phase,'tour-map');const index=TOUR_REGIONS.findIndex(r=>r.id===region);if(s.page!==Math.floor(index/3))tourInput(s,s.active,3,now);assert(tourInput(s,s.active,index%3,now));assert.equal(s.phase,'tour-brief');}
+function visit(s,region,now=0){if(s.phase==='tour-intro')tourAdvance(s,now);assert.equal(s.phase,'tour-map');const index=TOUR_REGIONS.findIndex(r=>r.id===region);while(s.page!==Math.floor(index/3))tourInput(s,s.active,3,now);assert(tourInput(s,s.active,index%3,now));assert.equal(s.phase,'tour-brief');}
 function start(s,now=0){assert(tourAdvance(s,now));if(s.phase==='tour-observe'){now+=s.tourObserveSeconds*1000;tourTick(s,now);assert.equal(s.phase,'tour-cover');now+=650;tourTick(s,now);}return now;}
 function answerAll(s,now=0,activeCorrect=true){if(s.phase==='tour-secret')tourInput(s,s.subject,2,now);const answer=s.region==='neighbourhood'?s.secret:tourQuestion(s).answer;for(const i of tourEligible(s))tourInput(s,i,i===s.active&&!activeCorrect?(answer+1)%4:answer,now);assert.equal(s.phase,'tour-result');}
 
@@ -74,7 +74,7 @@ test('Finale needs four distinct stamps, draws mastered regions and preserves st
  assert.equal(s.players[0].stamps.length,4);assert(tourReady(s,0));assert.equal(new Set(s.finale.regions).size,3);assert(s.finale.regions.every(r=>s.players[0].stamps.includes(r)));
  for(let i=0;i<2;i++){answerAll(s,start(s),false);tourAdvance(s);}assert.equal(s.phase,'tour-map');assert.equal(s.players[0].stamps.length,4);assert.equal(s.winner,null);assert(tourReady(s,0));
 });
-test('Complete games for 1–4 players: four of six stamps, final success, no elimination',()=>{
+test('Complete games for 1–4 players: four distinct stamps, final success, no elimination',()=>{
  for(const n of [1,2,3,4]){
   const s=game(n);for(const id of ['university','lookout','logic','estimate'])for(let p=0;p<n;p++){visit(s,id);answerAll(s,start(s));tourAdvance(s);}
   assert(s.players.every(p=>p.stamps.length===4));assert(tourReady(s,0));answerAll(s,start(s),false);tourAdvance(s);answerAll(s,start(s));tourAdvance(s);answerAll(s,start(s));assert(s.result.finaleWon);tourAdvance(s);assert.equal(s.phase,'finished');assert.equal(s.winner,0);assert.equal(s.finale.correct,2);assert.equal(s.finale.played,3);assert(tourView(s).includes('er verdensmester'));

@@ -1,4 +1,5 @@
 // Original Quizklub travel illustrations. No external assets, fonts, or SVG IDs.
+import {tourTopicArt} from './tour-topic-art.js';
 const TOUR_INK='#263b3d',TOUR_CREAM='#fff4dc';
 function tourFace(x,y,mood='happy',size=1){
  const eyes=mood==='win'?'<path d="M-13 0q4-7 8 0m10 0q4-7 8 0"/>':`<ellipse cx="-9" rx="4.2" ry="5.2" fill="${TOUR_CREAM}" stroke="none"/><ellipse cx="9" rx="4.2" ry="5.2" fill="${TOUR_CREAM}" stroke="none"/><circle cx="${mood==='thinking'?-8:-9}" cy="1" r="2" fill="${TOUR_INK}" stroke="none"/><circle cx="${mood==='thinking'?10:9}" cy="1" r="2" fill="${TOUR_INK}" stroke="none"/>`;
@@ -10,6 +11,7 @@ function tourWindow(x,y,color='#536d72'){return `<rect x="${x}" y="${y}" width="
 function tourTree(x,y,color='#97c6a8'){return `<path d="M${x} ${y+16}v19" fill="none" stroke="#a88067" stroke-width="5" stroke-linecap="round"/><circle cx="${x-6}" cy="${y+7}" r="10" fill="${color}"/><circle cx="${x+6}" cy="${y+7}" r="10" fill="${color}"/><circle cx="${x}" cy="${y-2}" r="10" fill="${color}"/>`;}
 
 export function tourLandmark(region,mood='happy'){
+ const topic=tourTopicArt(region,mood);if(topic)return topic;
  const known=['university','lookout','memory','logic','estimate','neighbourhood','centre'];
  if(!known.includes(region))region='centre';
  if(!['happy','win','thinking','oops'].includes(mood))mood='happy';

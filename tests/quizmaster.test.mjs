@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makeQuizmaster,quizmasterInput,quizmasterBuzz,quizmasterAdvance,quizmasterTick,quizmasterPersona,HOST_TRICKS} from '../dist/quizmaster.js';
+import {makeQuizmaster,quizmasterInput,quizmasterBuzz,quizmasterAdvance,quizmasterTick,quizmasterPersona,quizmasterAccusations,HOST_TRICKS} from '../dist/quizmaster.js';
 import {pause,resume,newModeSnapshot,newModeInputs,questionActive} from '../dist/modes.js';
 import {newSession,sessionSetup} from '../dist/celebration.js';
 import {newModeView} from '../dist/mode-views.js';
@@ -53,8 +53,8 @@ test('A false protest cannot turn valid if a scheduled trick would have happened
 test('Payout tricks wait for all answers; arithmetic is provable even with no winnings',()=>{
  const s=show(['arithmetic']);quizmasterInput(s,0,1,100);quizmasterTick(s,1500);assert.equal(s.event,null);for(let i=1;i<4;i++)quizmasterInput(s,i,1,1500);quizmasterTick(s,s.nextEventAt);assert.equal(s.phase,'audit');assert.equal(s.claimedTotal,-100);assert.notEqual(Math.max(0,s.bankBefore+s.claimedAward),s.claimedTotal);
 });
-test('Zero-earned double bonus creates no invisible trick and does not block a later event',()=>{
- const s=show(['double','arithmetic']);for(let i=0;i<4;i++)quizmasterInput(s,i,1,100);const at=s.nextEventAt;quizmasterTick(s,at);assert.equal(s.event,null);assert.equal(s.eventIndex,1);quizmasterTick(s,at+100);quizmasterTick(s,s.nextEventAt);assert.equal(s.event.type,'arithmetic');
+test('Zero-earned double bonus creates no invisible trick and never queues a second event',()=>{
+ const s=show(['double','arithmetic']);for(let i=0;i<4;i++)quizmasterInput(s,i,1,100);const at=s.nextEventAt;quizmasterTick(s,at);assert.equal(s.event,null);assert.equal(s.eventIndex,1);quizmasterTick(s,s.auditDeadline);assert.equal(s.phase,'reveal');assert.equal(s.event,null);assert.deepEqual(s.result.missed,[]);
 });
 test('Non-arithmetic tricks preserve internally consistent visible sums',()=>{
  for(const kind of ['swap','wording','fee','double']){const s=show([kind]);s.bankBefore=1000;arm(s,true);assert.equal(s.claimedTotal,Math.max(0,s.bankBefore+s.claimedAward));}
@@ -86,7 +86,7 @@ test('Complete shows flow automatically to the final verdict for one through fou
    if(s.phase==='answer')for(let i=0;i<count;i++)if(s.answers[i]===undefined)quizmasterInput(s,i,s.liveMap.indexOf(s.original.answer),now);
    quizmasterTick(s,now);
   }
-  assert.equal(s.phase,'finished');assert.equal(s.won,catchAll);assert.equal(s.history.length,8);assert(s.history.some(r=>r.honest));assert(s.history.slice(-3).every(r=>(catchAll?r.caught:r.missed).length===2));
+  assert.equal(s.phase,'finished');assert.equal(s.won,catchAll);assert.equal(s.history.length,8);assert(s.history.some(r=>r.honest));assert(s.history.slice(-3).every(r=>(catchAll?r.caught:r.missed).length===1));
  }
 });
 test('Replay retains both new modes, names, timers and physical controller assignments',()=>{

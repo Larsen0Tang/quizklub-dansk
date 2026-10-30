@@ -5,7 +5,7 @@ export const COLORS=['#60a5fa','#fb923c','#4ade80','#facc15'];
 export function shuffle(items,rng=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function majority(answers,eligible){const counts=[0,0,0,0];for(const p of eligible){if(Number.isInteger(answers[p]))counts[answers[p]]++;}const max=Math.max(...counts);const winners=counts.map((n,i)=>n===max&&n>0?i:-1).filter(i=>i>=0);return {choice:winners.length===1?winners[0]:null,tied:winners.length!==1,counts};}
 export function eligiblePlayers(s){if(s.game==='million'&&s.mode==='competition')return s.players.map((p,i)=>p.alive?i:-1).filter(i=>i>=0);if(s.game==='guru')return s.phase==='subject'?[s.subject]:s.players.map((_,i)=>i).filter(i=>i!==s.subject);if(s.game==='potato')return [s.holder];return s.players.map((_,i)=>i);}
-export function makeGame({game,mode='competition',players,questions,rounds=8,fuse=40,cycles=2,questionSeconds=0,clock=0}){
+export function makeGame({game,mode='competition',players,questions,rounds=8,fuse=15,cycles=2,questionSeconds=0,clock=0}){
  if(!questions.length)throw new Error('Ingen egnede spørgsmål i det valgte udvalg.');
  if(game==='guru'&&players.length<2)throw new Error('Vennekender kræver mindst to spillere eller hold.');
  const total=game==='million'||game==='logic'?Math.min(15,questions.length):game==='guru'?players.length*cycles:rounds;
@@ -23,7 +23,7 @@ export function submit(s,player,choice,now=performance.now()){
   tick(s,now);if(s.phase!=='answer')return false;
   const correct=choice===currentQuestion(s).answer;
   s.result={correct,player,choice,answer:currentQuestion(s).answer,question:currentQuestion(s),event:correct?'pass':'penalty'};
-  if(correct){s.players[player].correct++;s.players[player].score+=100;s.passes++;s.holder=(s.holder+1)%s.players.length;}else{s.deadline-=3000;}
+  if(correct){s.players[player].correct++;s.players[player].score+=100;s.passes++;s.deadline=now+s.fuse*1000;s.remaining=s.fuse*1000;s.holder=(s.holder+1)%s.players.length;}else{s.deadline-=3000;}
   rememberRound(s,{[player]:choice},s.result.answer,{potato:true});s.qIndex++;resetQuestionTimer(s,now);tick(s,now);return true;
  }
  if(!['answer','subject','predict','revote'].includes(s.phase)||!eligiblePlayers(s).includes(player)||s.answers[player]!==undefined)return false;
@@ -104,6 +104,7 @@ export function buildDeck(bank,{game,rounds=8,players=4,cycles=2},rng=Math.rando
   if(rated.length>=15){for(let i=1;i<=15;i++){const sorted=[...rated].sort((a,b)=>Math.abs(a.difficulty-i)-Math.abs(b.difficulty-i));pull(sorted);}}else for(let i=0;i<15;i++)pull(pool);
  }else{const n=game==='guru'?players*cycles:Math.max(150,rounds*30);for(let i=0;i<Math.min(n,pool.length);i++)pull(pool);}
  if(game==='million'&&chosen.length<15)throw new Error('Milliontrappen kræver mindst 15 forskellige spørgsmål.');
+ if(!chosen.length)throw new Error('Ingen ubrugte spørgsmål i udvalget.');
  if(game==='guru'&&chosen.length<players*cycles)throw new Error('For få spørgsmål til lige mange ture. Vælg færre runder.');
  return chosen;
 }

@@ -1,4 +1,5 @@
 import {TOUR_ITEMS} from './tour-challenges.js';
+import {TOUR_FLAGS} from './tour-topic-data.js';
 const te=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function tourItem(id){
  const item=TOUR_ITEMS.find(x=>x.id===id)||TOUR_ITEMS[0];
@@ -7,6 +8,7 @@ export function tourItem(id){
 }
 export function tourVisual(q,stage){
  const v=q.visual;if(!v)return '';
+ if(v.type==='flag')return `<div class="tour-flag" role="img" aria-label="Landets flag — vælg landet nedenfor">${TOUR_FLAGS.find(f=>f.id===v.id)?.svg||''}</div>`;
  if(v.type==='observation')return `<div class="tour-scene" aria-label="${stage==='observe'?'Torvet før ændringen':'Torvet efter ændringen'}">${(stage==='observe'?v.before:v.after).map((id,i)=>`<div class="tour-scene-place ${stage==='result'&&i===v.changed?'changed':''}"><b>${i+1}</b>${tourItem(id)}<span class="tour-awning"></span></div>`).join('')}</div>`;
  if(v.type==='memory')return stage==='observe'||stage==='result'?`<div class="tour-memory" aria-label="Bagagens rækkefølge">${v.sequence.map((id,i)=>`<div><b>${i+1}</b>${tourItem(id)}<small>${TOUR_ITEMS.find(x=>x.id===id).name}</small></div>`).join('')}</div>`:'<div class="tour-memory-hidden" aria-hidden="true">▤ &nbsp; ? &nbsp; ▤ &nbsp; ? &nbsp; ▤</div>';
  if(v.type==='quantity')return `<svg class="tour-estimate-art" viewBox="0 0 290 195" role="img" aria-label="Skål med rejsebolsjer. Vurder antallet."><rect x="4" y="4" width="282" height="187" rx="25" fill="#e7e4cb" stroke="#bfcbbb" stroke-width="4"/>${v.dots.map(d=>`<circle cx="${d.x}" cy="${d.y}" r="${d.r}" fill="${['#a780b9','#d27f84','#70a58e','#ddae55'][d.color]}" stroke="#fff7" stroke-width="1"/>`).join('')}</svg>`;
