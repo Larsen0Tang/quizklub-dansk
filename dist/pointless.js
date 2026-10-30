@@ -34,9 +34,13 @@ function recount(s){
  s.players.forEach((p,i)=>{Object.assign(p,{score:0,rawScore:0,bonus:0,valid:0,rare:0,zeros:0,best:null});for(const round of rounds){const a=round.answers[i];if(round.voided||!a)continue;p.rawScore+=a.score;p.bonus+=a.bonus||0;p.score+=a.score-(a.bonus||0);if(a.matchedId!==null){p.valid++;if(a.score<=5)p.rare++;if(a.bonus)p.zeros++;p.best=p.best===null?a.score:Math.min(p.best,a.score);}}});
 }
 function taken(s,a,except=null){return Object.entries(s.answers).some(([i,b])=>Number(i)!==except&&!['pass','timeout'].includes(b.status)&&((a.entityId&&a.entityId===(b.entityId||b.matchedId))||(a.text&&normalizePointlessAnswer(a.text)===normalizePointlessAnswer(b.text))));}
-function lockAnswer(s,a){
+function lockAnswer(s,a,now){
  if(taken(s,a)){s.error='Det svar er allerede brugt i denne runde. Vælg et andet.';return false;}
- const player=pointlessPlayer(s);s.answers[player]=a;s.lastAnswerPlayer=player;s.cursor++;s.draft='';s.review=null;s.error='';s.phase='pointless-feedback';
+ const player=pointlessPlayer(s);s.answers[player]=a;s.lastAnswerPlayer=player;s.cursor++;s.draft='';s.review=null;s.error='';s.phase='pointless-reveal';s.revealStartedAt=now;s.revealValue=100;s.revealDuration=pointlessRevealDuration(a.score);s.revealDeadline=now+s.revealDuration;s.feedbackSoundPlayed=false;return true;
+}
+export function pointlessRevealDuration(score){return score===100?1000:700+(100-Math.max(10,score))*45+Math.max(0,10-score)*140;}
+function finishReveal(s){
+ s.phase='pointless-feedback';s.revealValue=s.answers[s.lastAnswerPlayer].score;
  if(s.cursor===s.players.length){s.result={round:s.round,questionId:pointlessQuestion(s).id,answers:structuredClone(s.answers),order:[...s.order],voided:false};s.history.push(s.result);}recount(s);return true;
 }
 export function pointlessSubmit(s,text,now){
@@ -44,19 +48,27 @@ export function pointlessSubmit(s,text,now){
  const value=String(text??'').trim();if(!value||value.length>120){s.error='Skriv ét svar, eller vælg Pas.';return false;}s.draft=value;
  const a=matchPointlessAnswer(pointlessQuestion(s),value);if(taken(s,a)){s.error='Det svar er allerede brugt i denne runde. Vælg et andet.';return false;}
  if(['unknown','ambiguous'].includes(a.status)){s.questionRemaining=s.questionSeconds?Math.max(0,s.questionDeadline-now):0;s.review={text:value,candidates:a.candidates||[],search:value,status:a.status};s.phase='pointless-review';s.error='';return true;}
- return lockAnswer(s,a);
+ return lockAnswer(s,a,now);
 }
 export function pointlessReviewSearch(s,text){if(s.paused||s.phase!=='pointless-review')return false;s.review.search=String(text).slice(0,120);s.review.candidates=pointlessReviewCandidates(pointlessQuestion(s),s.review.search);return true;}
 export function pointlessResolve(s,id,now){
  if(s.paused||s.phase!=='pointless-review')return false;
  if(id==='edit'){s.phase='pointless-write';s.questionDeadline=now+s.questionRemaining;s.review=null;s.error='';return true;}
- if(id==='wrong')return lockAnswer(s,incorrect(s.review.text,'unknown',{manual:true}));
+ if(id==='wrong')return lockAnswer(s,incorrect(s.review.text,'unknown',{manual:true}),now);
  if(!s.review.candidates.some(a=>a.id===id))return false;
  const q=pointlessQuestion(s),a=q.answers.find(a=>a.id===id),c=s.review.candidates.find(a=>a.id===id),result=a?matched(q,a,s.review.text,{manual:true,matchMethod:'confirmed'}):incorrect(s.review.text,'incorrect',{entityId:id,canonical:c.text,manual:true});
- if(taken(s,result)){s.phase='pointless-write';s.questionDeadline=now+s.questionRemaining;s.review=null;s.error='Det svar er allerede brugt i denne runde. Vælg et andet.';return true;}return lockAnswer(s,result);
+ if(taken(s,result)){s.phase='pointless-write';s.questionDeadline=now+s.questionRemaining;s.review=null;s.error='Det svar er allerede brugt i denne runde. Vælg et andet.';return true;}return lockAnswer(s,result,now);
 }
-export function pointlessPass(s,now){if(s.paused||s.phase!=='pointless-write'||pointlessTick(s,now))return false;return lockAnswer(s,incorrect('','pass'));}
-export function pointlessTick(s,now){if(s.paused||s.phase!=='pointless-write'||!s.questionSeconds)return false;s.questionRemaining=Math.max(0,s.questionDeadline-now);return s.questionRemaining>0?false:lockAnswer(s,incorrect('','timeout'));}
+export function pointlessPass(s,now){if(s.paused||s.phase!=='pointless-write'||pointlessTick(s,now))return false;return lockAnswer(s,incorrect('','pass'),now);}
+export function pointlessTick(s,now){
+ if(s.paused)return false;
+ if(s.phase==='pointless-reveal'){
+  const elapsed=Math.max(0,now-s.revealStartedAt-700),target=s.answers[s.lastAnswerPlayer].score;
+  s.revealValue=Math.max(target,elapsed<=4050?100-Math.floor(elapsed/45):10-Math.floor((elapsed-4050)/140));
+  return now>=s.revealDeadline?finishReveal(s):false;
+ }
+ if(s.phase!=='pointless-write'||!s.questionSeconds)return false;s.questionRemaining=Math.max(0,s.questionDeadline-now);return s.questionRemaining>0?false:lockAnswer(s,incorrect('','timeout'),now);
+}
 export function pointlessAdvance(s){
  if(s.paused)return false;if(s.phase==='pointless-feedback'){s.phase=s.cursor<s.players.length?'pointless-handoff':'pointless-results';return true;}
  if(s.phase!=='pointless-results')return false;if(s.round+1>=s.total){s.phase='finished';return true;}

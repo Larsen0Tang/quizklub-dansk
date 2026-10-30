@@ -1,5 +1,5 @@
 // Original, offline-friendly Quizklub score. No audio files or third-party music.
-const QK_MUSIC_SCENES=new Set(['lobby','play','tense','celebration','silent']);
+const QK_MUSIC_SCENES=new Set(['lobby','play','tense','celebration','pointless-reveal','silent']);
 const QK_MUSIC_CHORDS=[[48,52,55],[45,48,52],[41,45,48],[43,47,50],[48,52,55],[40,43,47],[41,45,48],[43,47,50]];
 const QK_MUSIC_MELODY=[
  [76,79,null,76,74,72,null,67], [72,null,76,79,81,79,76,null],
@@ -41,6 +41,7 @@ export class QuizMusic{
  }
  setScene(scene){const next=QK_MUSIC_SCENES.has(scene)?scene:'silent';if(this.scene===next)return;this.scene=next;this._sync();}
  setGame(game){if(this.game===game)return;this.game=game;if(this.active?.name==='play'){this._stop();this._sync();}}
+ setRevealProgress(value){this.revealProgress=Math.max(0,Math.min(1,Number(value)||0));}
  setEnabled(enabled){this.enabled=!!enabled;this._sync();}
  setVolume(volume){this.volume=this._clamp(volume);if(this.context&&this.master){const param=this.master.gain;param.cancelScheduledValues(this.context.currentTime);param.setTargetAtTime(this.volume*.32,this.context.currentTime,.06);}this._sync();}
  _sync(){
@@ -55,7 +56,7 @@ export class QuizMusic{
    try{
     // Skip missed music after a sleeping/throttled tab rather than bunching notes together.
     if(scene.next<ctx.currentTime-.15)scene.next=ctx.currentTime+.035;
-    const bpm=scene.name==='tense'?132:scene.name==='lobby'?104:scene.name==='celebration'?116:({tour:106,pointless:94,million:96,logic:92,potato:124,guru:100,heroes:112,quizmaster:108}[this.game]||108);
+    const bpm=scene.name==='pointless-reveal'?112+(this.revealProgress||0)*44:scene.name==='tense'?132:scene.name==='lobby'?104:scene.name==='celebration'?116:({tour:106,pointless:94,million:96,logic:92,potato:124,guru:100,heroes:112,quizmaster:108}[this.game]||108);
     while(scene.next<ctx.currentTime+.12){this._step(scene,scene.step,scene.next,60/bpm/2);scene.step++;scene.next+=60/bpm/2;}
    }catch{this._stop();}
   };
@@ -97,6 +98,14 @@ export class QuizMusic{
  }
  _step(scene,step,at,eighth){
   const beat=step%8,bar=Math.floor(step/8)%8,chord=QK_MUSIC_CHORDS[bar];
+  if(scene.name==='pointless-reveal'){
+   const intensity=this.revealProgress||0;
+   this._tone(scene,[45,52,57,60][step%4],at,eighth*.65,.09,'sine');
+   if(beat%2===0)this._kick(scene,at,.08+intensity*.08);
+   this._tap(scene,at);
+   if(intensity>.7)this._tone(scene,[69,72,76,72][step%4],at,eighth*.45,.04,'triangle');
+   return;
+  }
   if(scene.name==='tense'){
    if(beat%2===0)this._tone(scene,beat%4===0?45:52,at,eighth*.65,.11,'sine');
    if(beat%2===1)this._tap(scene,at);

@@ -76,6 +76,10 @@ POINTLESS
 Vælg 1–4 spillere eller hold og 4, 6, 8 eller 12 spørgsmål. Ingen buzzere er nødvendige.
 Alle får samme spørgsmål. Tastaturet går på tur; tryk Jeg er klar, og skriv ét svar.
 Svaret er synligt under indtastningen. Tryk Enter eller Lås vores svar for straks at se pointene.
+Pointene afsløres ved at tælle fra 100 ned til svarets score. De sidste ti point falder langsommere.
+Original suspensemusik bygger op under tælleren, og et nul udløser fanfare, konfetti og en større fest.
+Totalen og en eventuel bonus afsløres først, når tælleren stopper. Pause og gemt spil fryser afsløringen.
+Musik og lyde følger de almindelige lydknapper; reduceret bevægelse respekteres.
 Det valgte svar vises på tavlen og kan ikke bruges igen i runden, heller ikke via synonym eller stavefejl.
 Gyldige svar giver 0–100 estimerede spilpoint. Forkert svar, pas og timeout giver 100.
 Et særligt sjældent nul giver desuden 50 bonuspoint trukket fra totalen. Totalen kan blive negativ.
@@ -183,6 +187,19 @@ Vælges kun generel viden, er trappen tilfældigt blandet uden en garanteret sv�
 1 %-klubben og Vennekender bruger deres dedikerede pakker. Quizværten kan bruge generel viden og Disney.
 Heltenes emneområder kombinerer generel viden, Disney og logik.
 Alle fem pakker kan gennemsøges i Spørgsmålsbanken. Kilder og licenser ligger i dist/data/ATTRIBUTION.txt.
+
+FÆLLES KATEGORIER — ALLE OTTE SPIL
+Åbn Kategorier i topmenuen eller via Vælg kategorier i spillets opsætning.
+21 emneknapper og 115 enkelte kildekategorier kan slås til og fra. Valgene gemmes straks i denne browser
+og gælder alle spil, nye runder fra nye spil, Spil igen og erstatningsspørgsmål. De tændes aldrig automatisk.
+Popkultur omfatter film/tv, musik, gaming og Disney. Et spørgsmål kræver alle sine kategorier aktiveret.
+Kildens kategori, spørgsmålstype og tydelige emneord bruges til sorteringen. Gamle blandede kategorier
+med usikre emnemærker fravælges også ved emnefiltrering. Kildematerialet er ikke semantisk faktatjekket.
+Verdensrejsen lukker også fravalgte genererede destinationer, herunder flag og ordsprog. Der skal være
+mindst fire åbne regioner; Heltene kræver mindst tre emneområder. Et for smalt udvalg viser en forklaring.
+Et igangværende spil med nyligt fravalgte emner fortsættes ikke automatisk: start det forfra med samme
+hold og controllere, eller slå de tidligere kategorier til igen. Gemte spil kontrolleres også ved genoptagelse.
+Valgene gemmes kun i denne browser. Sletning af browserdata eller skift af browser/computer nulstiller dem.
 
 GEMT PÅ COMPUTEREN
 Navne, valg, skjulte spørgsmål og brugt-historik gemmes i localStorage.

@@ -17,7 +17,7 @@ test('Tour is integrated with a bounded mixed deck and preserved replay settings
  const deck=buildDeck(bank,{...settings,players:4},()=>.4),s=newSession(settings,deck,0);
  assert.equal(s.game,'tour');assert.equal(makeGame({...settings,questions:deck}).phase,'tour-intro');
  const again=newSession(sessionSetup(s),deck,1000);assert.deepEqual(again.bindings,settings.bindings);assert.equal(again.tourObserveSeconds,12);assert.equal(again.questionSeconds,45);assert.deepEqual(again.players.map(p=>p.name),names);assert(again.players.every(p=>p.stamps.length===0));
- assert.throws(()=>tourDeck(bank.filter(q=>q.kind==='trivia'),{players:2}));
+ assert.doesNotThrow(()=>tourDeck(bank.filter(q=>q.kind==='trivia'),{players:2})); // Generated regions can now provide the four-stamp route without Nabolaget.
 });
 test('Only the traveller chooses routes, D pages, and a stamp cannot be earned twice',()=>{
  const s=game();tourAdvance(s);assert.equal(tourInput(s,1,0),false);assert.equal(tourReady(s,0),false);

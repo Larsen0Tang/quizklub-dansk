@@ -1,12 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {matchPointlessAnswer,pointlessScore,pointlessDeck,makePointless,pointlessPlayer,pointlessStartTurn,pointlessSubmit,pointlessPass,pointlessTick,pointlessAdvance,pointlessCorrect,pointlessVoidRound,pointlessRanking,pointlessResolve,pointlessReviewSearch} from '../dist/pointless.js';
+import {matchPointlessAnswer,pointlessScore,pointlessDeck,makePointless,pointlessPlayer,pointlessStartTurn,pointlessSubmit as pointlessSubmitRaw,pointlessPass as pointlessPassRaw,pointlessTick as pointlessTickRaw,pointlessAdvance,pointlessCorrect,pointlessVoidRound,pointlessRanking,pointlessResolve as pointlessResolveRaw,pointlessReviewSearch} from '../dist/pointless.js';
 import {normalizePointlessAnswer} from '../dist/pointless-match.js';
 import {POINTLESS_ENTITIES} from '../dist/pointless-entities.js';
 import {pointlessView,pointlessSetup,pointlessLibraryQuestion} from '../dist/pointless-view.js';
 import {pause,resume,newModeSnapshot,submit,ready} from '../dist/modes.js';
 import {newSession,sessionSetup} from '../dist/celebration.js';
+// Scoring regression tests inspect the state after the new timed reveal completes.
+function pointlessSubmit(...args){const result=pointlessSubmitRaw(...args);if(args[0].phase==='pointless-reveal')pointlessTickRaw(args[0],args[0].revealDeadline);return result;}
+function pointlessPass(...args){const result=pointlessPassRaw(...args);if(args[0].phase==='pointless-reveal')pointlessTickRaw(args[0],args[0].revealDeadline);return result;}
+function pointlessTick(...args){const result=pointlessTickRaw(...args);if(args[0].phase==='pointless-reveal')pointlessTickRaw(args[0],args[0].revealDeadline);return result;}
+function pointlessResolve(...args){const result=pointlessResolveRaw(...args);if(args[0].phase==='pointless-reveal')pointlessTickRaw(args[0],args[0].revealDeadline);return result;}
 const bank=JSON.parse(fs.readFileSync(new URL('../dist/data/pointless.json',import.meta.url),'utf8'));
 const forest=bank.find(q=>q.sourceId==='geo_forest_world_gte_50'),countries=bank.find(q=>q.sourceId==='geo_all_states');
 const towns=bank.find(q=>q.global_ambiguities?.holbaek&&q.answers.some(a=>a.id==='dkurban:10457'));
