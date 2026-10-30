@@ -1,17 +1,18 @@
-QUIZKLUB — SYV SPIL, ÉN SKÆRM
+QUIZKLUB — OTTE SPIL, ÉN SKÆRM
 
 Privat webudgave:
 https://quizklub-dansk-buzz.jona-larsen5340960.chatgpt.site
 
 NEMMEST: ÅBN QUIZKLUB.HTML
 Pak Quizklub-pakke.zip ud, og åbn Quizklub.html i Chrome eller Edge på en computer.
-HTML-filen indeholder alle syv spil og alle spørgsmål. Der er ingen installation.
+HTML-filen indeholder alle otte spil og alle spørgsmål. Der er ingen installation.
 Gem filen samme sted, hvis du vil bevare browserens lokale spillerindstillinger.
 USB-adgang afhænger af browserens tilladelser. Hvis den lokale fil ikke får USB-adgang,
 kan serverudgaven i kildekodepakken bruges over localhost, eller en godkendt webudgave over HTTPS.
 En indbygget app-browser kan ikke nødvendigvis åbne lokale HTML-filer. Brug din almindelige browser.
 
 SPIL
+The Questionable World Tour: Rejs mellem seks evner, saml fire stempler, og vind finalen i centrum.
 Pointless: Skriv sjældne svar på tur. Laveste samlede score vinder; forkert svar koster 100.
 Unqualified Heroes: Samarbejd om tre forgrenede kategoriveje, fælles liv og monsterkampe.
 Sue the Quizmaster: Besvar quizzen, fang værtens synlige snyd med rød buzzer, og saml beviser.
@@ -35,7 +36,7 @@ KOM I GANG
 
 Grøn cirkel, rød terning, gul stjerne og blå trekant følger spillerne gennem spillet.
 Figurerne tænker, låser svar, jubler og reagerer efter afsløringen. De afslører aldrig facit på forhånd.
-Alle syv spil har egen stemning, musikarrangement og tydeligere fremgang. De fire klassiske spil
+Alle otte spil har egen stemning, musikarrangement og tydeligere fremgang. De fire klassiske spil
 husker individuelle stimer og fælles pletskud; afslutningen viser højdepunkter fra den spillede tur.
 Heltenes rejse viser besøgte områder og kampresultater. Quizværtens finale fejrer beviser og protestbonus.
 Animationerne respekterer computerens indstilling for reduceret bevægelse. Musik og lyde kan slås fra.
@@ -44,6 +45,30 @@ Pointless bruger kun det fælles tastatur og kræver ingen controller-tilmelding
 Spil igen på resultatskærmen starter straks med samme spil, mode, spillere, controller-tilknytning,
 spørgsmålspakke, kategori og tidsindstillinger. Point nulstilles, og spørgsmålene blandes på ny.
 Opsætning indeholder en test af alle fem knapper og en hurtighedstest.
+
+THE QUESTIONABLE WORLD TOUR
+Den tvivlsomme verdensrejse spilles med 1–4 spillere eller hold og de sædvanlige buzzere.
+Den rejsende vælger en region med A–C. D skifter mellem de to sider med tre rejsemål hver.
+Alle svarer på udfordringen, men kun den rejsende får et stempel ved et rigtigt svar.
+De øvriges rigtige svar tælles også i passet; de afgør ikke, hvem der vinder rejsen.
+Universitetet bruger generel viden og Disney fra de eksisterende pakker.
+Udkigsposten viser et torv med 12 motiver; efter kiggetiden ændres præcis ét motiv.
+Mindernes Allé viser en rækkefølge med fem eller seks ting. De skjules, før spørgsmålet vises.
+Det Skæve Tårn laver logikopgaver med adgangskrav, talrækker og rækkefølger.
+Målemarkerne viser bolsjer eller en delvist farvet mark; vælg det nærmeste skøn.
+Nabolaget bruger Vennekender: en anden spiller låser sit valg først, derefter gætter de øvrige.
+Naboen kan ikke selv gætte; rollen fordeles mellem de andre ved gentagne besøg.
+Svar skjules, til alle har svaret eller svartiden er slut. Figurerne vises ved valgene bagefter.
+Saml fire forskellige stempler. De to øvrige regioner kan fravælges helt.
+Tryk rød på kortet på din tur for at rejse til centrum, når du har mindst fire stempler.
+Finalen vælger tre forskellige indsamlede regioner. To rigtige svar vinder; to fejl afslutter forsøget.
+Et tabt forsøg bevarer passets stempler, og du kan prøve centrum igen på din næste tur.
+Første spiller gennem finalen vinder. Ingen bliver elimineret. I solo er Nabolaget lukket;
+fire af de fem andre regioner er nok. Et stempel kan ikke samles to gange.
+Kiggetiden er 6, 8 eller 12 sekunder. En valgfri svartimer starter med fuld tid efter kiggetiden.
+Rød betyder klar mellem faser; alle skal trykke, eller værten kan bruge skærmens næste-knap.
+Pause, gemt spil og Spil igen bevarer timer, hold og controller-tilknytninger.
+De visuelle og logiske udfordringer er originale, genereret lokalt og virker også offline.
 
 POINTLESS
 Vælg 1–4 spillere eller hold og 4, 6, 8 eller 12 spørgsmål. Ingen buzzere er nødvendige.

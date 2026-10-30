@@ -55,7 +55,7 @@ export class QuizMusic{
    try{
     // Skip missed music after a sleeping/throttled tab rather than bunching notes together.
     if(scene.next<ctx.currentTime-.15)scene.next=ctx.currentTime+.035;
-    const bpm=scene.name==='tense'?132:scene.name==='lobby'?104:scene.name==='celebration'?116:({pointless:94,million:96,logic:92,potato:124,guru:100,heroes:112,quizmaster:108}[this.game]||108);
+    const bpm=scene.name==='tense'?132:scene.name==='lobby'?104:scene.name==='celebration'?116:({tour:106,pointless:94,million:96,logic:92,potato:124,guru:100,heroes:112,quizmaster:108}[this.game]||108);
     while(scene.next<ctx.currentTime+.12){this._step(scene,scene.step,scene.next,60/bpm/2);scene.step++;scene.next+=60/bpm/2;}
    }catch{this._stop();}
   };
