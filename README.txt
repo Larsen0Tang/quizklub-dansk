@@ -19,20 +19,30 @@ Vennekender: Hovedpersonen vælger i hemmelighed; de andre gætter. Lige mange t
 
 KOM I GANG
 1. Åbn spillet i Chrome eller Edge på en computer.
-2. Gå til Opsætning, vælg 1–4 spillere eller hold, og giv dem navne.
-3. Sæt Buzz-sættets USB-stik i computeren. Klik Tilslut USB-buzzere, og vælg enheden.
-4. Slip knapperne. Prøv alle fem knapper på hver handset i testvisningen.
-5. Vælg et spil og Konkurrence eller Samarbejde. Sæt gerne browseren i fuld skærm (F11).
-6. Blå=A, orange=B, grøn=C, gul=D. Rød betyder klar mellem runderne.
+2. Vælg et spil og derefter 1–4 spillere eller hold. Vennekender kræver mindst to.
+3. Sæt Buzz-sættets USB-stik i computeren. Klik Godkend USB-sæt, og vælg enheden.
+4. Tryk én ad gangen på jeres røde buzzere. Hver controller får den næste ledige figur.
+   I kan bruge hvilke som helst håndtag i sættet. Samme håndtag kan kun tilmeldes én gang.
+5. Skriv navnene under figurerne. Fortsæt, når alle er tilmeldt, og vælg Konkurrence eller Samarbejde.
+6. Blå=A, orange=B, grøn=C, gul=D. Rød betyder klar mellem runderne. Brug gerne F11 til fuld skærm.
+7. Når alle har svaret, vises figurerne ved deres valgte svar. Svarene er hemmelige indtil da.
+   I Vennekender skjules hovedpersonens valg, indtil alle andre har gættet.
+
+Grøn cirkel, rød terning, gul stjerne og blå trekant følger spillerne gennem spillet.
+Hvert nyt spil kræver valg af antal og tilmelding igen. Gemte spil kræver også ny tilmelding.
+Opsætning indeholder en test af alle fem knapper og en hurtighedstest.
 
 Ét sæt med fire PlayStation Buzz! håndcontrollere understøttes.
 Holdte knapper afgiver kun ét svar. Flere farver samtidig afvises.
 Den indbyggede hurtighedstest viser uafgjort, hvis røde tryk kommer i samme USB-pakke.
 Spillet pauses, hvis en tilsluttet buzzer-enhed frakobles, eller fanen skjules.
-Den faktiske controller-forbindelse skal afprøves med dit udstyr. HID-parseren er testet med syntetiske inputrapporter.
+WebHID bruges til direkte USB-adgang; Gamepad-input bruges, hvis browseren genkender sættet dér.
+Den faktiske controller-forbindelse skal afprøves med dit udstyr. Begge inputveje er testet med simulerede controllere.
 Indbyggede app-browsere kan blokere USB-adgang; brug den almindelige Chrome- eller Edge-browser.
 
 TASTATUR TIL AFPRØVNING
+Vælg antal spillere, klik Prøv med tastatur, og tilmeld med tasterne 1–4.
+Tilmeldingsrækkefølgen bestemmer, hvilken figur der hører til hvert sæt taster.
 Buzzer 1: Q W E R (A B C D); 1 er rød.
 Buzzer 2: A S D F (A B C D); 2 er rød.
 Buzzer 3: Z X C V (A B C D); 3 er rød.
@@ -40,7 +50,8 @@ Buzzer 4: 7 8 9 0 (A B C D); 4 er rød.
 Mellemrum: pause/fortsæt. Enter: næste efter afsløring.
 Tastaturet skal have fokus på spillet, ikke i et tekstfelt eller en rullemenu.
 Skærmknapper svarer som spilleren valgt i rullemenuen under spørgsmålet.
-Slå testknapper og tastatur fra i Opsætning, når I kun vil bruge buzzere.
+Tastatur og skærmknapper afgiver kun spilsvar i den særskilte tastaturtest.
+Vælg Brug rigtige buzzere på tilmeldingssiden for at tilmelde USB-controllerne.
 
 SPØRGSMÅL
 69.599 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000.
@@ -68,7 +79,9 @@ Spørgsmål ligger som almindelige JSON-filer i dist/data. Uden netværk bruges 
 
 UDVIKLING OG TEST
 Frontend: buildless HTML/CSS/JavaScript. Spilmotor: dist/engine.js. USB: dist/buzz.js.
-Kør test: node --test tests/engine.test.mjs
+Kør test: node --test tests/*.test.mjs
 Spilmotoren tester scoring, elimination, flertalsvalg, stemmelighed, ligelig rotation, timer/pauser,
 USB-bitlayout, holdte knapper og strukturen af alle 69.599 spørgsmål.
+Controller- og tilmeldingstest dækker første tryk, Gamepad-reservevej, dobbeltinput, frakobling,
+tilmeldingsrækkefølge, adskilt testtilstand og hemmelige svar før den fælles afsløring.
 Originale designikoner er SVG, og tv-programmernes grafik eller varemærker anvendes ikke som branding.
