@@ -1,3 +1,4 @@
+import {rememberRound} from './highlights.js';
 export const PERCENTAGES=[90,80,70,60,50,45,40,35,30,25,20,15,10,5,1];
 export const LADDER=[500,1000,2000,3000,5000,10000,20000,30000,50000,75000,150000,250000,500000,750000,1000000];
 export const COLORS=['#60a5fa','#fb923c','#4ade80','#facc15'];
@@ -23,7 +24,7 @@ export function submit(s,player,choice,now=performance.now()){
   const correct=choice===currentQuestion(s).answer;
   s.result={correct,player,choice,answer:currentQuestion(s).answer,question:currentQuestion(s),event:correct?'pass':'penalty'};
   if(correct){s.players[player].correct++;s.players[player].score+=100;s.passes++;s.holder=(s.holder+1)%s.players.length;}else{s.deadline-=3000;}
-  s.qIndex++;resetQuestionTimer(s,now);tick(s,now);return true;
+  rememberRound(s,{[player]:choice},s.result.answer,{potato:true});s.qIndex++;resetQuestionTimer(s,now);tick(s,now);return true;
  }
  if(!['answer','subject','predict','revote'].includes(s.phase)||!eligiblePlayers(s).includes(player)||s.answers[player]!==undefined)return false;
  s.answers[player]=choice;
@@ -35,7 +36,7 @@ export function resolve(s){
  const q=currentQuestion(s),eligible=eligiblePlayers(s);
  if(s.game==='guru'){
   const correct=eligible.filter(i=>s.answers[i]===s.secret);for(const i of correct){s.players[i].score+=100;s.players[i].correct++;}
-  s.teamScore+=correct.length*100;s.possible+=eligible.length*100;s.result={correctPlayers:correct,answer:s.secret,answers:{...s.answers},subject:s.subject};s.phase='reveal';return;
+  s.teamScore+=correct.length*100;s.possible+=eligible.length*100;s.result={correctPlayers:correct,answer:s.secret,answers:{...s.answers},subject:s.subject};s.phase='reveal';rememberRound(s,s.answers,s.secret,{subject:s.subject});return;
  }
  if(s.mode==='collaborative'){
   const vote=majority(s.answers,eligible);
@@ -49,7 +50,7 @@ export function resolve(s){
   for(const i of eligible){const p=s.players[i];if(correct.includes(i)){p.correct++;if(s.game==='million'){p.reached=s.round+1;p.score=LADDER[s.round];}else p.score+=(s.round+1)*100;}else if(s.game==='million')p.alive=false;else p.score-=Math.ceil((s.round+1)*100/2);}
   s.result={correctPlayers:correct,answer:q.answer,answers:{...s.answers}};
  }
- s.phase='reveal';
+ s.phase='reveal';rememberRound(s,s.answers,q.answer);
 }
 export function revote(s,now=performance.now()){if(s.phase!=='tie')return;s.answers={};s.result=null;s.phase='revote';s.ready=[];resetQuestionTimer(s,now);}
 export function tick(s,now){
@@ -62,7 +63,7 @@ export function tick(s,now){
  s.questionRemaining=Math.max(0,s.questionDeadline-now);if(s.questionRemaining>0)return false;
  if(s.game==='potato'){
   s.result={correct:false,player:s.holder,choice:null,answer:currentQuestion(s).answer,question:currentQuestion(s),event:'timeout',timedOut:[s.holder]};
-  s.deadline-=3000;s.qIndex++;resetQuestionTimer(s,now);tick(s,now);return true;
+  rememberRound(s,{[s.holder]:null},s.result.answer,{potato:true});s.deadline-=3000;s.qIndex++;resetQuestionTimer(s,now);tick(s,now);return true;
  }
  const missing=eligiblePlayers(s).filter(i=>s.answers[i]===undefined);
  if(s.game==='guru'&&s.phase==='subject'){

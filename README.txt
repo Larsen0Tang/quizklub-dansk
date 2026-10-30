@@ -33,6 +33,11 @@ KOM I GANG
    I Vennekender skjules hovedpersonens valg, indtil alle andre har gættet.
 
 Grøn cirkel, rød terning, gul stjerne og blå trekant følger spillerne gennem spillet.
+Figurerne tænker, låser svar, jubler og reagerer efter afsløringen. De afslører aldrig facit på forhånd.
+Alle seks spil har egen stemning, musikarrangement og tydeligere fremgang. De fire klassiske spil
+husker individuelle stimer og fælles pletskud; afslutningen viser højdepunkter fra den spillede tur.
+Heltenes rejse viser besøgte områder og kampresultater. Quizværtens finale fejrer beviser og protestbonus.
+Animationerne respekterer computerens indstilling for reduceret bevægelse. Musik og lyde kan slås fra.
 Når et spil vælges fra spillerummet, vælges antal og buzzere på ny. Gemte spil kræver også ny tilmelding.
 Spil igen på resultatskærmen starter straks med samme spil, mode, spillere, controller-tilknytning,
 spørgsmålspakke, kategori og tidsindstillinger. Point nulstilles, og spørgsmålene blandes på ny.

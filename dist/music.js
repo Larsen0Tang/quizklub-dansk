@@ -40,6 +40,7 @@ export class QuizMusic{
   }catch{return false;}
  }
  setScene(scene){const next=QK_MUSIC_SCENES.has(scene)?scene:'silent';if(this.scene===next)return;this.scene=next;this._sync();}
+ setGame(game){if(this.game===game)return;this.game=game;if(this.active?.name==='play'){this._stop();this._sync();}}
  setEnabled(enabled){this.enabled=!!enabled;this._sync();}
  setVolume(volume){this.volume=this._clamp(volume);if(this.context&&this.master){const param=this.master.gain;param.cancelScheduledValues(this.context.currentTime);param.setTargetAtTime(this.volume*.32,this.context.currentTime,.06);}this._sync();}
  _sync(){
@@ -54,7 +55,7 @@ export class QuizMusic{
    try{
     // Skip missed music after a sleeping/throttled tab rather than bunching notes together.
     if(scene.next<ctx.currentTime-.15)scene.next=ctx.currentTime+.035;
-    const bpm=scene.name==='tense'?132:scene.name==='lobby'?104:scene.name==='celebration'?116:108;
+    const bpm=scene.name==='tense'?132:scene.name==='lobby'?104:scene.name==='celebration'?116:({million:96,logic:92,potato:124,guru:100,heroes:112,quizmaster:108}[this.game]||108);
     while(scene.next<ctx.currentTime+.12){this._step(scene,scene.step,scene.next,60/bpm/2);scene.step++;scene.next+=60/bpm/2;}
    }catch{this._stop();}
   };
@@ -111,6 +112,14 @@ export class QuizMusic{
   // The question bed leaves space for reading and discussion; the lobby is sparser still.
   if(lobby&&beat%2===1)note=null;
   if(scene.name==='play'&&bar%2===1&&beat>3)note=null;
+  if(scene.name==='play'){
+   // Distinct original arrangements. Themes never depend on hidden answers or tricks.
+   if(this.game==='million'&&beat%2===1)note=null;
+   if(this.game==='logic'&&beat%3!==0)note=null;
+   if(this.game==='guru'&&note!==null)note-=12;
+   if(this.game==='heroes'&&note!==null)note+=(bar%2===0?0:-5);
+   if(this.game==='potato'&&beat===7)note=79;
+  }
   if(note!==null){this._tone(scene,note,at,eighth*(party?1.35:1.1),party?.13:lobby?.07:.08,'triangle');if(party)this._tone(scene,note+12,at+.012,eighth*.65,.025,'sine');}
   if(party&&beat===7&&bar%2===1)this._tap(scene,at+eighth*.5,true);
  }

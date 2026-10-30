@@ -36,26 +36,39 @@ export function resultSummary(s){
   const pct=s.possible?Math.round(s.teamScore/s.possible*100):0;
   detail=`${pct} % af alle gæt ramte plet. Nu kender I hinanden lidt bedre.`;badge=pct>=70?'Venskab på ekspertniveau':'Nye sider af hinanden';
  }
- let title=collab?'Det gjorde I sammen!':s.players.length===1?(score>0?'Godt gået, '+best.name+'!':'Én tur mere, '+best.name+'?'):winners.length===1?best.name+' tager sejren!':'En delt sejr!';
+ let title=collab?(s.game==='million'&&s.teamMistakes?'I tog chancen sammen!':s.game==='logic'&&s.teamMistakes>=3?'Skarpe hjerner. Stærkt hold.':'Det gjorde I sammen!'):s.players.length===1?(score>0?'Godt gået, '+best.name+'!':'Én tur mere, '+best.name+'?'):winners.length===1?best.name+' tager sejren!':'En delt sejr!';
  if(s.game==='million'&&progress===15)title=collab?'I nåede millionen!':'Millionen er hjemme!';
  return {title,badge,detail,score,label,progress,progressLabel,total:s.total,ranking,winners,recordValue,recordLabel,
   recordKey:JSON.stringify([s.game,s.mode,s.pack,s.category,s.players.length,s.questionSeconds||0,s.total,s.game==='potato'?s.fuse:0])};
 }
 export function celebrationView(s,title,record){
  const r=resultSummary(s),collab=s.mode==='collaborative';
- const confetti=Array.from({length:38},(_,i)=>`<i style="--x:${(i*37)%101}%;--delay:${(i%9)*.13}s;--turn:${i*47}deg;--confetti:${AVATARS[i%4].color};--drift:${(i%2?1:-1)*(20+i%5*18)}px"></i>`).join('');
- return `<section class="celebration"><div class="confetti" aria-hidden="true">${confetti}</div>
+
+ return `<section class="celebration">${confettiView()}
   <div class="eyebrow">${partyEsc(title)} · ${collab?'samarbejde':'konkurrence'}</div>
-  <div class="victory-buddies" aria-hidden="true"><span class="party-spark spark-left">✦</span>${r.winners.map(i=>`<span class="victory-buddy">${avatarSvg(i,'large')}</span>`).join('')}<span class="party-spark spark-right">✧</span></div>
+  <div class="victory-buddies" aria-hidden="true"><span class="party-spark spark-left">✦</span>${r.winners.map(i=>`<span class="victory-buddy">${avatarSvg(i,'large','win')}</span>`).join('')}<span class="party-spark spark-right">✧</span></div>
   <span class="achievement-badge">★ ${partyEsc(r.badge)}</span><h1>${partyEsc(r.title)}</h1>
   <div class="reward-score"><strong>${partyNumber(r.score)}</strong><span>${partyEsc(r.label)}</span></div>
   <div class="journey"><span><strong>${r.progress} / ${r.total}</strong> ${partyEsc(r.progressLabel)}</span><div class="journey-track"><i style="width:${r.progress/r.total*100}%"></i></div><p>${partyEsc(r.detail)}</p></div>
   <div class="record-pill ${record?.improved?'new-record':''}">${record?.improved?'✦ Ny rekord!':record?.first?'✧ Første resultat gemt':'★ Bedst på denne computer'} <strong>${partyNumber(record?.best??r.recordValue)} ${r.recordLabel}</strong><span>med samme spilopsætning</span></div>
-  <div class="party-scoreboard" style="--players:${s.players.length}">${r.ranking.map((p,i)=>{
+  ${nightHighlights(s)}<div class="party-scoreboard" style="--players:${s.players.length}">${r.ranking.map((p,i)=>{
    const equal=q=>s.game==='potato'?q.scorches===p.scorches&&q.correct===p.correct:q.score===p.score,place=r.ranking.findIndex(equal)+1;
-   return `<article class="party-player ${r.winners.includes(p.index)?'party-winner':''}" style="--buddy-color:${AVATARS[p.index].color}">${avatarSvg(p.index,'medium')}<div><span class="party-place">${collab?'SAMMEN PÅ HOLDET':'NR. '+place}</span><h3>${partyEsc(p.name)}</h3><p>${s.game==='million'&&!collab?'Trin '+p.reached: s.game==='potato'?p.correct+' rigtige svar':collab&&['million','logic'].includes(s.game)?'Fælles indsats':p.correct+' rigtige '+(s.game==='guru'?'gæt':'svar')}</p></div><strong>${s.game==='potato'?p.scorches+' <small>sodmærker</small>':collab&&['million','logic'].includes(s.game)?'♥':partyNumber(p.score)+' <small>point</small>'}</strong></article>`;
+   return `<article class="party-player ${r.winners.includes(p.index)?'party-winner':''}" style="--buddy-color:${AVATARS[p.index].color}">${avatarSvg(p.index,'medium',r.winners.includes(p.index)?'win':'ready')}<div><span class="party-place">${collab?'SAMMEN PÅ HOLDET':'NR. '+place}</span><h3>${partyEsc(p.name)}</h3><p>${s.game==='million'&&!collab?'Trin '+p.reached: s.game==='potato'?p.correct+' rigtige svar':collab&&['million','logic'].includes(s.game)?'Fælles indsats':p.correct+' rigtige '+(s.game==='guru'?'gæt':'svar')}</p></div><strong>${s.game==='potato'?p.scorches+' <small>sodmærker</small>':collab&&['million','logic'].includes(s.game)?'♥':partyNumber(p.score)+' <small>point</small>'}</strong></article>`;
   }).join('')}</div>
   <div class="party-actions"><button class="primary" data-action="replay" ${s.restarting?'disabled':''}>${s.restarting?'Gør klar…':'Spil igen ↻'}</button><button data-action="finish-home">Vælg et andet spil →</button></div>
   <p class="replay-hint">Samme spillere, buzzere og indstillinger. Nye spørgsmål.</p>
  </section>`;
+}
+
+export function confettiView(){return '<div class="confetti" aria-hidden="true">'+Array.from({length:38},(_,i)=>`<i style="--x:${(i*37)%101}%;--delay:${(i%9)*.13}s;--turn:${i*47}deg;--confetti:${AVATARS[i%4].color};--drift:${(i%2?1:-1)*(20+i%5*18)}px"></i>`).join('')+'</div>';}
+export function nightHighlights(s){
+ let cards=[];
+ if(s.game==='heroes')cards=[['Jeres slagkraft',s.players.reduce((n,p)=>n+p.damage,0)+' skade','Hvert rigtigt svar gjorde en forskel.'],['Udforsket',new Set(s.visited).size+' områder','Jeres fælles valg formede eventyret.'],['Sammenhold',s.players.reduce((n,p)=>n+p.correct,0)+' rigtige','Helte bliver man bedst sammen.']];
+ else if(s.game==='quizmaster')cards=[['Afsløret',s.evidence+' tricks','Viggo havde håbet, I ikke kiggede.'],['Fælles protester',s.players.reduce((n,p)=>n+p.objections,0)+' buzzere','Rettidige buzzere på korrekte anklager.'],['Reddet bonus',partyNumber((s.history||[]).reduce((n,r)=>n+r.bonus,0))+' point','Jeres kommunikation gav pote.']];
+ else{
+  const h=s.highlights;if(!h)return '';
+  const best=Math.max(0,...h.players.map(p=>p.best)),names=new Intl.ListFormat('da').format(h.players.map((p,i)=>p.best===best?s.players[i].name:null).filter(Boolean)),right=h.players.reduce((n,p)=>n+p.correct,0);
+  cards=[['Aftenens stime',best+' i træk',best?names:'Hvert nyt spørgsmål er en frisk chance.'],[s.game==='guru'?'På bølgelængde':'Svar der sad',right+' rigtige',s.game==='guru'?'Små indblik. Gode historier.':s.mode==='collaborative'?'Jeres individuelle svar, før fælles afstemning.':'Alle spillernes rigtige svar tilsammen.'],[s.game==='potato'?'Sendt videre':'Fælles pletskud',s.game==='potato'?s.passes+' gange':h.history.filter(r=>r.clean).length+' '+(h.history.filter(r=>r.clean).length===1?'runde':'runder'),s.game==='potato'?'Hver aflevering er lidt ekstra luft.':'Runder, hvor alle deltagende svar var rigtige.']];
+ }
+ return '<div class="night-highlights">'+cards.map(([label,value,note])=>`<div><span>${partyEsc(label)}</span><strong>${partyEsc(value)}</strong><small>${partyEsc(note)}</small></div>`).join('')+'</div>';
 }
