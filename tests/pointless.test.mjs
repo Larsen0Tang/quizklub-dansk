@@ -12,6 +12,7 @@ const forest=bank.find(q=>q.sourceId==='geo_forest_world_gte_50'),countries=bank
 const towns=bank.find(q=>q.global_ambiguities?.holbaek&&q.answers.some(a=>a.id==='dkurban:10457'));
 const questions=Array.from({length:12},(_,i)=>({...forest,id:'test:'+i,family:'family:'+i}));
 const make=(extra={})=>makePointless({players:['Anna','Bo'],questions,pointlessRounds:4,clock:0,...extra});
+test('The library reports the actual number of bonus-zero answers',()=>{assert.match(pointlessLibraryQuestion(countries,false),/2 særligt sjældne nul-svar/);assert.match(pointlessLibraryQuestion(forest,false),/0 særligt sjældne nul-svar/);});
 function answer(s,text,now=1){assert(pointlessStartTurn(s,now));assert(pointlessSubmit(s,text,now+1));assert.equal(s.phase,'pointless-feedback');}
 function next(s){assert(pointlessAdvance(s));}
 test('All 503 active questions have complete bounded answer sets, at least 12 answers and usable canonical identities',()=>{
