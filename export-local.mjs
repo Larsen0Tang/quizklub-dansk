@@ -12,9 +12,9 @@ const manifestLoader="fetch('data/manifest.json').then(r=>{if(!r.ok)throw new Er
 if(!app.includes(manifestLoader))throw new Error('Cannot replace manifest loader');app=app.replace(manifestLoader,`Promise.resolve(${manifest})`);
 const credit='data:text/plain;charset=utf-8,'+encodeURIComponent(fs.readFileSync('dist/data/ATTRIBUTION.txt','utf8'));
 app=app.replace('href="data/ATTRIBUTION.txt"',`href="${credit}"`);
-const js=strip(fs.readFileSync('dist/engine.js','utf8'))+'\n'+strip(fs.readFileSync('dist/players.js','utf8'))+'\n'+strip(fs.readFileSync('dist/join-view.js','utf8'))+'\n'+strip(fs.readFileSync('dist/buzz.js','utf8'))+'\n'+app;
+const js=strip(fs.readFileSync('dist/engine.js','utf8'))+'\n'+strip(fs.readFileSync('dist/players.js','utf8'))+'\n'+strip(fs.readFileSync('dist/join-view.js','utf8'))+'\n'+strip(fs.readFileSync('dist/buzz.js','utf8'))+'\n'+strip(fs.readFileSync('dist/celebration.js','utf8'))+'\n'+strip(fs.readFileSync('dist/music.js','utf8'))+'\n'+app;
 fs.writeFileSync(path.resolve('../quizklub-bundle-check.mjs'),js);
-const css=fs.readFileSync('dist/style.css','utf8')+'\n'+fs.readFileSync('dist/players.css','utf8');
+const css=fs.readFileSync('dist/style.css','utf8')+'\n'+fs.readFileSync('dist/players.css','utf8')+'\n'+fs.readFileSync('dist/party.css','utf8');
 const icon='data:image/svg+xml,'+encodeURIComponent(fs.readFileSync('dist/icon.svg','utf8'));
 const html=`<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101719"><title>Quizklub — saml jer om spillet</title><link rel="icon" href="${icon}"><style>${css}</style></head><body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div>${dataTags}<script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script></body></html>`;
 fs.writeFileSync(path.join(destination,'Quizklub.html'),html);

@@ -29,8 +29,23 @@ KOM I GANG
    I Vennekender skjules hovedpersonens valg, indtil alle andre har gættet.
 
 Grøn cirkel, rød terning, gul stjerne og blå trekant følger spillerne gennem spillet.
-Hvert nyt spil kræver valg af antal og tilmelding igen. Gemte spil kræver også ny tilmelding.
+Når et spil vælges fra spillerummet, vælges antal og buzzere på ny. Gemte spil kræver også ny tilmelding.
+Spil igen på resultatskærmen starter straks med samme spil, mode, spillere, controller-tilknytning,
+spørgsmålspakke, kategori og tidsindstillinger. Point nulstilles, og spørgsmålene blandes på ny.
 Opsætning indeholder en test af alle fem knapper og en hurtighedstest.
+
+TIMER, RESULTATER OG MUSIK
+Vælg Ingen tidsgrænse eller 10–120 sekunder til hvert spørgsmål i spilindstillingerne.
+Nedtællingen stopper ved pause og afsløring. En ny runde eller omstemning får den fulde tid igen.
+Manglende svar tæller som forkert i konkurrence. I samarbejde bruges de afgivne stemmer;
+hvis ingen stemmer, tæller det som en fejl. Vennekender giver hovedperson og gættere hver deres timer.
+Svarer hovedpersonen ikke, springes turen over uden point eller straf til de andre.
+I Den varme kartoffel koster et ubesvaret spørgsmål 3 sekunder af lunten og giver et nyt spørgsmål.
+Efter spillet vises point, fremskridt, figurer og konfetti. Rekorder gemmes på denne computer
+og sammenlignes kun med samme spilopsætning, herunder mode, antal spillere og tidsgrænse.
+Original baggrundsmusik spiller efter første klik eller tastetryk: rolig quizmusik, spænding
+i de sidste sekunder og en sejrsfanfare. Musik pauses med spillet og når fanen skjules.
+Brug Musik til/fra øverst eller juster Musikstyrke i Opsætning. Musik virker også offline.
 
 Ét sæt med fire PlayStation Buzz! håndcontrollere understøttes.
 Holdte knapper afgiver kun ét svar. Flere farver samtidig afvises.
@@ -84,4 +99,6 @@ Spilmotoren tester scoring, elimination, flertalsvalg, stemmelighed, ligelig rot
 USB-bitlayout, holdte knapper og strukturen af alle 69.599 spørgsmål.
 Controller- og tilmeldingstest dækker første tryk, Gamepad-reservevej, dobbeltinput, frakobling,
 tilmeldingsrækkefølge, adskilt testtilstand og hemmelige svar før den fælles afsløring.
+Ekstra test dækker genstart med bevarede indstillinger, tidsfrister, manglende svar, pause/genoptagelse,
+separate Vennekender-timere, bombens prioritet og resultater efter tab.
 Originale designikoner er SVG, og tv-programmernes grafik eller varemærker anvendes ikke som branding.
