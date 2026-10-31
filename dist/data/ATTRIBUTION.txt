@@ -25,3 +25,38 @@ Point er redaktionelle estimater, ikke målte procenttal eller en dokumenteret d
 Quizklub-tilpasning: 17 redaktionelle nulpointssvar i facit med færre end 50 svar giver 1 point; originalværdier og begrundelse er bevaret i data. Øvrige point er uændrede. 104 vurderede nulpointssvar er bevaret fordelt på 60 spørgsmål.
 Kilderne har forskellige vilkår, bl.a. ODbL 1.0, CC BY, CC BY-SA, CC0, Unicode License v3 og BSD-3-Clause. Samlingen er ikke generelt CC0.
 Fuld kildeangivelse, originale licenstekster fra begge pakker og importproveniens: [POINTLESS-SOURCES.txt](POINTLESS-SOURCES.txt).
+
+
+POINTLESS — TILGÆNGELIGE SPØRGSMÅL 2026-10-31
+Tilføjet brugerens nye pakke. Mindst 12 forskellige betydninger kræves. Dokumenterede DanNet-synonymer med identiske synsets er samlet; højeste eksisterende pointtal bruges for betydningen. Kun spørgsmålets kvalificerende navne kan opfylde bogstavkrav. Tidligere spørgsmål og point er bevaret. Ingen indeholdte scripts er kørt. Point er fortsat estimater; nulsvar er begrænset til højst 2 % af de forskellige svar. Originale id’er, pointtilpasninger, scope og versioner er gemt. For alle er et redaktionelt udvalg af brede, genkendelige emner. De øvrige spørgsmål findes under Hele banken.
+
+{
+  "archive": "pointless_dansk_1000_pakke (1).zip",
+  "sha256": "c095265392c2536aa1c41bde99d6f7ae871c0e4310be18b25c1217d2c61dfb62",
+  "source_questions": 1000,
+  "added_questions": 555,
+  "below_12_source_answers": 412,
+  "merged_synonym_rows": 843,
+  "zero_adjustments": 37,
+  "duplicate_answer_sets_or_source_ids": 31,
+  "below_12_distinct_meanings": 2,
+  "total_questions": 1058,
+  "friendly_questions": 101,
+  "friendly_categories": {
+    "Lande og geografi": 11,
+    "Grundstoffer": 1,
+    "Flag": 10,
+    "Dyrenavne og ord": 14,
+    "Hovedstæder": 8,
+    "Hjem og hverdag": 10,
+    "Leg og fritid": 1,
+    "Mad og drikke": 25,
+    "Musik og hverdag": 4,
+    "Planter og natur": 1,
+    "Transport": 2,
+    "Tøj og ting": 14
+  },
+  "editorial_policy": "At least 12 meanings; friendly prompts use broad everyday themes and at least four source-estimated familiar answers. This is editorial curation, not tested survey accessibility."
+}
+
+Fuld kildeangivelse: POINTLESS-SOURCES.txt

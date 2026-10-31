@@ -13,13 +13,13 @@ export function pointlessScore(q,a){
 function incorrect(text,status='unknown',extra={}){return {text:String(text).trim(),score:100,bonus:0,matchedId:null,entityId:null,status,manual:false,percent:null,...extra};}
 function matched(q,a,text,extra={}){return {text:String(text).trim(),matchedId:a.id,entityId:a.id,canonical:a.text,status:'matched',manual:false,...pointlessScore(q,a),...extra};}
 export function matchPointlessAnswer(q,text){const found=resolvePointlessAnswer(q,text);return found.status==='matched'?matched(q,found.answer,text,{matchMethod:found.matchMethod}):incorrect(text,found.status,found);}
-export function pointlessDeck(bank,{pointlessRounds,rounds=6}={},rng=Math.random){
+export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='friendly'}={},rng=Math.random){
  const count=Number(pointlessRounds??rounds);if(!Number.isInteger(count)||count<1||count>12)throw Error('Vælg 1–12 runder.');
- const pool=[...bank];for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const pool=bank.filter(q=>pointlessPool==='all'||q.party_friendly===true);for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
  const seen=new Set(),groups=new Map();
- for(const q of pool){const key=q.family||normalizePointlessAnswer(q.question);if(seen.has(key)||q.answer_set_complete!==true||q.answers?.length<12||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}seen.add(key);const family=q.prompt_family||q.category;if(!groups.has(family))groups.set(family,[]);groups.get(family).push(q);}
+ for(const q of pool){const key=q.family||normalizePointlessAnswer(q.question);if(seen.has(key)||q.answer_set_complete!==true||q.answers?.length<12||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}seen.add(key);const family=pointlessPool==='all'?(q.prompt_family||q.category):q.category;if(!groups.has(family))groups.set(family,[]);groups.get(family).push(q);}
  const deck=[];while(deck.length<count&&groups.size){for(const [id,items] of groups){deck.push(items.shift());if(!items.length)groups.delete(id);if(deck.length===count)break;}}
- if(deck.length<count)throw Error('Der er ikke nok brede Pointless-spørgsmål. Vælg færre runder eller et andet emne.');return deck;
+ if(deck.length<count)throw Error(pointlessPool==='all'?'Der er ikke nok brede Pointless-spørgsmål. Vælg færre runder eller et andet emne.':'Der er ikke nok spørgsmål i For alle med de valgte emner. Vælg færre runder, flere emner eller Hele banken.');return deck;
 }
 export function makePointless({players,questions,pointlessRounds=6,questionSeconds=0,clock=0}){
  if(!players.length||players.length>4)throw Error('Vælg 1–4 spillere eller hold.');if(!questions.length)throw Error('Der mangler Pointless-spørgsmål.');

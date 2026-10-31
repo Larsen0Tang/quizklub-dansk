@@ -12,7 +12,7 @@ export function sessionSetup(s){
 }
 export function newSession(setup,questions,clock){
  const s=makeGame({...setup,questions,clock});
- s.settings={tourObserveSeconds:setup.tourObserveSeconds,pointlessRounds:setup.pointlessRounds,adventureLength:setup.adventureLength,quizmasterRounds:setup.quizmasterRounds,objectionSeconds:setup.objectionSeconds,game:setup.game,mode:setup.mode,players:[...setup.players],rounds:setup.rounds,fuse:setup.fuse,cycles:setup.cycles,questionSeconds:setup.questionSeconds||0};
+ s.settings={pointlessPool:setup.pointlessPool||'friendly',tourObserveSeconds:setup.tourObserveSeconds,pointlessRounds:setup.pointlessRounds,adventureLength:setup.adventureLength,quizmasterRounds:setup.quizmasterRounds,objectionSeconds:setup.objectionSeconds,game:setup.game,mode:setup.mode,players:[...setup.players],rounds:setup.rounds,fuse:setup.fuse,cycles:setup.cycles,questionSeconds:setup.questionSeconds||0};
  s.bindings=[...setup.bindings];s.inputMode=setup.inputMode;s.pack=setup.pack;s.category=setup.category||'';
  s.unrated=s.game==='million'&&questions.some(q=>!Number.isFinite(q.difficulty));s.seen=questions[0]?[questions[0].id]:[];
  s.disabledCategories=[...(setup.disabledCategories||[])];

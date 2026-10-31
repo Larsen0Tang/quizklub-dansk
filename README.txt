@@ -92,15 +92,18 @@ betydning sammen. Søg et kendt synonym, ret stavningen eller bekræft at svaret
 vises først efter bekræftelse. En staverevision fortsætter med den resterende tid, ikke en ny timer.
 Efter runden kan en fejlagtig fortolkning rettes. Et allerede brugt svar kan stadig ikke overtages.
 I kan annullere en fejlbehæftet runde for alle og skjule spørgsmålet fra fremtidige spil.
-503 brede spørgsmål fra pointless_dansk_1000 erstatter de åbne ProtoQA-spørgsmål. Hvert spørgsmål har
-mindst 12 gyldige svar og en komplet facitliste inden for den viste afgrænsning og frosne kildedato.
-Der er 34.535 svarmedlemskaber og 7.645 registrerede identiteter til sikker matching. V2 bruges som
-supplerende aliasgrundlag; ældre svarlister blandes ikke ind. 497 små spørgsmål er fravalgt.
-Scorerne er redaktionelle skøn over popularitet, ikke målte procenter. Ingen pakke indeholder en
-rigtig spørgeundersøgelse. 104 særligt sjældne nul-svar fordelt på 60 spørgsmål har bonus; højst
-2 procent af en facitliste må give nul. 17 kilde-nuller i små puljer er hævet til 1; originalen bevares.
+Pointless har nu 1.058 spørgsmål. Den nye brugerpakke tilføjer 555 brede spørgsmål efter frasortering
+af små og gentagne facitlister. Alle har mindst 12 forskellige gyldige svar i det angivne kildeunivers.
+For alle er standard: 101 redaktionelt udvalgte, brede spørgsmål om fx fugle, møbler, desserter,
+tøj, instrumenter og enkle flag. Emnerne spredes over spillet. Hele banken tilvælges for også at
+spille specialviden. Ingen specialspørgsmål smugles ind, hvis jeres kategoriudvalg er for snævert.
+DanNet-synonymer med samme dokumenterede betydning tæller som ét svar. Den mest kendte forms point
+bruges, så et sjældent synonym ikke giver en billig genvej. Bogstavkrav gælder det kvalificerende
+danske navn; et engelsk navn kan ikke omgå dem. Små stavefejl og meningsafklaring virker fortsat.
+Scorerne er redaktionelle skøn, ikke målte procenter. Ingen pakke indeholder en rigtig undersøgelse.
+Højst 2 procent af en facitliste kan give nul. Originale point og dokumenterede tilpasninger bevares.
 Kilder, licenser og alle tilpasninger findes i ATTRIBUTION.txt og POINTLESS-SOURCES.txt.
-Spil igen bevarer hold, emne, antal spørgsmål og timer, og blander nye spørgsmål.
+Spil igen bevarer hold, spørgsmålsvalg, emne, antal spørgsmål og timer, og blander nye spørgsmål.
 
 UNQUALIFIED HEROES
 Vælg 1–4 helte og en unik klasse hver: ridder, troldmand, præst eller tyv.
@@ -176,7 +179,7 @@ Tastatur og skærmknapper afgiver kun spilsvar i den særskilte tastaturtest.
 Vælg Brug rigtige buzzere på tilmeldingssiden for at tilmelde USB-controllerne.
 
 SPØRGSMÅL
-70.102 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 503.
+70.657 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 1.058.
 Struktur og facitfelter er automatisk kontrolleret. Indholdet er ikke fuldt faktatjekket.
 3.235 generelle spørgsmål har kildens kontrolmarkering og udelades fra spil.
 Den generelle bank indeholder også fejl i ikke-markerede spørgsmål. Brug Spring spørgsmål over og Skjul fra mine spil.
@@ -190,7 +193,7 @@ Alle fem pakker kan gennemsøges i Spørgsmålsbanken. Kilder og licenser ligger
 
 FÆLLES KATEGORIER — ALLE OTTE SPIL
 Åbn Kategorier i topmenuen eller via Vælg kategorier i spillets opsætning.
-21 emneknapper og 115 enkelte kildekategorier kan slås til og fra. Valgene gemmes straks i denne browser
+21 emneknapper og 132 enkelte kildekategorier kan slås til og fra. Valgene gemmes straks i denne browser
 og gælder alle spil, nye runder fra nye spil, Spil igen og erstatningsspørgsmål. De tændes aldrig automatisk.
 Popkultur omfatter film/tv, musik, gaming og Disney. Et spørgsmål kræver alle sine kategorier aktiveret.
 Kildens kategori, spørgsmålstype og tydelige emneord bruges til sorteringen. Gamle blandede kategorier
@@ -218,7 +221,7 @@ Frontend: buildless HTML/CSS/JavaScript. Spilmotorer: dist/engine.js, heroes.js,
 Fælles integration: dist/modes.js. USB: dist/buzz.js.
 Kør test: node --test tests/*.test.mjs
 Spilmotoren tester scoring, elimination, flertalsvalg, stemmelighed, ligelig rotation, timer/pauser,
-USB-bitlayout, holdte knapper og strukturen af alle 70.102 spørgsmål.
+USB-bitlayout, holdte knapper og strukturen af alle 70.657 spørgsmål.
 Controller- og tilmeldingstest dækker første tryk, Gamepad-reservevej, dobbeltinput, frakobling,
 tilmeldingsrækkefølge, adskilt testtilstand og hemmelige svar før den fælles afsløring.
 Ekstra test dækker genstart med bevarede indstillinger, tidsfrister, manglende svar, pause/genoptagelse,

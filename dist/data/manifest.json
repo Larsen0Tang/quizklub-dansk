@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "language": "da",
-  "total": 70102,
-  "defaultTotal": 66867,
+  "total": 70657,
+  "defaultTotal": 67422,
   "packs": [
     {
       "id": "general",
@@ -476,54 +476,165 @@
       "title": "Pointless · sjældne svar",
       "kind": "rarity",
       "file": "pointless.json",
-      "count": 503,
-      "defaultCount": 503,
+      "count": 1058,
+      "defaultCount": 1058,
       "reviewCount": 0,
       "categories": [
         {
+          "name": "Byer i verden",
+          "count": 35,
+          "friendlyCount": 0
+        },
+        {
           "name": "Danske byområder",
-          "count": 78
+          "count": 78,
+          "friendlyCount": 0
         },
         {
           "name": "Danske kommuner og regioner",
-          "count": 8
+          "count": 8,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Disney og animation",
+          "count": 44,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Dyrearter og natur",
+          "count": 13,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Dyrenavne og ord",
+          "count": 147,
+          "friendlyCount": 14
         },
         {
           "name": "Film og Oscar",
-          "count": 8
+          "count": 8,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Flag",
+          "count": 70,
+          "friendlyCount": 10
         },
         {
           "name": "Fodbold-VM",
-          "count": 33
+          "count": 33,
+          "friendlyCount": 0
         },
         {
           "name": "Formel 1",
-          "count": 62
+          "count": 62,
+          "friendlyCount": 0
         },
         {
           "name": "Grundstoffer",
-          "count": 10
+          "count": 10,
+          "friendlyCount": 1
+        },
+        {
+          "name": "Grundstoffer og rummet",
+          "count": 7,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Historie og kendte ledere",
+          "count": 13,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Hjem og hverdag",
+          "count": 28,
+          "friendlyCount": 10
+        },
+        {
+          "name": "Hovedstæder",
+          "count": 28,
+          "friendlyCount": 8
+        },
+        {
+          "name": "Kendte firmaer",
+          "count": 29,
+          "friendlyCount": 0
         },
         {
           "name": "Lande og geografi",
-          "count": 61
+          "count": 64,
+          "friendlyCount": 11
+        },
+        {
+          "name": "Lande og økonomi",
+          "count": 1,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Landegrænser",
+          "count": 4,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Leg og fritid",
+          "count": 1,
+          "friendlyCount": 1
+        },
+        {
+          "name": "Mad og drikke",
+          "count": 31,
+          "friendlyCount": 25
+        },
+        {
+          "name": "Musik",
+          "count": 43,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Musik og hverdag",
+          "count": 13,
+          "friendlyCount": 4
         },
         {
           "name": "Nobelpriser",
-          "count": 62
+          "count": 62,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Planter og natur",
+          "count": 2,
+          "friendlyCount": 1
         },
         {
           "name": "Pokémon",
-          "count": 77
+          "count": 77,
+          "friendlyCount": 0
         },
         {
           "name": "Stjerner",
-          "count": 25
+          "count": 25,
+          "friendlyCount": 0
+        },
+        {
+          "name": "Transport",
+          "count": 7,
+          "friendlyCount": 2
+        },
+        {
+          "name": "Tøj og ting",
+          "count": 36,
+          "friendlyCount": 14
         },
         {
           "name": "Verdensarv",
-          "count": 79
+          "count": 79,
+          "friendlyCount": 0
         }
+      ],
+      "friendlyCount": 101,
+      "files": [
+        "pointless.json",
+        "pointless-everyday.json"
       ]
     }
   ]

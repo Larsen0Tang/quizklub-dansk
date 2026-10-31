@@ -14,7 +14,7 @@ export function resolvePointlessAnswer(q,text){
  // Gambia must not be silently changed to Zambia to fit a forest question.
  const global=lookup(r.global,variants),local=lookup(r.local,variants);for(const [id,a] of local)global.set(id,a);
  for(const key of variants)for(const id of q.global_ambiguities?.[key]||[])if(!global.has(id))global.set(id,{id,text:POINTLESS_ENTITIES.find(a=>a.id===id)?.text||id});
- if(global.size===1){const [id,a]=[...global][0];return r.byId.has(id)?{status:'matched',answer:r.byId.get(id),matchMethod:'alias'}:{status:'incorrect',entityId:id,canonical:a.text};}
+ if(global.size===1){const [id,a]=[...global][0];return r.byId.has(id)&&(!q.scoped_aliases||local.has(id))?{status:'matched',answer:r.byId.get(id),matchMethod:'alias'}:{status:'incorrect',entityId:id,canonical:a.text};}
  if(global.size>1)return {status:'ambiguous',candidates:[...global.values()].map(candidate)};
  if(/\b(ikke|eller|not|or)\b/i.test(normalizePointlessAnswer(text)))return {status:'unknown',candidates:[]};
  const close=new Map();
@@ -26,7 +26,8 @@ export function resolvePointlessAnswer(q,text){
  }
  const sorted=[...close.values()].sort((a,b)=>a.distance-b.distance||a.text.localeCompare(b.text,'da'));if(!sorted.length)return {status:'unknown',candidates:[]};
  const best=sorted[0],unique=sorted.filter(a=>a.distance===best.distance).length===1;
- if(unique&&r.byId.has(best.id))return {status:'matched',answer:r.byId.get(best.id),matchMethod:'spelling'};
+ const localClose=!q.scoped_aliases||[...r.local].some(([term,answers])=>answers.has(best.id)&&variants.some(key=>key.length>=5&&distance(key,term,key.length>=9?2:1)===best.distance));
+ if(unique&&r.byId.has(best.id)&&localClose)return {status:'matched',answer:r.byId.get(best.id),matchMethod:'spelling'};
  return {status:'ambiguous',candidates:sorted.filter(a=>a.distance===best.distance).slice(0,8).map(candidate)};
 }
 export function pointlessReviewCandidates(q,text){const search=normalizePointlessAnswer(text);if(search.length<3)return [];return q.answers.filter(a=>terms(a).some(t=>normalizePointlessAnswer(t).includes(search))).slice(0,12).map(candidate);}

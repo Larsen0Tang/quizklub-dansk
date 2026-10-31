@@ -3554,3 +3554,1372 @@ SPDX-License-Identifier: Unicode-3.0
     "sha256": "cb32303f31f37b5a528d58746ee42e640fb756e077e0b8291226ece852c8aee3"
   }
 ]
+
+
+POINTLESS — TILGÆNGELIGE SPØRGSMÅL 2026-10-31
+Tilføjet brugerens nye pakke. Mindst 12 forskellige betydninger kræves. Dokumenterede DanNet-synonymer med identiske synsets er samlet; højeste eksisterende pointtal bruges for betydningen. Kun spørgsmålets kvalificerende navne kan opfylde bogstavkrav. Tidligere spørgsmål og point er bevaret. Ingen indeholdte scripts er kørt. Point er fortsat estimater; nulsvar er begrænset til højst 2 % af de forskellige svar. Originale id’er, pointtilpasninger, scope og versioner er gemt. For alle er et redaktionelt udvalg af brede, genkendelige emner. De øvrige spørgsmål findes under Hele banken.
+
+{
+  "archive": "pointless_dansk_1000_pakke (1).zip",
+  "sha256": "c095265392c2536aa1c41bde99d6f7ae871c0e4310be18b25c1217d2c61dfb62",
+  "source_questions": 1000,
+  "added_questions": 555,
+  "below_12_source_answers": 412,
+  "merged_synonym_rows": 843,
+  "zero_adjustments": 37,
+  "duplicate_answer_sets_or_source_ids": 31,
+  "below_12_distinct_meanings": 2,
+  "total_questions": 1058,
+  "friendly_questions": 101,
+  "friendly_categories": {
+    "Lande og geografi": 11,
+    "Grundstoffer": 1,
+    "Flag": 10,
+    "Dyrenavne og ord": 14,
+    "Hovedstæder": 8,
+    "Hjem og hverdag": 10,
+    "Leg og fritid": 1,
+    "Mad og drikke": 25,
+    "Musik og hverdag": 4,
+    "Planter og natur": 1,
+    "Transport": 2,
+    "Tøj og ting": 14
+  },
+  "editorial_policy": "At least 12 meanings; friendly prompts use broad everyday themes and at least four source-estimated familiar answers. This is editorial curation, not tested survey accessibility."
+}
+
+ORIGINALE KILDER OG LICENSER
+KILDER, KREDITERING OG VIDERE BRUG
+
+Spørgsmålsbanken samler bearbejdede faktuelle data fra flere kilder med
+forskellige vilkår. Hele samlingen er ikke CC0 og har ikke én fælles åben
+licens. At en kilde er offentligt tilgængelig eller leverer JSON, betyder
+ikke i sig selv, at dens database frit kan genudgives kommercielt.
+
+sources i begge JSON-udgaver er det detaljerede kilderegister. Spørgsmålenes
+source_ids og de enkelte svars evidence knytter posterne til kilderne.
+Registeret angiver konkrete udgaver, datoer, links, ændringer og i mange
+tilfælde kontrolsummer. Denne fil forklarer kildegrupperne; de konkrete
+album-, film- og supplerende dokumentlinks findes i sources.
+
+De redaktionelle spørgsmål, oversættelser, navnesamlinger og point er
+bearbejdninger. Pointene kommer ikke fra kilderne og er ikke godkendt af dem.
+Der er ikke kopieret sangtekster, lyd, filmklip, plakater eller flaggrafik
+ind i spilfilen. Korte navne og faktuelle registreringer kan stadig indgå i
+databaser med særskilte vilkår; dette dokument giver ikke en ny licens til
+tredjepartsindhold.
+
+
+1. DANSKE ORD OG ORDFREKVENS
+
+DanNet, udgave 2. oktober 2026
+Københavns Universitet, Center for Sprogteknologi, og Det Danske Sprog- og
+Litteraturselskab. Bruges til danske opslagsord, betydningsgrupper og
+dokumenterede ordkategorier. Definitionstekster er ikke gengivet.
+
+  https://wordnet.dk/dannet/page/downloads
+  https://github.com/kuhumcst/DanNet/releases/tag/v2026-10-02
+
+Licens: Creative Commons Navngivelse–DelPåSammeVilkår 4.0 (CC BY-SA 4.0).
+Bevar kreditering, licenslink og oplysning om ændringer; bearbejdet materiale
+skal videreføres efter licensens krav om samme vilkår.
+
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Reference: Pedersen, Nimb, Asmussen, Sørensen, Trap-Jensen og Lorentzen
+(2009), »DanNet – the challenge of compiling a WordNet for Danish by reusing
+a monolingual dictionary«, Language Resources & Evaluation 43, 269–299.
+
+BAKSPEJLET2024, lemmafrekvenser
+Det Danske Sprog- og Litteraturselskab. Bruges som et svagt pejlemærke for
+ordkendskab, aldrig som en måling af svarhyppighed i spillet.
+
+  https://korpus.dsl.dk/resources/details/freq-lemmas.html
+  https://korpus.dsl.dk/resources/licences/dsl-open.html
+
+DSL's særlige åbne licens kræver blandt andet kreditering og indeholder en
+begrænsning vedrørende konkurrerende ordbogsprodukter. Den er ikke CC0.
+
+Den Danske Ordbog og Lex bruges desuden til korte danske navneformer,
+stavemåder og artsnavne. Der gøres ikke en generel åben licens gældende for
+deres artikler eller databaser; artikelprosa og billeder er ikke genudgivet.
+
+  https://ordnet.dk/ddo
+  https://lex.dk/
+
+
+2. DYREARTER OG BESTANDE
+
+Mammal Diversity Database, version 2.5, American Society of Mammalogists.
+Kilden bruges til komplette artsmængder inden for de valgte familier og
+afgrænsninger. Klassifikation, udgave og kildeangivne udbredelser er frosset.
+
+  https://www.mammaldiversity.org/
+  https://doi.org/10.5281/zenodo.21654811
+
+Licens: CC BY 4.0. Krediter databasen og oplys, at navne og spillekategorier
+er bearbejdet. Licens: https://creativecommons.org/licenses/by/4.0/
+
+Wikidata leverer enkelte danske navne og aliaser under CC0.
+  https://www.wikidata.org/
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+Dansk Pattedyrnavnegruppes danske navne, publiceret på Lex af Mogens Trolle,
+er brugt som faktuelle navne. Der er ikke genudgivet artikler eller billeder.
+  https://lex.dk/rovdyr_-_arter
+  https://lex.dk/hovdyr_-_arter
+  https://lex.dk/menneskeaber_-_arter
+
+IUCN's bestandstal for næsehorn fra 7. august 2025 er anvendt som daterede
+faktuelle skøn. Ingen generel genudgivelseslicens til IUCN-materiale hævdes.
+En status som »truet« er ikke i sig selv dokumentation for et bestemt antal.
+  https://iucn.org/press-release/202508/poaching-african-rhinos-down-drought-and-other-threats-drive-losses-globally
+
+
+3. MAD OG DRIKKE: DTU FRIDA
+
+Langwagen, Jakobsen, Christensen og Poulsen: The Danish Food Composition
+Database, Frida version 5.5, DTU Fødevareinstituttet. November 2025;
+Figshare-datasæt version 8.
+
+  https://frida.fooddata.dk/
+  https://doi.org/10.11583/DTU.29500682.v8
+
+Datasættets licens er CC BY 4.0. Food- og FoodGroup-poster er udtrukket;
+bestemte varianter er samlet som almindelige fødevareidentiteter, og danske
+spørgsmål er tilføjet. Originalposterne er bevaret i den fulde dokumentation.
+Datasetlicensen må ikke automatisk overføres til alle andre DTU-udgivelser.
+
+Kreditering, der kan bruges i spillet:
+»Fødevaredata: Frida 5.5, DTU Fødevareinstituttet (CC BY 4.0). Bearbejdet til
+spillekategorier.«
+
+
+4. LANDE, FLAG, ØKONOMI OG BYER
+
+FN's medlems- og M49-registre bruges til landeafgrænsning og regioner.
+Unicode CLDR leverer danske landenavne under Unicode License v3.
+
+  https://research.un.org/en/unmembers/currentmembers
+  https://unstats.un.org/unsd/methodology/m49/overview/
+  https://github.com/unicode-org/cldr/blob/release-48/common/main/da.xml
+  https://www.unicode.org/license.txt
+
+Flagmetadata: niemela/flags, den angivne arkiverede revision.
+Licens: CC BY-SA 4.0 for metadata. Bearbejdningen bruger hovedfarver og
+designtræk efter reglerne i scope; SVG-flagtegninger er ikke gengivet.
+  https://github.com/niemela/flags
+
+Landegrænser: mledoze/countries, Open Database License 1.0 (ODbL).
+Databaserettigheder, kreditering og deling af bearbejdede databaser følger
+ODbL-vilkårene. Korrektioner er særskilt dokumenteret med officielle kilder,
+blandt andet for oversøiske territorier og Hans Ø/Tartupaluk.
+  https://github.com/mledoze/countries
+  https://opendatacommons.org/licenses/odbl/1-0/
+  https://www.canada.ca/en/global-affairs/news/2022/06/boundary-dispute.html
+
+World Bank, World Development Indicators: faste 2023-observationer for BNP
+og andre indikatorer. CC BY 4.0 med Verdensbankens supplerende vilkår.
+Krediter World Bank/WDI, angiv indikator og år, og bevar manglende værdier.
+  https://data.worldbank.org/indicator/NY.GDP.MKTP.CD
+  https://data.worldbank.org/indicator/AG.LND.FRST.ZS
+  https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets
+
+UN DESA Population Division, World Urbanization Prospects 2025, tabeller
+F20 og F21: hovedstæder og byområder. CC BY 3.0 IGO. Det er kildens
+byafgrænsning og referenceår, der gælder i de konkrete spørgsmål.
+  https://population.un.org/wup/downloads?tab=Cities
+  https://creativecommons.org/licenses/by/3.0/igo/
+
+Supplerende offentlige myndighedssider bruges til faktuelle grænser,
+regeringssæder og navne. De enkelte links og korrektioner står i sources;
+deres artikeltekster er ikke genudgivet.
+
+
+5. HISTORIE, NOBELPRISER, GRUNDSTOFFER OG RUMMET
+
+Personnavne og embedsperioder er kontrolleret mod officielle oversigter:
+  USA's Repræsentanternes Hus:
+  https://history.house.gov/Institution/Presidents-Coinciding/Presidents-Coinciding/
+  Kongehuset: https://www.kongehuset.dk/monarkiet-i-danmark/kongerakken
+  Statsministeriet: https://stm.dk/statsministeren/statsministre-siden-1848/
+  Élysée: https://www.elysee.fr/en/french-presidency/the-presidents-of-the-republic
+
+Der er anvendt faktuelle navne og datoer, ikke biografier eller billeder.
+Officiel udgiver betyder ikke automatisk, at hele hjemmesiden er public domain.
+
+Nobel Prize API 2.1: faktuelle prismodtagere og prisoplysninger. Kilderegisteret
+angiver CC0-1.0 samt API'ens supplerende brugsvilkår. Bevar attributionen:
+»Data source: Nobel Prize API / NobelPrize.org.« Spillet er ikke godkendt af
+Nobel Prize Outreach eller Nobelfonden.
+  https://api.nobelprize.org/2.1/laureates
+  https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/
+
+IUPAC og PubChem leverer grundstofnavne, symboler, atomnumre og egenskaber.
+PubChem-kilden er angivet som faktuelle public-domain-data fra US NLM;
+ingen periodisk-system-illustrationer eller artikeltekster er genudgivet.
+  https://iupac.org/what-we-do/periodic-table-of-elements/
+  https://pubchem.ncbi.nlm.nih.gov/periodic-table/
+
+NASA leverer faktuelle planetnavne og klassifikationer. Ingen NASA-billeder,
+logoer eller forklarende tekster er inkluderet.
+  https://science.nasa.gov/solar-system/planets/
+
+
+6. FORBES: INGEN ÅBEN KOMMERCIEL LICENS HÆVDES
+
+Forbes Global 2000, referenceår 2026, bruges til virksomhedsnavne,
+placeringer, lande, brancher og faktuelle tal efter spørgsmålets afgrænsning.
+  https://www.forbes.com/lists/global2000/
+
+Forbes-listen er proprietær. Der er ikke dokumenteret en åben licens til
+genudgivelse af listen; Forbes tilbyder licenser til kommerciel brug af
+listedata. Pakken omfatter ingen Forbes-artikler eller billeder, men den
+begrænsning er ikke en blanket-tilladelse til at distribuere listedata i et
+kommercielt spil. Afklar de relevante vilkår, eller erstat disse spørgsmål
+med en kilde, der giver den ønskede brugsret, før sådan udgivelse.
+
+
+7. BILLBOARD OG MUSIKMETADATA
+
+Billboard Hot 100 er den oprindelige hitliste. Historiske ugeregistreringer
+er samlet fra mhollingshead/billboard-hot-100 og sammenlignet med UT Data:
+  https://www.billboard.com/charts/hot-100/
+  https://github.com/mhollingshead/billboard-hot-100
+  https://github.com/utdata/rwd-billboard-data
+
+Den anvendte hovedkilde har ikke en fundet, udtrykkelig genbrugslicens for
+datasættet. Der hævdes derfor ingen generel åben eller kommerciel licens til
+chartarkivet. Der er kun udtrukket faktuelle titler, kunstnercredits, datoer
+og placeringer; ingen sangtekster, lyd, billeder eller Billboard-artikler.
+Eventuelle vilkår for databaseudtræk skal stadig afklares ved videre udgivelse.
+
+Soundtracklister følger konkrete album i Apple Musics danske katalog, hentet
+via iTunes-opslag. Album-ID'er og direkte albumlinks står i sources.
+  https://music.apple.com/dk/
+  https://itunes.apple.com/lookup
+
+Der anvendes titler, credits og sporoplysninger, ingen musik eller covers.
+Metadataadgang er ikke i sig selv en fri licens til kataloget eller musikken.
+
+
+8. FILMFIGURER OG DANSKE STEMMELISTER
+
+Rollelister følger de navngivne danske dubbing- og credittransskriptioner,
+suppleret af de angivne officielle sider og offentliggjorte castmeddelelser.
+
+  https://disneyinternationaldubbings.weebly.com/
+  https://nondisneyinternationaldubbings.weebly.com/
+  https://www.non-disneyinternationaldubbingcredits.com/
+  https://dubbet.dk/
+  https://snowwhitemuseum.com/
+  https://kino.dk/
+
+Disse transskriptioner er kildehenvisninger til rolleoplysninger, ikke en
+Disney-udstedt åben database. Ingen generel åben eller kommerciel licens til
+deres samlinger er dokumenteret. Der er udtrukket korte rolle-/figurnavne og
+navneækvivalenser; artikler, creditbilleder og figurillustrationer er ikke
+genudgivet. De angivne navne og filmværker beholder deres øvrige rettigheder.
+
+Lukkede, officielle figurgrupper er suppleret med blandt andet:
+  https://d23.com/a-to-z/seven-dwarfs/
+  https://www.disney.dk/film/snehvide-2025
+  https://www.pixar.com/inside-out
+  https://www.disney.dk/film/inderst-inde-2
+
+Brugen af Disney-, Pixar-, DreamWorks-, Billboard- eller Forbes-navne betyder
+ikke, at spillet er officielt eller støttet af disse virksomheder.
+
+
+9. NÅR PAKKEN TILPASSES ELLER UDGIVES
+
+Bevar sources, source_ids og evidence sammen med materialet, også når spillet
+bruger den kompakte fil. Kreditér de anvendte kildegrupper og behold relevante
+licenslinks og ændringsnoter. Kontroller de konkrete vilkår for de komponenter,
+du distribuerer; en licens på ét modul gælder ikke automatisk for de andre.
+
+Hvis en kildes brugsret ikke passer til din udgivelse, kan dens spørgsmål
+fjernes ud fra source_ids/source_module uden at erklære resten af banken for
+fri for tredjepartsrettigheder. Nye fakta og aliaser skal have dokumentation.
+Ændringer i afgrænsning eller facit kræver en ny spørgsmålsversion og ny kontrol.
+
+
+KILDEREGISTER
+[
+  {
+    "id": "geo_country_register",
+    "title": "UN membership / UN M49 / Unicode CLDR Danish country names",
+    "url": "https://unstats.un.org/unsd/methodology/m49/overview/",
+    "membership_url": "https://research.un.org/en/unmembers/currentmembers",
+    "names_url": "https://github.com/unicode-org/cldr/blob/release-48/common/main/da.xml",
+    "raw_file": "raw/countries_195_facts.json",
+    "sha256": "f4b1ae098560f8ca87e261692c53a8dc9bbea13be4584f53c2e5ff98af00f58e",
+    "licence_note": "UN factual classifications with attribution; Danish territory names: Unicode License v3."
+  },
+  {
+    "id": "geo_flags_2026",
+    "title": "niemela/flags national flag metadata",
+    "url": "https://github.com/niemela/flags",
+    "commit": "4fdac218c62f3b0b46611cfe09d85ad42c7476a0",
+    "retrieved_on": "2026-10-31",
+    "raw_file": "raw/flags_national_facts.json",
+    "sha256": "159be4fa84de71d7baf89cedf31a693d782039d98e3c40194bd8d13d5f42703b",
+    "licence": "CC BY-SA 4.0 (metadata); no SVG artwork reproduced",
+    "definition": "Major flag palette and main-design features; incidental detail colours inside complex seals/coats of arms excluded."
+  },
+  {
+    "id": "geo_borders",
+    "title": "mledoze/countries land-border lists, with documented sovereign-territory corrections",
+    "url": "https://github.com/mledoze/countries",
+    "raw_file": "raw/countries_mledoze.json",
+    "sha256": "0d92fb23b43ae080bd439f5dc5d61a8845395fdd0af1479b433c59fe079bd6fd",
+    "retrieved_on": "2026-10-30",
+    "licence": "ODbL-1.0"
+  },
+  {
+    "id": "geo_border_patches",
+    "title": "Official evidence for overseas land borders and the agreed Hans Island boundary",
+    "url": "https://canada.um.dk/en/the-arctic",
+    "urls": [
+      "https://www.canada.ca/en/global-affairs/news/2022/06/boundary-dispute.html",
+      "https://international.canada.ca/en/global-affairs/corporate/transparency/briefing-documents/parliamentary-committee/2026-06-16-faae",
+      "https://www.legislation.gov.uk/eut/withdrawal-agreement/attachment/2/adopted/data.xht",
+      "https://www.ministryofdefence.nl/topics/h/hydrography/maritime-limits-and-boundaries/maritime-boundaries-of-the-caribbean-part-of-the-kingdom",
+      "https://www.diplomatie.gouv.fr/fr/information-par-pays/suriname/politique-et-economie",
+      "https://www.hcicolombo.gov.in/page/fact-sheet-india/"
+    ],
+    "raw_file": "raw/border_corrections.json",
+    "licence_note": "Small factual statements with attribution; no source prose copied."
+  },
+  {
+    "id": "geo_wdi_2023",
+    "title": "World Bank World Development Indicators, fixed 2023 observations",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+    "download_url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?date=2023&format=json&per_page=1000",
+    "raw_file": "raw/wdi_gdp_2023.json",
+    "sha256": "5227859ff1eae177a5fcd74e24b0123faae565efb5831a0065a7d89306072ac0",
+    "additional_facts_file": "raw/wdi_additional_2023.json",
+    "additional_api_url": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.ZS;SP.POP.TOTL;AG.LND.TOTL.K2;SP.URB.TOTL.IN.ZS;SP.DYN.LE00.IN?source=2&date=2023&format=json&per_page=20000",
+    "licence": "CC BY 4.0 with World Bank additional terms",
+    "retrieved_on": "2026-10-31"
+  },
+  {
+    "id": "geo_un_cities_2025",
+    "title": "United Nations DESA Population Division, World Urbanization Prospects 2025, F21",
+    "url": "https://population.un.org/wup/downloads?tab=Cities",
+    "download_url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+    "raw_file": "raw/un_wup_cities_2025_facts.json",
+    "sha256": "a9439127009b8f368c1ef9873202b4fb435142ec835daf01f9c2a13291327705",
+    "licence": "CC BY 3.0 IGO",
+    "retrieved_on": "2026-10-31"
+  },
+  {
+    "id": "geo_un_capitals_2025",
+    "title": "United Nations DESA Population Division, World Urbanization Prospects 2025, F20",
+    "url": "https://population.un.org/wup/downloads?tab=Cities",
+    "download_url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F20-DEGURBA-Capital_Cities.xlsx",
+    "raw_file": "raw/un_wup_capitals_2025_facts.json",
+    "sha256": "81c7732835143a8687b47a2dfd5b8815705e643600f9d70e39e83d7be4c199cf",
+    "licence": "CC BY 3.0 IGO",
+    "retrieved_on": "2026-10-31"
+  },
+  {
+    "id": "geo_capital_clarifications",
+    "title": "Official clarifications on multiple capitals / government seats",
+    "url": "https://www.gov.lk/sri-lanka/country-overview",
+    "urls": [
+      "https://www.gov.za/about-sa/south-africa-glance",
+      "https://www.dfat.gov.au/geo/heads-of-government/netherlands",
+      "https://www.sadc.int/member-states/kingdom-eswatini",
+      "https://www.ramallah.ps/en/Category/61"
+    ],
+    "licence_note": "Factual city names and functions with attribution; no explanatory text copied."
+  },
+  {
+    "id": "geo_danish_name_variants",
+    "title": "Danish geographic name forms",
+    "url": "https://lex.dk/Sana",
+    "urls": [
+      "https://lex.dk/Muscat",
+      "https://lex.dk/Muskat",
+      "https://lex.dk/Sri_Jayawardenepura",
+      "https://kotte.mc.gov.lk/index.php?Itemid=176&id=26&lang=en&option=com_content&view=article"
+    ],
+    "licence_note": "Only short factual proper names extracted; no article text or images reproduced."
+  },
+  {
+    "id": "dannet_animals_2026_10_02",
+    "title": "DanNet 2026-10-02 — Danish WordNet, CSV edition",
+    "publisher": "Det Danske Sprog- og Litteraturselskab and Center for Sprogteknologi, Københavns Universitet",
+    "url": "https://wordnet.dk/dannet/page/downloads",
+    "download_url": "https://github.com/kuhumcst/DanNet/releases/download/v2026-10-02/dannet-csv.zip",
+    "version": "2026-10-02",
+    "retrieved_on": "2026-10-31",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "raw_sha256": "3527bc275e1bcf981e5c60da7a6a0ab4f0d7692e05707bdc6226c3a47c41dbc3",
+    "changes": "Noun-lemma extraction, animal-sense selection, documented game-word exclusions, deterministic lexical filters and Danish questions. No definitions reproduced.",
+    "citation": "Pedersen, Nimb, Asmussen, Sørensen, Trap-Jensen & Lorentzen (2009). DanNet – the challenge of compiling a WordNet for Danish by reusing a monolingual dictionary. Language Resources & Evaluation 43:269–299."
+  },
+  {
+    "id": "mdd_2_5",
+    "title": "Mammal Diversity Database v2.5",
+    "publisher": "American Society of Mammalogists",
+    "url": "https://www.mammaldiversity.org/",
+    "version": "2.5",
+    "release_date": "2026-07-28",
+    "retrieved_on": "2026-10-31",
+    "doi": "10.5281/zenodo.21654811",
+    "download_url": "https://zenodo.org/records/21654811",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "raw_sha256": "0d07a7e9409712fa86c1e3afadcf4c67bf4f9e16d5693a878e11ec1bf6860493",
+    "git_revision": "2ce3d6ca42f5c94359e301f5eae671f3a13cd471",
+    "changes": "Selected complete living family/species sets; factual taxonomy, geography and status fields; Danish labels and original questions."
+  },
+  {
+    "id": "wikidata_animal_names",
+    "title": "Danish taxon labels and aliases in Wikidata",
+    "url": "https://www.wikidata.org/",
+    "license": "CC0",
+    "retrieved_on": "2026-10-31",
+    "changes": "Selected Danish factual names matched by scientific species name."
+  },
+  {
+    "id": "dansk_pattedyrnavnegruppe",
+    "title": "Danish mammal names by Dansk Pattedyrnavnegruppe, published by member Mogens Trolle on Lex",
+    "url": "https://lex.dk/rovdyr_-_arter",
+    "additional_urls": [
+      "https://lex.dk/hovdyr_-_arter",
+      "https://lex.dk/menneskeaber_-_arter",
+      "https://lex.dk/s%C3%B8k%C3%B8er_-_arter"
+    ],
+    "retrieved_on": "2026-10-31",
+    "license_note": "Only factual species-name strings are used. No encyclopaedia prose, images or original formatted tables are redistributed."
+  },
+  {
+    "id": "iucn_rhinos_2025",
+    "title": "IUCN African and Asian rhino population estimates, published 7 August 2025",
+    "url": "https://iucn.org/press-release/202508/poaching-african-rhinos-down-drought-and-other-threats-drive-losses-globally",
+    "retrieved_on": "2026-10-31",
+    "license_note": "Factual species-level population estimates only; no press-release prose reproduced."
+  },
+  {
+    "id": "dannet_everyday_2026_10_02",
+    "title": "DanNet 2026-10-02 — Danish WordNet",
+    "publisher": "Københavns Universitet og Det Danske Sprog- og Litteraturselskab",
+    "url": "https://wordnet.dk/dannet/page/downloads",
+    "download_url": "https://github.com/kuhumcst/DanNet/releases/download/v2026-10-02/dannet-csv.zip",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieved_on": "2026-10-31",
+    "changes": "Selected noun senses, hierarchy-based exhaustive lemma extraction, deterministic word filters. No dictionary definitions reproduced."
+  },
+  {
+    "id": "dsl_frequency_2024",
+    "title": "BAKSPEJLET2024 — 30.000 hyppigste lemmaer",
+    "publisher": "Det Danske Sprog- og Litteraturselskab",
+    "url": "https://korpus.dsl.dk/resources/details/freq-lemmas.html",
+    "license_url": "https://korpus.dsl.dk/resources/licences/dsl-open.html",
+    "license": "DSL open licence; attribution and no competing dictionary product",
+    "use": "Word-frequency prominence signal only; not survey response probabilities."
+  },
+  {
+    "id": "forbes_global2000_2026",
+    "title": "Forbes Global 2000 2026",
+    "publisher": "Forbes",
+    "url": "https://www.forbes.com/lists/global2000/",
+    "data_url": "https://www.forbes.com/forbesapi/org/global2000/2026/position/true.json?limit=2000",
+    "retrieved_on": "2026-10-31",
+    "reference_year": 2026,
+    "license": "Forbes proprietary list; no open redistribution licence asserted. Forbes advertises licensing for commercial use of list data.",
+    "source_sha256": "e1fb522a7da8a63516fa71c27a41388d76841eb0442274053592ef3b4e388c0c",
+    "extraction": "Factual names, countries, industries, ranks and numeric metrics only. Descriptive prose and images excluded."
+  },
+  {
+    "id": "us_house_presidents_2026",
+    "title": "US House of Representatives — Presidents",
+    "url": "https://history.house.gov/Institution/Presidents-Coinciding/Presidents-Coinciding/",
+    "retrieved_on": "2026-10-31",
+    "source_sha256": "0e07fbebb7ff19d4bcb8128453cb58010104b12394845908c9cc29e0b5370522",
+    "extraction": "Factual names and office dates only; no biographies or images reproduced."
+  },
+  {
+    "id": "dk_royal_lineage_2026",
+    "title": "Kongehuset — Kongerækken",
+    "url": "https://www.kongehuset.dk/monarkiet-i-danmark/kongerakken",
+    "retrieved_on": "2026-10-31",
+    "source_sha256": "478e429181d7b91572ad31be7332cbef55235cc82569a3efc080cece28049bfa",
+    "extraction": "Factual names and office dates only; no biographies or images reproduced."
+  },
+  {
+    "id": "dk_monarch_name_variants",
+    "title": "Lex: Knud Magnussen / Knud V",
+    "url": "https://lex.dk/Knud_Magnussen",
+    "retrieved_on": "2026-10-31",
+    "extraction": "Factual proper names only; no prose copied."
+  },
+  {
+    "id": "dk_prime_ministers_2026",
+    "title": "Statsministeriet — Statsministre siden 1848",
+    "url": "https://stm.dk/statsministeren/statsministre-siden-1848/",
+    "retrieved_on": "2026-10-31",
+    "source_sha256": "86d9b538e266948fc799caad4e1bb88a3934ea497149f2934f3e18a30bc198da",
+    "extraction": "Factual names and office dates only; no biographies or images reproduced."
+  },
+  {
+    "id": "fr_elysee_presidents_2026",
+    "title": "Élysée — Presidents of the Republic",
+    "url": "https://www.elysee.fr/en/french-presidency/the-presidents-of-the-republic",
+    "retrieved_on": "2026-10-31",
+    "source_sha256": "19b7d08be4c7e4939b8b3549596bdaa8674681adfdac8a3fb2ee6efbc9caf5de",
+    "extraction": "Factual names and office dates only; no biographies or images reproduced."
+  },
+  {
+    "id": "fr_presidency_dates_correction",
+    "title": "French National Assembly and Interior Ministry: Louis-Napoléon presidency through 1852",
+    "url": "https://www2.assemblee-nationale.fr/sycomore/fiche?num_dept=16197",
+    "urls": [
+      "https://www.interieur.gouv.fr/archive/annexe-n-13-les-presidents-de-la-iieme-a-la-veme-republique",
+      "https://www.elysee.fr/en/french-presidency/the-constitution-of-14-january-1852-and-its-modifications"
+    ],
+    "retrieved_on": "2026-10-31",
+    "extraction": "Factual dates only; no prose or images copied."
+  },
+  {
+    "id": "nobel_api_2_1_2026_10_30",
+    "title": "Nobel Prize API 2.1 — complete laureate listing",
+    "publisher": "Nobel Prize Outreach",
+    "retrieved_on": "2026-10-30",
+    "urls": [
+      "https://api.nobelprize.org/2.1/laureates?limit=1000",
+      "https://api.nobelprize.org/2.1/laureates?limit=1000&offset=1000"
+    ],
+    "documentation_url": "https://www.nobelprize.org/organization/developer-zone-2/",
+    "license": "CC0-1.0; API terms also apply",
+    "license_url": "https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/#licence",
+    "terms_url": "https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/",
+    "attribution": "Data source: Nobel Prize API / NobelPrize.org. This game is not endorsed by Nobel Prize Outreach or the Nobel Foundation.",
+    "raw_files": [
+      {
+        "name": "probe_0.json",
+        "sha256": "76649ef3171e269feb9e8274dbb38c8b7dc2acdbd8a01a0ecab3c1b606d524d5",
+        "bytes": 3821475
+      },
+      {
+        "name": "laureates_1000.json",
+        "sha256": "d2ca79d15f8a969a9439ed325b5248effd3e6ff5194c14e0c043e13154ff65e7",
+        "bytes": 105700
+      }
+    ],
+    "raw_entity_count": 1028,
+    "entity_count_through_2025": 1018,
+    "data_coverage_note": "The source list includes later awards; only awardYear <= 2025 is used in the game answer sets."
+  },
+  {
+    "id": "iupac",
+    "title": "IUPAC Periodic Table of Elements",
+    "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "licence": "Faktuelle elementnavne og atomnumre; ingen illustration gengivet",
+    "snapshot_date": "2026-10-30"
+  },
+  {
+    "id": "pubchem",
+    "title": "PubChem Periodic Table",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/periodic-table/",
+    "raw_file": "elements.json",
+    "licence": "Public-domain factual data from US NLM; no images or prose reproduced",
+    "snapshot_date": "2026-10-30",
+    "sha256": "ff0f75976583b8a6493b18d0b42e83e1b68bd6e112b45d33578d98494ed5d321"
+  },
+  {
+    "id": "ddo_element_names",
+    "title": "Den Danske Ordbog — Danish chemical element spelling variants",
+    "url": "https://www.ordnet.dk/ddo/ordbog/klor",
+    "urls": [
+      "https://www.ordnet.dk/ddo/ordbog/klor",
+      "https://www.ordnet.dk/ddo/ordbog/krom",
+      "https://ordnet.dk/ddo/ordbog/calcium",
+      "https://www.ordnet.dk/ddo/ordbog/bismut",
+      "https://www.ordnet.dk/ddo/ordbog/litium",
+      "https://www.ordnet.dk/ddo/ordbog/rhodium",
+      "https://www.ordnet.dk/ddo/ordbog/lanthan",
+      "https://www.ordnet.dk/ddo/ordbog/zirkon",
+      "https://www.ordnet.dk/ddo/ordbog/kobolt",
+      "https://www.ordnet.dk/ddo/ordbog/jod"
+    ],
+    "retrieved_on": "2026-10-31",
+    "extraction": "Only short factual element names and spelling variants; no definitions or examples copied."
+  },
+  {
+    "id": "nasa_planets",
+    "title": "NASA — About the Planets",
+    "url": "https://science.nasa.gov/solar-system/planets/",
+    "retrieved_on": "2026-10-31",
+    "extraction": "Factual names and classifications only; no images or prose reused."
+  },
+  {
+    "id": "billboard_weekly_archive_2000_2025",
+    "title": "Billboard Hot 100 weekly factual archive (mhollingshead)",
+    "url": "https://github.com/mhollingshead/billboard-hot-100",
+    "data_url": "https://raw.githubusercontent.com/mhollingshead/billboard-hot-100/main/all.json",
+    "upstream": "https://www.billboard.com/charts/hot-100/",
+    "accessed": "2026-10-31",
+    "license": "No explicit dataset reuse licence found. Factual metadata only; this is not an open-licence claim."
+  },
+  {
+    "id": "billboard_independent_archive_2000_2025",
+    "title": "UT Data Billboard Hot 100 historical/current factual archive",
+    "url": "https://github.com/utdata/rwd-billboard-data",
+    "data_url": "https://raw.githubusercontent.com/utdata/rwd-billboard-data/main/data-out/hot-100-current.csv",
+    "accessed": "2026-10-31",
+    "license": "See source repository. Used as an independent factual cross-check; no source articles, artwork or lyrics included."
+  },
+  {
+    "id": "apple_soundtrack_1440653973",
+    "title": "Frost (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/frost-originalt-dansk-soundtrack/1440653973?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1440653973&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "This Compilation ℗ 2013 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1488410435",
+    "title": "Frost 2 (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/frost-2-originalt-dansk-soundtrack/1488410435?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1488410435&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2019 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1440810367",
+    "title": "Vaiana (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/vaiana-originalt-dansk-soundtrack/1440810367?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1440810367&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "This Compilation ℗ 2017 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1781747132",
+    "title": "Vaiana 2 (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/vaiana-2-originalt-dansk-soundtrack/1781747132?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1781747132&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2024 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1596543871",
+    "title": "Encanto (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/encanto-originalt-dansk-soundtrack/1596543871?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1596543871&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2021 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1718664133",
+    "title": "Ønsket (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/%C3%B8nsket-originalt-dansk-soundtrack/1718664133?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1718664133&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2023 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1436509023",
+    "title": "Løvernes Konge (Originalt Dansk Soundtrack/Specialudgave)",
+    "url": "https://music.apple.com/dk/album/l%C3%B8vernes-konge-originalt-dansk-soundtrack-specialudgave/1436509023?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1436509023&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2003 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1473049242",
+    "title": "Løvernes Konge (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/l%C3%B8vernes-konge-originalt-dansk-soundtrack/1473049242?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1473049242&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2019 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1784624265",
+    "title": "Mufasa: Løvernes Konge (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/mufasa-l%C3%B8vernes-konge-originalt-dansk-soundtrack/1784624265?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1784624265&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2024 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1369302916",
+    "title": "Aladdin (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/aladdin-originalt-dansk-soundtrack/1369302916?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1369302916&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1992 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1464585193",
+    "title": "Aladdin (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/aladdin-originalt-dansk-soundtrack/1464585193?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1464585193&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2019 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1415124844",
+    "title": "Den Lille Havfrue (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/den-lille-havfrue-originalt-dansk-soundtrack/1415124844?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1415124844&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1997 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1688272128",
+    "title": "Den Lille Havfrue (2023 Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/den-lille-havfrue-2023-originalt-dansk-soundtrack/1688272128?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1688272128&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2023 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1442395867",
+    "title": "Skønheden og Udyret (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/sk%C3%B8nheden-og-udyret-originalt-dansk-soundtrack/1442395867?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1442395867&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1991 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1443129459",
+    "title": "Skønheden og Udyret (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/sk%C3%B8nheden-og-udyret-originalt-dansk-soundtrack/1443129459?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1443129459&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "This Compilation ℗ 2017 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1442695266",
+    "title": "Junglebogen (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/junglebogen-originalt-dansk-soundtrack/1442695266?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1442695266&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1990 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1369305354",
+    "title": "Pocahontas (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/pocahontas-originalt-dansk-soundtrack/1369305354?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1369305354&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1995 Buena Vista Pictures Distribution, Inc.",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1417548923",
+    "title": "Herkules (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/herkules-originalt-dansk-soundtrack/1417548923?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1417548923&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1997 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1442469563",
+    "title": "Mulan (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/mulan-originalt-dansk-soundtrack/1442469563?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1442469563&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1998 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1442378909",
+    "title": "Tarzan (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/tarzan-originalt-dansk-soundtrack/1442378909?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1442378909&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1999 Edgar Rice Burroughs, Inc. and Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1436622334",
+    "title": "Klokkeren fra Notre Dame (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/klokkeren-fra-notre-dame-originalt-dansk-soundtrack/1436622334?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1436622334&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1996 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1394137704",
+    "title": "Aristocats (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/aristocats-originalt-dansk-soundtrack/1394137704?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1394137704&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2002 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1417545066",
+    "title": "Snehvide og de Syv små Dværge (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/snehvide-og-de-syv-sm%C3%A5-dv%C3%A6rge-originalt-dansk-soundtrack/1417545066?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1417545066&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2001 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1386965502",
+    "title": "Pinocchio (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/pinocchio-originalt-dansk-soundtrack/1386965502?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1386965502&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2002 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1367989922",
+    "title": "Peter Pan (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/peter-pan-originalt-dansk-soundtrack/1367989922?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1367989922&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1998 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1529153549",
+    "title": "Lady og vagabonden (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/lady-og-vagabonden-originalt-dansk-soundtrack/1529153549?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1529153549&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2020 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1442568428",
+    "title": "Coco (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/coco-originalt-dansk-soundtrack/1442568428?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1442568428&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2018 Walt Disney Records / Pixar",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1386749216",
+    "title": "Toy Story (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/toy-story-originalt-dansk-soundtrack/1386749216?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1386749216&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1995 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1445666907",
+    "title": "The Prince of Egypt (Music from the Original Motion Picture Soundtrack)",
+    "url": "https://music.apple.com/dk/album/the-prince-of-egypt-music-from-the-original/1445666907?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1445666907&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 1998 UMG Recordings, Inc.",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_714529225",
+    "title": "Lilo & Stitch (Original Motion Picture Soundtrack)",
+    "url": "https://music.apple.com/dk/album/lilo-stitch-original-motion-picture-soundtrack/714529225?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=714529225&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "This Compilation ℗ 2002 Walt Disney Records, Inc",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "apple_soundtrack_1443282885",
+    "title": "Olafs Frost Eventyr (Originalt Dansk Soundtrack)",
+    "url": "https://music.apple.com/dk/album/olafs-frost-eventyr-originalt-dansk-soundtrack/1443282885?uo=4",
+    "data_url": "https://itunes.apple.com/lookup?id=1443282885&entity=song&country=DK",
+    "accessed": "2026-10-31",
+    "copyright": "℗ 2017 Walt Disney Records",
+    "source_type": "Record-label-supplied complete album metadata in Apple Music",
+    "usage": "Factual titles, artist credits and album track order only. No lyrics, audio, artwork, descriptions or song content. Source rights are retained; no open-data licence is asserted."
+  },
+  {
+    "id": "danish_cast_snow-white-and-the-seven-dwarfs",
+    "title": "Snehvide og de syv små dværge: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/snow-white-and-the-seven-dwarfs--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "snowwhite_first_danish_dub",
+    "title": "Snow White Museum: documented 1938 Danish dubbing cast",
+    "url": "https://snowwhitemuseum.com/about-the-film/foreign-adaptations-of-snow-white/the-first-danish-dubbing-of-snow-white/",
+    "accessed": "2026-10-31",
+    "primary_material_described": "Historical Danish dubbing cast documentation; includes Dopey/Dumpe as a named voice role.",
+    "usage": "Factual role-name equivalence only; no article prose or images."
+  },
+  {
+    "id": "danish_cast_pinocchio",
+    "title": "Pinocchio: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/pinocchio--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_cinderella",
+    "title": "Askepot: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/cinderella--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_alice-in-wonderland",
+    "title": "Alice i Eventyrland: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/alice-in-wonderland--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_peter-pan",
+    "title": "Peter Pan: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/peter-pan--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_lady-and-the-tramp",
+    "title": "Lady og Vagabonden: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/lady-and-the-tramp--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_sleeping-beauty",
+    "title": "Tornerose: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/sleeping-beauty--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_the-jungle-book",
+    "title": "Junglebogen: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/the-jungle-book--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_bambi",
+    "title": "Bambi: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/bambi--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_the-aristocats",
+    "title": "Aristocats: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/the-aristocats--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_the-rescuers",
+    "title": "Bernhard og Bianca: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/the-rescuers--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_the-little-mermaid",
+    "title": "Den lille havfrue: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/the-little-mermaid--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_beauty-and-the-beast",
+    "title": "Skønheden og Udyret: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/beauty-and-the-beast--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_aladdin",
+    "title": "Aladdin: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/aladdin--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_the-lion-king",
+    "title": "Løvernes Konge: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/the-lion-king--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "willdubguru_lion_king",
+    "title": "Løvernes Konge: Danish release voice-credit transcription",
+    "url": "https://www.non-disneyinternationaldubbingcredits.com/loslashvernes-konge--the-lion-king-danish-voice-cast.html",
+    "accessed": "2026-10-31",
+    "primary_material_described": "Danish release credits; Ed retains original non-verbal voice.",
+    "usage": "Factual role names only; no imagery or prose."
+  },
+  {
+    "id": "danish_cast_pocahontas",
+    "title": "Pocahontas: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/pocahontas--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_toy-story",
+    "title": "Toy Story: Danish cast/role-name transcription",
+    "url": "https://nondisneyinternationaldubbings.weebly.com/toy-story--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "willdubguru_toy_story",
+    "title": "Toy Story: Danish Blu-ray credit transcription",
+    "url": "https://www.non-disneyinternationaldubbingcredits.com/toy-story-danish-voice-cast.html",
+    "accessed": "2026-10-31",
+    "primary_material_described": "Russian 3D Blu-ray release; named Danish credits with source scan.",
+    "usage": "Factual role names only; no imagery, song content or prose."
+  },
+  {
+    "id": "danish_cast_the-hunchback-of-notre-dame",
+    "title": "Klokkeren fra Notre Dame: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/the-hunchback-of-notre-dame--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_mulan",
+    "title": "Mulan: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/mulan--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_the-prince-of-egypt",
+    "title": "Prinsen af Egypten: Danish cast/role-name transcription",
+    "url": "https://nondisneyinternationaldubbings.weebly.com/the-prince-of-egypt--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_tarzan",
+    "title": "Tarzan: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/tarzan--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_toy-story-2",
+    "title": "Toy Story 2: Danish cast/role-name transcription",
+    "url": "https://nondisneyinternationaldubbings.weebly.com/toy-story-2--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_lilo--stitch",
+    "title": "Lilo & Stitch: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/lilo--stitch--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_finding-nemo",
+    "title": "Find Nemo: Danish cast/role-name transcription",
+    "url": "https://nondisneyinternationaldubbings.weebly.com/finding-nemo--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_the-incredibles",
+    "title": "De Utrolige: Danish cast/role-name transcription",
+    "url": "https://nondisneyinternationaldubbings.weebly.com/the-incredibles--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_the-princess-and-the-frog",
+    "title": "Prinsessen og frøen: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/the-princess-and-the-frog--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_tangled",
+    "title": "To på flugt: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/tangled--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_frozen",
+    "title": "Frost: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/frozen--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "dubbet_frozen_danish_roles",
+    "title": "Frost: Danish role catalogue, cross-check for Iduna",
+    "url": "https://dubbet.dk/film/frozen",
+    "accessed": "2026-10-31",
+    "primary_material_described": "Danish voice-role catalogue. The full named-role set was compared with the release-credit transcription; Iduna is the additional unique role.",
+    "usage": "Factual role-name equivalence only; no actor database, artwork or prose."
+  },
+  {
+    "id": "danish_cast_inside-out",
+    "title": "Inderst inde: Danish cast/role-name transcription",
+    "url": "https://nondisneyinternationaldubbings.weebly.com/inside-out--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_moana",
+    "title": "Vaiana: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/moana--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_coco",
+    "title": "Coco: Danish cast/role-name transcription",
+    "url": "https://nondisneyinternationaldubbings.weebly.com/coco--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "danish_cast_frozen-2",
+    "title": "Frost 2: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/frozen-2--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "frozen2_danish_cast_announcement",
+    "title": "Frost 2: complete Danish cast announcement quoted by Kino.dk",
+    "url": "https://kino.dk/nyheder/populaer-dansk-sangerinde-faar-sin-foerste-filmrolle-i-frost-2",
+    "accessed": "2026-10-31",
+    "source_type": "Published distributor cast announcement",
+    "usage": "Factual role names only; no article prose."
+  },
+  {
+    "id": "danish_cast_encanto",
+    "title": "Encanto: Danish cast/role-name transcription",
+    "url": "https://disneyinternationaldubbings.weebly.com/encanto--danish-cast.html",
+    "accessed": "2026-10-31",
+    "source_type": "Transcription of named Danish roles from credited release material",
+    "primary_material_described": "Transcription of Danish voice-role names from release credits or distributor press materials; exact editions are documented at the source URL.",
+    "usage": "Only factual character/role names and alias correspondences are retained. No biographies, artwork, lyrics, commentary or actor database is republished. The transcriber is credited; no open licence is asserted.",
+    "completeness_limit": "Complete extraction of the stated role tables, not proof of all characters in the film. Uncredited, silent or unnamed background figures are outside the source-defined answer universe."
+  },
+  {
+    "id": "disney_seven_dwarfs_official",
+    "title": "Seven Dwarfs — Disney D23 official encyclopedia",
+    "url": "https://d23.com/a-to-z/seven-dwarfs/",
+    "accessed": "2026-10-31",
+    "usage": "The seven names only; no prose or images."
+  },
+  {
+    "id": "disney_dwarfs_danish_official",
+    "title": "Snehvide — Disney Danmark; the seven official Danish names",
+    "url": "https://www.disney.dk/film/snehvide-2025",
+    "accessed": "2026-10-31",
+    "usage": "The seven names only; no prose or images."
+  },
+  {
+    "id": "pixar_insideout_emotions_official",
+    "title": "Inside Out — Pixar Animation Studios, character guide",
+    "url": "https://www.pixar.com/inside-out",
+    "accessed": "2026-10-31",
+    "usage": "Names of Riley’s five headquarters emotions only; no character descriptions or images."
+  },
+  {
+    "id": "insideout_danish_role_names",
+    "title": "Inderst inde — Danish role-name transcription of DVD credits",
+    "url": "https://nondisneyinternationaldubbings.weebly.com/inside-out--danish-cast.html",
+    "accessed": "2026-10-31",
+    "usage": "Danish name equivalences only; no text, images or actor database."
+  },
+  {
+    "id": "insideout2_official_project_profile",
+    "title": "Inside Out 2 — official Disney/Pixar production profile and complete voice cast",
+    "url": "https://lumiere-a.akamaihd.net/v1/documents/inside_out_2_project_profile_final_05-09-2024_5f2935fa.pdf",
+    "accessed": "2026-10-31",
+    "usage": "Factual emotion names, including the brief appearance of Nostalgia. No production-note prose."
+  },
+  {
+    "id": "insideout2_danish_official",
+    "title": "Inderst inde 2 — Disney Danmark",
+    "url": "https://www.disney.dk/film/inderst-inde-2",
+    "accessed": "2026-10-31",
+    "usage": "Official Danish names of the returning emotions and Angst only."
+  },
+  {
+    "id": "insideout2_danish_cast_announcement",
+    "title": "Inderst inde 2 — Danish distributor casting announcement reported by Kino.dk",
+    "url": "https://kino.dk/nyheder/inderst-inde-2-faar-nye-foelelser-her-er-de-danske-stemmer-bag-karaktererne",
+    "accessed": "2026-10-31",
+    "usage": "Danish character names only; no article prose."
+  },
+  {
+    "id": "frida_5_5_v8",
+    "title": "DTU Frida 5.5 — Danish Food Composition Database, dataset version 8",
+    "publisher": "DTU Fødevareinstituttet",
+    "url": "https://frida.fooddata.dk/",
+    "dataset_url": "https://doi.org/10.11583/DTU.29500682.v8",
+    "version": "Frida 5.5 / Figshare v8",
+    "data_release": "November 2025",
+    "published_on": "2026-01-19",
+    "retrieved_on": "2026-10-31",
+    "download_url": "https://ndownloader.figshare.com/files/60901603",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "citation": "Langwagen, Jakobsen, Christensen & Poulsen. The Danish Food Composition Database, Frida version 5.5. National Food Institute, Technical University of Denmark.",
+    "raw_sha256": "6b1952a35df3c0d4d7b2699ae0a3e377add42b231108309329b40256ef600e5e",
+    "changes": "Food and FoodGroup fields extracted. Preparation/fat-percentage variants grouped under documented common food identities. Original catalogue records retained. Original Danish questions added.",
+    "display_attribution_da": "Fødevaredata: Frida 5.5, DTU Fødevareinstituttet (CC BY 4.0). Bearbejdet til spillekategorier."
+  }
+]
