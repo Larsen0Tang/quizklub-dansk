@@ -242,3 +242,9 @@ bonusnuller, rotation, timerslut, pauser, gemte spil, genstart, rettelser og dat
 DEN VARME KARTOFFEL
 Standardlunten er 15 sekunder (valg: 10, 15, 20 eller 30). Hver rigtig aflevering giver fuld tid til den næste holder.
 Forkert svar trækker 3 sekunder uden nulstilling. Spillet bruger korte, lette hverdagsspørgsmål med egne kategorier.
+
+Spil på andre enheder (GitHub Pages)
+Hver push til main tester spillet og udgiver mappen dist på https://larsen0tang.github.io/quizklub-dansk/
+(.github/workflows/pages.yml). Engangsopsætning i GitHub: repoet skal være offentligt (gratis Pages kræver det),
+og under Settings → Pages vælges Source: GitHub Actions. Adressen er HTTPS, så USB-buzzere virker også dér
+(i Chrome eller Edge på en computer).
