@@ -13,18 +13,21 @@ export function pointlessScore(q,a){
 function incorrect(text,status='unknown',extra={}){return {text:String(text).trim(),score:100,bonus:0,matchedId:null,entityId:null,status,manual:false,percent:null,...extra};}
 function matched(q,a,text,extra={}){return {text:String(text).trim(),matchedId:a.id,entityId:a.id,canonical:a.text,status:'matched',manual:false,...pointlessScore(q,a),...extra};}
 export function matchPointlessAnswer(q,text){const found=resolvePointlessAnswer(q,text);return found.status==='matched'?matched(q,found.answer,text,{matchMethod:found.matchMethod}):incorrect(text,found.status,found);}
-export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='friendly'}={},rng=Math.random){
+// Difficulty: '' or missing = the standard mix of Let and Normal; 'alle' = everything; otherwise one level id.
+export function pointlessLevels(level){return !level?['let','normal']:level==='alle'?null:[level];}
+export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='friendly',pointlessLevel=''}={},rng=Math.random){
  const count=Number(pointlessRounds??rounds);if(!Number.isInteger(count)||count<1||count>12)throw Error('Vælg 1–12 runder.');
- const pool=bank.filter(q=>pointlessPool==='all'||q.party_friendly===true);for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const levels=pointlessLevels(pointlessLevel);
+ const pool=bank.filter(q=>q.answer_set_complete===true&&(!levels||!q.difficulty||levels.includes(q.difficulty)));for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
  const seen=new Set(),groups=new Map();
- for(const q of pool){const key=q.family||normalizePointlessAnswer(q.question);if(seen.has(key)||q.answer_set_complete!==true||q.answers?.length<12||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}seen.add(key);const family=pointlessPool==='all'?(q.prompt_family||q.category):q.category;if(!groups.has(family))groups.set(family,[]);groups.get(family).push(q);}
+ for(const q of pool){const key=q.family||normalizePointlessAnswer(q.question);if(seen.has(key)||q.answer_set_complete!==true||q.answers?.length<5||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}seen.add(key);const family=q.category;if(!groups.has(family))groups.set(family,[]);groups.get(family).push(q);}
  const deck=[];while(deck.length<count&&groups.size){for(const [id,items] of groups){deck.push(items.shift());if(!items.length)groups.delete(id);if(deck.length===count)break;}}
- if(deck.length<count)throw Error(pointlessPool==='all'?'Der er ikke nok brede Pointless-spørgsmål. Vælg færre runder eller et andet emne.':'Der er ikke nok spørgsmål i For alle med de valgte emner. Vælg færre runder, flere emner eller Hele banken.');return deck;
+ if(deck.length<count)throw Error('Der er ikke nok Pointless-spørgsmål med de valgte emner. Vælg færre runder, en anden sværhedsgrad eller flere emner.');return deck;
 }
 export function makePointless({players,questions,pointlessRounds=6,questionSeconds=0,clock=0}){
  if(!players.length||players.length>4)throw Error('Vælg 1–4 spillere eller hold.');if(!questions.length)throw Error('Der mangler Pointless-spørgsmål.');
  const total=Math.min(Math.max(1,Math.min(12,Number(pointlessRounds)||6)),questions.length),seconds=Math.max(0,Math.min(300,Number(questionSeconds)||0));
- return {game:'pointless',version:3,mode:'competition',players:players.map(name=>({name,score:0,rawScore:0,bonus:0,valid:0,rare:0,zeros:0,best:null})),questions,total,round:0,qIndex:0,phase:'pointless-handoff',order:players.map((_,i)=>i),cursor:0,answers:{},ready:[],history:[],result:null,paused:false,questionSeconds:seconds,questionRemaining:seconds*1000,questionDeadline:clock,teamScore:0,error:'',review:null,lastAnswerPlayer:null};
+ return {game:'pointless',version:4,mode:'competition',players:players.map(name=>({name,score:0,rawScore:0,bonus:0,valid:0,rare:0,zeros:0,best:null})),questions,total,round:0,qIndex:0,phase:'pointless-handoff',order:players.map((_,i)=>i),cursor:0,answers:{},ready:[],history:[],result:null,paused:false,questionSeconds:seconds,questionRemaining:seconds*1000,questionDeadline:clock,teamScore:0,error:'',review:null,lastAnswerPlayer:null};
 }
 export function pointlessQuestion(s){return s.questions[s.qIndex];}
 export function pointlessPlayer(s){return s.order[s.cursor];}
@@ -47,7 +50,7 @@ export function pointlessSubmit(s,text,now){
  if(s.paused||s.phase!=='pointless-write'||pointlessTick(s,now))return false;
  const value=String(text??'').trim();if(!value||value.length>120){s.error='Skriv ét svar, eller vælg Pas.';return false;}s.draft=value;
  const a=matchPointlessAnswer(pointlessQuestion(s),value);if(taken(s,a)){s.error='Det svar er allerede brugt i denne runde. Vælg et andet.';return false;}
- if(['unknown','ambiguous'].includes(a.status)){s.questionRemaining=s.questionSeconds?Math.max(0,s.questionDeadline-now):0;s.review={text:value,candidates:a.candidates||[],search:value,status:a.status};s.phase='pointless-review';s.error='';return true;}
+ if(a.status==='ambiguous'){s.questionRemaining=s.questionSeconds?Math.max(0,s.questionDeadline-now):0;s.review={text:value,candidates:a.candidates||[],search:value,status:a.status};s.phase='pointless-review';s.error='';return true;}
  return lockAnswer(s,a,now);
 }
 export function pointlessReviewSearch(s,text){if(s.paused||s.phase!=='pointless-review')return false;s.review.search=String(text).slice(0,120);s.review.candidates=pointlessReviewCandidates(pointlessQuestion(s),s.review.search);return true;}

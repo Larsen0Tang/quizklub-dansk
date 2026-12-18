@@ -13,7 +13,7 @@ En indbygget app-browser kan ikke nødvendigvis åbne lokale HTML-filer. Brug di
 
 SPIL
 The Questionable World Tour: Rejs mellem 15 emner og evner, saml fire stempler, og vind finalen i centrum.
-Pointless: Skriv sjældne svar på tur. Laveste samlede score vinder; forkert svar koster 100.
+Pointless: Find svaret, ingen andre kommer på. Point = hvor mange der ville sige det; forkert svar koster 100. Figurerne synker i sandet.
 Unqualified Heroes: Samarbejd om tre forgrenede kategoriveje, fælles liv og monsterkampe.
 Sue the Quizmaster: Besvar quizzen, fang værtens synlige snyd med rød buzzer, og saml beviser.
 Milliontrappen: 15 trin. Konkurrence med udgåede spillere eller fælles flertalsvalg.
@@ -92,17 +92,24 @@ betydning sammen. Søg et kendt synonym, ret stavningen eller bekræft at svaret
 vises først efter bekræftelse. En staverevision fortsætter med den resterende tid, ikke en ny timer.
 Efter runden kan en fejlagtig fortolkning rettes. Et allerede brugt svar kan stadig ikke overtages.
 I kan annullere en fejlbehæftet runde for alle og skjule spørgsmålet fra fremtidige spil.
-Pointless har nu 1.058 spørgsmål. Den nye brugerpakke tilføjer 555 brede spørgsmål efter frasortering
-af små og gentagne facitlister. Alle har mindst 12 forskellige gyldige svar i det angivne kildeunivers.
-For alle er standard: 101 redaktionelt udvalgte, brede spørgsmål om fx fugle, møbler, desserter,
-tøj, instrumenter og enkle flag. Emnerne spredes over spillet. Hele banken tilvælges for også at
-spille specialviden. Ingen specialspørgsmål smugles ind, hvis jeres kategoriudvalg er for snævert.
-DanNet-synonymer med samme dokumenterede betydning tæller som ét svar. Den mest kendte forms point
-bruges, så et sjældent synonym ikke giver en billig genvej. Bogstavkrav gælder det kvalificerende
-danske navn; et engelsk navn kan ikke omgå dem. Små stavefejl og meningsafklaring virker fortsat.
-Scorerne er redaktionelle skøn, ikke målte procenter. Ingen pakke indeholder en rigtig undersøgelse.
-Højst 2 procent af en facitliste kan give nul. Originale point og dokumenterede tilpasninger bevares.
-Kilder, licenser og alle tilpasninger findes i ATTRIBUTION.txt og POINTLESS-SOURCES.txt.
+Pointless · sandgraven: 9500 spørgsmål med komplette facitlister (lande, flag, hovedstæder, dyr, frugt, grønt,
+farver, krop, tøj, sport, instrumenter, job, kommuner,
+byer, grundstoffer, Pokémon, konger, statsministre, Pixar, OL-byer, F1-mestre, Matador-gader m.fl.).
+Alt, der passer til spørgsmålet, står på listen. Et svar uden for listen eller et rigtigt svar, der ikke
+passer (fx en delfin i et fiskespørgsmål), giver straks 100. Små stavefejl rettes automatisk.
+Point = anslået andel af spillere, der ville komme på svaret. Hvert svar har et absolut kendthedstrin (1-10,
+hvor 10 = ca. 80 % kommer på det); jo færre svar en kategori har, jo flere point giver hvert. Kun reelt obskure
+svar (trin 1-2) giver 0, ca. 17 % af alle svar. Det er modeller, ikke målinger.
+Hvert point er sand: under nedtællingen viser en stiplet ring, hvor figuren lander; bagefter synker figuren
+de point ned (+N-skilt og sandsprøjt), eller flyder op ved et nul. Jo dybere, jo mere nervøs og svedende.
+Fire sværhedsgrader vælges i opsætningen: Let 3000 (brede emner, også for børn fra 7 år), Normal 5000,
+Svær 1000 (kræver kendskab til et emne) og Ekspert 500. Standard er en blanding af Let og Normal.
+Sværhedsgraden beregnes ud fra emnets almene kendthed, hvor mange regler spørgsmålet har, og hvor mange svar
+folk typisk kender; spørgsmålstyper og emner er spredt, så ingen type fylder over ca. en fjerdedel af en grad.
+Banken gemmes kompakt (pointless-sand-3) og pakkes ud i browseren af dist/pointless-bank.js.
+Banken bygges med: node scripts/sand/build.mjs (lister i scripts/sand/lists.mjs, lists2.mjs og lists3.mjs, kendthed i fame.mjs,
+lande/kommuner/grundstoffer m.m. i scripts/sand/harvest.json, udtrukket fra de tidligere pakker).
+Kilder for de oprindelige universer findes i ATTRIBUTION.txt og POINTLESS-SOURCES.txt.
 Spil igen bevarer hold, spørgsmålsvalg, emne, antal spørgsmål og timer, og blander nye spørgsmål.
 
 UNQUALIFIED HEROES
@@ -179,7 +186,7 @@ Tastatur og skærmknapper afgiver kun spilsvar i den særskilte tastaturtest.
 Vælg Brug rigtige buzzere på tilmeldingssiden for at tilmelde USB-controllerne.
 
 SPØRGSMÅL
-70.657 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 1.058.
+70.657 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 9500 (sandgraven).
 Struktur og facitfelter er automatisk kontrolleret. Indholdet er ikke fuldt faktatjekket.
 3.235 generelle spørgsmål har kildens kontrolmarkering og udelades fra spil.
 Den generelle bank indeholder også fejl i ikke-markerede spørgsmål. Brug Spring spørgsmål over og Skjul fra mine spil.

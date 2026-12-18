@@ -15,3 +15,66 @@
 @media(max-width:480px){.feedback-buddy{display:none}.pointless-feedback{padding:18px}.feedback-meter{width:70px}.feedback-meter>strong{font-size:48px}.feedback-copy .primary{font-size:12px;padding:12px}.review-search-row{flex-wrap:wrap}.review-search-row input{width:100%}.pointless-question-art{display:none}.pointless-question h1{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.pointless-feedback{animation:none}}
 .pointless-scope summary{cursor:pointer;color:#b4d3c8;font-size:12px}.pointless-scope p{margin-top:10px}.pointless-scope[open]{padding-bottom:6px}.pointless-feedback .confetti-field{pointer-events:none}
+
+/* ---- Sandgraven: points are sand, figures sink as the total grows ---- */
+.sand-pit{margin:18px 0 6px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(38,59,61,.18);border:2px solid #d9b77c}
+.sand-sky{display:flex;justify-content:space-between;align-items:center;padding:8px 18px;background:linear-gradient(#bfe3ea,#e7f4e9);color:#263b3d;font-size:.82rem;font-weight:700;letter-spacing:.03em}
+.sand-sky small{font-weight:600;opacity:.75}
+.sand-ground{position:relative;height:clamp(190px,30vh,320px);background:
+ radial-gradient(circle at 12% 20%,rgba(255,255,255,.22) 0 2px,transparent 3px) 0 0/38px 34px,
+ radial-gradient(circle at 70% 60%,rgba(120,80,30,.16) 0 2px,transparent 3px) 0 0/46px 40px,
+ linear-gradient(#f1d49b 0%,#e2b874 35%,#c9944f 70%,#a8733a 100%)}
+.sand-tick{position:absolute;left:0;right:0;border-top:1px dashed rgba(92,58,20,.28);pointer-events:none}
+.sand-tick b{position:absolute;left:8px;top:2px;font-size:.68rem;color:rgba(70,42,12,.62);font-weight:700}
+.sand-cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--players),1fr);gap:8px;padding:0 10px 0 44px}
+.sand-col{position:relative;display:flex;flex-direction:column}
+.sand-col.current .sand-shaft{background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0))}
+.sand-shaft{position:relative;flex:1;border-radius:0 0 14px 14px;margin:0 6px}
+.sand-buddy{position:absolute;left:50%;width:64px;transform:translate(-50%,-62%);transition:top .12s linear;filter:drop-shadow(0 4px 3px rgba(70,42,12,.25));z-index:2}
+.sand-buddy svg{width:64px;height:auto;display:block}
+.sand-buddy::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-6px;height:30px;border-radius:50% 50% 8px 8px;background:radial-gradient(ellipse at 50% 30%,#f3d9a4,#d9a862 70%);box-shadow:0 -2px 0 rgba(255,255,255,.35) inset}
+.sand-splash{position:absolute;left:50%;bottom:6px;width:4px;height:4px;pointer-events:none}
+.sand-buddy.plunging{animation:sand-plunge .7s cubic-bezier(.4,0,.9,.6) both}
+.sand-buddy.landed{animation:sand-move 1.1s cubic-bezier(.3,1.4,.6,1) both}
+.sand-buddy.landed .sand-splash::before,.sand-buddy.landed .sand-splash::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#e2b874;animation:sand-grain .7s ease-out both}
+.sand-buddy.landed .sand-splash::after{animation-name:sand-grain-r}
+@keyframes sand-plunge{from{top:var(--from)}to{top:var(--to)}}
+@keyframes sand-move{0%{top:var(--from)}60%{top:var(--to)}75%{transform:translate(-50%,-70%)}100%{top:var(--to);transform:translate(-50%,-62%)}}
+@keyframes sand-grain{from{transform:translate(0,0);opacity:1}to{transform:translate(-26px,-22px);opacity:0}}
+@keyframes sand-grain-r{from{transform:translate(0,0);opacity:1}to{transform:translate(26px,-18px);opacity:0}}
+.sand-label{position:absolute;left:0;right:0;bottom:6px;display:flex;flex-direction:column;align-items:center;gap:0;color:#3b2611;text-shadow:0 1px 0 rgba(255,236,200,.6);z-index:3;pointer-events:none}
+.sand-label b{font-size:.92rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sand-label small{font-size:.7rem;opacity:.8}
+.sand-label strong{font-size:1.25rem;line-height:1.1}
+.sand-label strong small{font-size:.65rem;margin-left:3px}
+.sand-col.leading .sand-label b::before{content:"★ ";color:#7a4b00}
+.sand-col.current .sand-label b{text-decoration:underline;text-decoration-color:var(--buddy-color);text-decoration-thickness:3px}
+.sand-ending .sand-ground{height:clamp(220px,34vh,360px)}
+@media (prefers-reduced-motion:reduce){.sand-buddy,.sand-buddy.plunging,.sand-buddy.landed,.sand-splash::before,.sand-splash::after{animation:none!important;transition:none}}
+
+/* ---- Nerves, sweat and the sink animation ---- */
+.sand-buddy svg{transform-origin:50% 90%}
+.sand-ghost{position:absolute;left:50%;width:56px;height:56px;transform:translate(-50%,-62%);border:3px dashed rgba(92,58,20,.6);border-radius:50%;background:rgba(255,240,210,.2);transition:top .12s linear;z-index:1}
+.sand-ghost::after{content:"landing?";position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:.62rem;font-weight:800;letter-spacing:.04em;color:rgba(70,42,12,.75);white-space:nowrap}
+.sand-buddy.waiting svg{animation:sand-tremble .16s linear infinite}
+.sand-buddy.nerves-1:not(.waiting) svg{animation:sand-fidget 1.8s ease-in-out infinite}
+.sand-buddy.nerves-2:not(.waiting) svg{animation:sand-tremble .34s linear infinite}
+.sand-buddy.nerves-3:not(.waiting) svg{animation:sand-tremble .15s linear infinite}
+@keyframes sand-tremble{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-1.6px) rotate(-2deg)}75%{transform:translateX(1.6px) rotate(2deg)}}
+@keyframes sand-fidget{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(3deg) translateY(1px)}}
+.buddy-sweat{transform-box:fill-box;transform-origin:50% 0;animation:sweat-drip 1.5s ease-in infinite}
+.buddy-sweat-2{animation-delay:.5s}.buddy-sweat-3{animation-delay:1s}
+.nerves-3 .buddy-sweat,.waiting .buddy-sweat{animation-duration:.85s}
+@keyframes sweat-drip{0%{opacity:0;transform:translateY(-3px) scale(.5)}20%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(18px) scale(.85)}}
+/* After the countdown: sink the points into the sand (or float up on a zero). */
+.sand-buddy.sinking{animation:sand-sink 2s cubic-bezier(.5,.05,.6,1) .3s both}
+.sand-buddy.rising{animation:sand-rise 1.6s cubic-bezier(.3,1.3,.6,1) .3s both}
+@keyframes sand-sink{0%{top:var(--from);transform:translate(-50%,-62%)}12%{top:var(--from);transform:translate(-50%,-80%)}22%{top:var(--from);transform:translate(-50%,-58%)}80%{top:var(--to);transform:translate(-50%,-56%)}90%{top:var(--to);transform:translate(-50%,-66%)}100%{top:var(--to);transform:translate(-50%,-62%)}}
+@keyframes sand-rise{0%{top:var(--from)}70%{top:var(--to);transform:translate(-50%,-75%)}100%{top:var(--to);transform:translate(-50%,-62%)}}
+.sand-buddy.sinking .sand-splash::before,.sand-buddy.sinking .sand-splash::after,.sand-buddy.rising .sand-splash::before,.sand-buddy.rising .sand-splash::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#e2b874;box-shadow:10px 4px 0 -1px #d9a862,-9px 6px 0 -2px #f1d49b,4px -6px 0 -2px #c9944f;animation:sand-grain .9s ease-out 3 both}
+.sand-buddy.sinking .sand-splash::before{animation-delay:.5s}.sand-buddy.sinking .sand-splash::after{animation-name:sand-grain-r;animation-delay:.8s}
+.sand-delta{position:absolute;left:50%;bottom:100%;margin-bottom:-6px;translate:-50% 0;padding:2px 9px;border-radius:999px;background:#3b2611;color:#ffe9c2;font-size:.8rem;font-weight:800;white-space:nowrap;z-index:4;box-shadow:0 3px 8px rgba(0,0,0,.2);animation:delta-pop 2.3s ease-out both}
+.sand-delta.big{background:#a3322a}
+.sand-delta.up{background:#2f7a4b}
+@keyframes delta-pop{0%{opacity:0;transform:translateY(10px) scale(.5)}14%{opacity:1;transform:translateY(0) scale(1.15)}24%{transform:scale(1)}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sand-buddy svg,.buddy-sweat,.sand-buddy.sinking,.sand-buddy.rising,.sand-delta{animation:none!important}}

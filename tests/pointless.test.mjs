@@ -1,52 +1,177 @@
+import {expandPointlessPack} from '../dist/pointless-bank.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {matchPointlessAnswer,pointlessScore,pointlessDeck,makePointless,pointlessPlayer,pointlessStartTurn,pointlessSubmit as pointlessSubmitRaw,pointlessPass as pointlessPassRaw,pointlessTick as pointlessTickRaw,pointlessAdvance,pointlessCorrect,pointlessVoidRound,pointlessRanking,pointlessResolve as pointlessResolveRaw,pointlessReviewSearch} from '../dist/pointless.js';
-import {normalizePointlessAnswer} from '../dist/pointless-match.js';
-import {POINTLESS_ENTITIES} from '../dist/pointless-entities.js';
-import {pointlessView,pointlessSetup,pointlessLibraryQuestion} from '../dist/pointless-view.js';
-import {pause,resume,newModeSnapshot,submit,ready} from '../dist/modes.js';
+import {matchPointlessAnswer,pointlessScore,pointlessDeck,makePointless,pointlessStartTurn,pointlessSubmit as submitRaw,pointlessPass as passRaw,pointlessTick as tickRaw,pointlessAdvance,pointlessResolve as resolveRaw,pointlessCorrect,pointlessVoidRound,pointlessRanking,POINTLESS_ZERO_BONUS} from '../dist/pointless.js';
+import {normalizePointlessAnswer,spellingAllowance} from '../dist/pointless-match.js';
+import {pointlessView,pointlessSetup,pointlessLibraryQuestion,sandPit,sandDepthScale,sandNerves,updatePointlessReveal} from '../dist/pointless-view.js';
+import {pause,resume,buildDeck} from '../dist/modes.js';
 import {newSession,sessionSetup} from '../dist/celebration.js';
-// Scoring regression tests inspect the state after the new timed reveal completes.
-function pointlessSubmit(...args){const result=pointlessSubmitRaw(...args);if(args[0].phase==='pointless-reveal')pointlessTickRaw(args[0],args[0].revealDeadline);return result;}
-function pointlessPass(...args){const result=pointlessPassRaw(...args);if(args[0].phase==='pointless-reveal')pointlessTickRaw(args[0],args[0].revealDeadline);return result;}
-function pointlessTick(...args){const result=pointlessTickRaw(...args);if(args[0].phase==='pointless-reveal')pointlessTickRaw(args[0],args[0].revealDeadline);return result;}
-function pointlessResolve(...args){const result=pointlessResolveRaw(...args);if(args[0].phase==='pointless-reveal')pointlessTickRaw(args[0],args[0].revealDeadline);return result;}
-const bank=JSON.parse(fs.readFileSync(new URL('../dist/data/pointless.json',import.meta.url),'utf8'));
-const forest=bank.find(q=>q.sourceId==='geo_forest_world_gte_50'),countries=bank.find(q=>q.sourceId==='geo_all_states');
-const towns=bank.find(q=>q.global_ambiguities?.holbaek&&q.answers.some(a=>a.id==='dkurban:10457'));
-const questions=Array.from({length:12},(_,i)=>({...forest,id:'test:'+i,family:'family:'+i}));
+
+// Most tests look at the state after the timed countdown has finished.
+const finish=s=>{if(s.phase==='pointless-reveal')tickRaw(s,s.revealDeadline);};
+const pointlessSubmit=(s,...a)=>{const r=submitRaw(s,...a);finish(s);return r;};
+const pointlessPass=(s,...a)=>{const r=passRaw(s,...a);finish(s);return r;};
+const pointlessTick=(s,...a)=>{const r=tickRaw(s,...a);finish(s);return r;};
+const pointlessResolve=(s,...a)=>{const r=resolveRaw(s,...a);finish(s);return r;};
+
+const manifest=JSON.parse(fs.readFileSync(new URL('../dist/data/manifest.json',import.meta.url),'utf8'));
+const pack=manifest.packs.find(p=>p.id==='pointless');
+const bank=pack.files.flatMap(f=>expandPointlessPack(JSON.parse(fs.readFileSync(new URL('../dist/data/'+f,import.meta.url),'utf8'))));
+const byId=id=>bank.find(q=>q.id==='sand:'+id);
+const nato=byId('country_nato'),africa=byId('country_africa'),fish=byId('fish_max4'),startsC=byId('country_start_c'),countryWords=byId('country_words');
+const questions=Array.from({length:12},(_,i)=>({...nato,id:'test:'+i,family:'family:'+i}));
+const fishQs=Array.from({length:12},(_,i)=>({...fish,id:'fish:'+i,family:'fishfam:'+i}));
 const make=(extra={})=>makePointless({players:['Anna','Bo'],questions,pointlessRounds:4,clock:0,...extra});
-test('The library reports the actual number of bonus-zero answers',()=>{assert.match(pointlessLibraryQuestion(countries,false),/2 særligt sjældne nul-svar/);assert.match(pointlessLibraryQuestion(forest,false),/0 særligt sjældne nul-svar/);});
+const score=(q,text)=>q.answers.find(a=>a.text===text).score;
 function answer(s,text,now=1){assert(pointlessStartTurn(s,now));assert(pointlessSubmit(s,text,now+1));assert.equal(s.phase,'pointless-feedback');}
-function next(s){assert(pointlessAdvance(s));}
-test('The original 503 factual questions retain their bounded answer sets, scores and canonical identities',()=>{
- const legacy=bank.filter(q=>q.id.startsWith('pointless3:'));assert.equal(legacy.length,503);assert.equal(new Set(legacy.map(q=>q.id)).size,503);const registry=new Map(POINTLESS_ENTITIES.map(a=>[a.id,a]));let total=0,zeros=0,zeroQuestions=0;
- for(const q of legacy){assert.equal(q.id,'pointless3:'+q.sourceId);assert(q.question&&q.scope&&q.source_ids.length);assert.equal(q.answer_set_complete,true);assert(q.answers.length>=12);assert.equal(q.answers.length,new Set(q.answers.map(a=>a.id)).size);let count=0;
-  for(const a of q.answers){total++;assert(registry.has(a.id));assert(registry.get(a.id).aliases.length);const result=pointlessScore(q,a);assert.equal(result.score,a.score);assert.equal(result.percent,null);assert.equal(result.scoreOrigin,'estimated');if(result.score===0){assert(a.zero_reviewed);assert.equal(result.bonus,50);count++;}else assert.equal(result.bonus,0);}
-  assert(count<=Math.floor(q.answers.length*.02));zeros+=count;if(count)zeroQuestions++;
- }assert.equal(total,34535);assert.equal(zeros,104);assert.equal(zeroQuestions,60);assert.equal(POINTLESS_ENTITIES.filter(a=>!a.id.startsWith('v4')).length,7645);
+const next=s=>assert(pointlessAdvance(s));
+
+test('The bank is wired into the manifest and every question has a complete, consistent answer list',()=>{
+ assert.equal(pack.files.length,1);assert.equal(pack.count,bank.length);assert(bank.length>=100);
+ assert.equal(new Set(bank.map(q=>q.id)).size,bank.length);
+ for(const q of bank){
+  assert(q.question&&q.scope&&q.category&&q.family,q.id);assert.equal(q.answer_set_complete,true);assert(q.answers.length>=5,q.id);
+  const ids=new Set(q.answers.map(a=>a.id));assert.equal(ids.size,q.answers.length,q.id);
+  for(const a of q.answers){const r=pointlessScore(q,a);assert(Number.isInteger(r.score)&&r.score>=0&&r.score<=98,q.id+' '+a.text);assert.equal(r.bonus,r.score===0?POINTLESS_ZERO_BONUS:0);}
+  assert(q.others.every(o=>!ids.has(o.id)),q.id+' others overlap answers');
+  assert(Math.max(...q.answers.map(a=>a.score))>=15,q.id+' needs a common answer');
+ }
+ const withZero=bank.filter(q=>q.answers.some(a=>a.score===0)).length;assert(withZero/bank.length>.4,'many questions have a pointless answer');const all=bank.flatMap(q=>q.answers),zeroShare=all.filter(a=>a.score===0).length/all.length;assert(zeroShare<.25,'zero answers stay rare: '+zeroShare);assert(bank.length>=1100,'at least 1100 questions');
 });
-test('Forest example has all 53 source answers and distinct consistent editorial scores',()=>{assert.equal(forest.answers.length,53);for(const a of forest.answers){const r=matchPointlessAnswer(forest,a.text);if(r.status==='ambiguous')assert(r.candidates.some(c=>c.id===a.id));else assert.equal(r.matchedId,a.id);}assert.equal(matchPointlessAnswer(forest,'Sverige').score,60);assert.equal(matchPointlessAnswer(forest,'Ekvatorial Guinea').score,1);assert.equal(matchPointlessAnswer(forest,'Gambia').score,100);assert.equal(matchPointlessAnswer(forest,'Zambia').score,20);assert.equal(matchPointlessAnswer(forest,'Danmark').matchedId,null);});
-test('Case, Danish letters, international aliases and transposed/missing letters resolve to the same identity',()=>{for(const x of [' SVERIGE! ','Sweden','Svreige','Sverge'])assert.equal(matchPointlessAnswer(forest,x).matchedId,'country:SWE');for(const x of ['Equatorial Guinea','ekvatorial guinea','Ækvatorialguinea','Ækvatorial Guine'])assert.equal(matchPointlessAnswer(forest,x).matchedId,'country:GNQ');assert.equal(normalizePointlessAnswer('En BLÅBÆR-grød!'),normalizePointlessAnswer('blaabaer groed'));});
-test('Known wrong names cannot be auto-corrected into valid similar names',()=>{const a=matchPointlessAnswer(forest,'Gambia');assert.equal(a.status,'incorrect');assert.equal(a.entityId,'country:GMB');assert.equal(a.bonus,0);});
-test('Negated, partial, multiple and unknown answers cannot receive invented rarity scores',()=>{for(const text of ['raket','ikke Sverige','Sverige eller Zambia','Sve','']){const a=matchPointlessAnswer(forest,text);assert.equal(a.score,100);assert.equal(a.matchedId,null);assert.equal(a.bonus,0);}});
-test('Ambiguous identity includes candidates outside the valid set and never chooses a lower score',()=>{const q={...towns,answers:towns.answers.filter(a=>a.id==='dkurban:10457')};const a=matchPointlessAnswer(q,'Holbæk');assert.equal(a.status,'ambiguous');assert(a.candidates.some(a=>a.id==='dkurban:10487'));assert.equal(a.matchedId,null);assert.equal(a.score,100);});
-test('Answers and totals are immediately visible; later input is plain text without exposing unused answers',()=>{const s=make();answer(s,'Svreige');assert.equal(s.players[0].score,60);assert.match(pointlessView(s),/Sverige/);assert.match(pointlessView(s),/genkendt som/);next(s);assert.equal(pointlessPlayer(s),1);assert.match(pointlessView(s),/Allerede sagt/);pointlessStartTurn(s,3);const html=pointlessView(s);assert.match(html,/type="text"/);assert(!html.includes('type="password"'));assert(!html.includes('Ækvatorialguinea'));assert(pointlessSubmit(s,'Zambia',4));next(s);assert.equal(s.phase,'pointless-results');assert.deepEqual(s.players.map(p=>p.score),[60,20]);});
-test('Duplicate exact answers, aliases and spelling variants are rejected without losing the turn or resetting time',()=>{const s=make({questionSeconds:30});answer(s,'Sverige');next(s);pointlessStartTurn(s,100);for(const text of ['Sverige','Sweden','Svreige']){assert(!pointlessSubmit(s,text,500));assert.equal(s.phase,'pointless-write');assert.equal(s.questionDeadline,30100);assert.equal(s.players[1].score,0);assert.match(s.error,/allerede brugt/);}assert(pointlessSubmit(s,'Zambia',501));assert.equal(s.answers[1].score,20);});
-test('Unknown answers pause for meaning confirmation; no score is locked or leaked before confirmation',()=>{const s=make({questionSeconds:30});pointlessStartTurn(s,100);assert(pointlessSubmit(s,'landet med Stockholm',5100));assert.equal(s.phase,'pointless-review');assert.equal(s.questionRemaining,25000);assert.deepEqual(s.answers,{});assert(!pointlessTick(s,1e9));assert(!pointlessResolve(s,'country:SWE',1e9));pointlessReviewSearch(s,'Sverige');assert(s.review.candidates.some(a=>a.id==='country:SWE'));const html=pointlessView(s);assert(!html.includes('60 point'));assert(pointlessResolve(s,'country:SWE',1e9));assert.equal(s.phase,'pointless-feedback');assert.equal(s.answers[0].score,60);assert.equal(s.answers[0].text,'landet med Stockholm');assert(s.answers[0].manual);});
-test('An ambiguity confirmation can still be wrong; it does not make an entity valid',()=>{const q={...towns,answers:towns.answers.filter(a=>a.id==='dkurban:10457')};const s=make({questions:[q]});pointlessStartTurn(s,0);pointlessSubmit(s,'Holbæk',1);assert.equal(s.phase,'pointless-review');assert(pointlessResolve(s,'dkurban:10487',2));assert.equal(s.answers[0].score,100);assert.equal(s.answers[0].matchedId,null);});
-test('Manual synonym matching enforces duplicate identity; editing resumes only the remaining timer',()=>{const s=make({questionSeconds:30});answer(s,'Sverige');next(s);pointlessStartTurn(s,100);pointlessSubmit(s,'landet med Stockholm',5100);pointlessReviewSearch(s,'Sweden');assert(pointlessResolve(s,'country:SWE',100000));assert.equal(s.phase,'pointless-write');assert.match(s.error,/allerede brugt/);assert.equal(s.questionDeadline,125000);pointlessSubmit(s,'mystisk svar',101000);assert(pointlessResolve(s,'edit',200000));assert.equal(s.questionDeadline,224000);});
-test('Timers expire at the deadline, and the next team receives a fresh full timer after handoff',()=>{const s=make({questionSeconds:20});assert(!pointlessTick(s,1e6));pointlessStartTurn(s,1e6);assert(!pointlessSubmit(s,'Sverige',1020000));assert.equal(s.answers[0].status,'timeout');assert.equal(s.players[0].score,100);next(s);pointlessStartTurn(s,1030000);assert.equal(s.questionDeadline,1050000);assert(pointlessSubmit(s,'Sverige',1049999));assert.deepEqual(s.players.map(p=>p.score),[100,60]);assert(!pointlessTick(s,1e9));});
-test('Pause and JSON restore preserve visible answers, draft and remaining timer',()=>{let s=make({questionSeconds:30});answer(s,'Sverige');next(s);pointlessStartTurn(s,100);s.draft='Zambia';pause(s,5100);s=JSON.parse(JSON.stringify(newModeSnapshot(s,5100)));resume(s,100000);assert.equal(s.questionDeadline,125000);assert.equal(s.draft,'Zambia');assert.match(pointlessView(s),/Sverige/);pointlessSubmit(s,s.draft,124999);assert.equal(s.players[1].score,20);});
-test('A restored spelling review keeps its paused allowance when returning to typing',()=>{let s=make({questionSeconds:30});pointlessStartTurn(s,100);pointlessSubmit(s,'ukendt bud',5100);s=newModeSnapshot(s,10000);s=JSON.parse(JSON.stringify(s));resume(s,500000);assert(!pointlessTick(s,1e9));pointlessResolve(s,'edit',600000);assert.equal(s.questionDeadline,625000);});
-test('Rare zero celebration subtracts the 50-point bonus exactly once; wrong is always 100',()=>{const s=make({questions:[countries],pointlessRounds:1});answer(s,'Nauru');assert.equal(s.answers[0].score,0);assert.equal(s.players[0].score,-50);assert.equal(s.players[0].zeros,1);assert.match(pointlessView(s),/zero-jackpot/);assert.match(pointlessView(s),/−50/);assert(!pointlessSubmit(s,'Tuvalu',3));next(s);pointlessStartTurn(s,4);pointlessSubmit(s,'Atlantis',5);assert(pointlessResolve(s,'wrong',6));next(s);next(s);assert.equal(s.phase,'finished');assert.equal(s.players[0].score,-50);assert.equal(s.players[1].score,100);});
-test('Unknown submissions require explicit rejection before receiving 100 points',()=>{const s=make();pointlessStartTurn(s,0);pointlessSubmit(s,'Atlantis',1);assert.equal(s.phase,'pointless-review');assert.equal(s.players[0].score,0);assert(pointlessResolve(s,'wrong',2));assert.equal(s.players[0].score,100);assert.equal(s.players[0].bonus,0);});
-test('Zero corrections and voids recalculate bonuses idempotently; duplicate corrections fail',()=>{let s=make({questions:[countries],pointlessRounds:1});answer(s,'Nauru');next(s);answer(s,'Sverige',4);next(s);s=JSON.parse(JSON.stringify(s));assert(!pointlessCorrect(s,1,'country:NRU'));assert(pointlessCorrect(s,0,'country:NRU'));assert(pointlessCorrect(s,0,'country:NRU'));assert.equal(s.players[0].score,-50);assert(pointlessCorrect(s,0,'wrong'));assert.equal(s.players[0].score,100);assert.equal(s.players[0].bonus,0);assert(pointlessCorrect(s,0,'country:NRU'));assert(pointlessVoidRound(s));assert(!pointlessVoidRound(s));assert.deepEqual(s.players.map(p=>p.score),[0,0]);assert.deepEqual(s.players.map(p=>p.bonus),[0,0]);assert(!pointlessCorrect(s,0,'country:TUV'));});
-test('Pass and timeout remain 100 and cannot be changed to a new answer afterwards',()=>{const s=make({questionSeconds:10});pointlessStartTurn(s,0);pointlessPass(s,1);next(s);pointlessStartTurn(s,2);pointlessTick(s,10002);next(s);assert.deepEqual(s.players.map(p=>p.score),[100,100]);assert(!pointlessCorrect(s,0,'country:SWE'));assert(!pointlessCorrect(s,1,'country:SWE'));});
-test('Whole games with 1–4 teams rotate the start player and accept used answers again in later rounds',()=>{for(let count=1;count<=4;count++){const s=make({players:['A','B','C','D'].slice(0,count)}),values=['Sverige','Zambia','Ækvatorialguinea','Finland'];for(let r=0;r<4;r++){assert.equal(pointlessPlayer(s),r%count);for(let n=0;n<count;n++){answer(s,values[n],r*100+n*3);next(s);}assert.equal(s.phase,'pointless-results');assert.equal(s.history.length,r+1);next(s);}assert.equal(s.phase,'finished');assert(s.players.every(p=>p.valid===4));assert(pointlessRanking(s)[0].score<=pointlessRanking(s).at(-1).score);assert(!pointlessView(s).includes('undefined'));}});
-test('Repeated or out-of-phase inputs never lock more than one answer',()=>{const s=make();assert(!pointlessSubmit(s,'Sverige',1));assert(!pointlessAdvance(s));pointlessStartTurn(s,2);assert(!pointlessSubmit(s,'   ',3));assert(!pointlessSubmit(s,'x'.repeat(121),3));assert(pointlessSubmit(s,'Sverige',4));assert(!pointlessSubmit(s,'Zambia',5));assert.equal(Object.keys(s.answers).length,1);assert(!submit(s,1,0,6));assert(!ready(s,1,6));});
-test('Replay preserves teams, rounds, category and timer but clears scores and used answers',()=>{const setup={game:'pointless',mode:'competition',players:['A','B'],pointlessRounds:8,questionSeconds:45,bindings:[],inputMode:'typing',pack:'pointless',category:'Lande og geografi'};const s=newSession(setup,questions,0);answer(s,'Sverige');const replay=newSession(sessionSetup(s),questions,50);assert.equal(replay.total,8);assert.equal(replay.category,setup.category);assert.equal(replay.questionSeconds,45);assert.equal(replay.inputMode,'typing');assert.deepEqual(replay.bindings,[]);assert.deepEqual(replay.answers,{});assert.deepEqual(replay.players.map(p=>p.score),[0,0]);});
-test('Decks avoid repeated answer sets, mix prompt families and exclude small or incomplete questions',()=>{assert.equal(new Set(pointlessDeck([...questions,{...questions[0],id:'duplicate'}],{pointlessRounds:12,pointlessPool:'all'}).map(q=>q.family)).size,12);assert.throws(()=>pointlessDeck([{...forest,answers:forest.answers.slice(0,11)}],{pointlessRounds:1,pointlessPool:'all'}));assert.throws(()=>pointlessDeck([{...forest,answer_set_complete:false}],{pointlessRounds:1,pointlessPool:'all'}));const deck=pointlessDeck(bank,{pointlessRounds:8,pointlessPool:'all'});assert.equal(deck.length,8);assert(new Set(deck.map(q=>q.prompt_family)).size>=6);});
-test('Only complete verified surveys can produce measured percentages; rounded zero is not a true zero bonus',()=>{const q={id:'survey:q',version:'v1',scope:'scope',question:'Question',scoring_mode:'measured',answers:[]};const a={id:'test:a',popularity:{kind:'survey',survey_verified:true,survey_id:'s',sample_size:1000,respondent_count:4,question_id:q.id,question_version:q.version,question_text:q.question,question_scope:q.scope,rare_answer_reviewed:true}};q.answers=[a];assert.deepEqual(pointlessScore(q,a),{score:0,bonus:0,percent:.4,scoreOrigin:'survey'});a.popularity.respondent_count=0;assert.equal(pointlessScore(q,a).bonus,50);a.popularity.sample_size=null;assert.throws(()=>pointlessScore(q,a));});
-test('Every screen escapes user text, and the setup explains estimated scores and a visible shared keyboard',()=>{const s=make({players:['<script>','Bo']});for(const phase of ['pointless-handoff','pointless-write']){s.phase=phase;s.draft='"<script>';const html=pointlessView(s);assert(!html.includes('undefined'));assert(!html.includes('<script>'));}pointlessSubmit(s,'<img src=x>',3);assert.equal(s.phase,'pointless-review');assert(!pointlessView(s).includes('<img src=x>'));pointlessResolve(s,'wrong',4);assert(!pointlessView(s).includes('<img src=x>'));assert.match(pointlessSetup({count:2,names:['A','B'],form:{pointlessRounds:4,questionSeconds:0}}),/ingen buzzere/);assert.match(pointlessLibraryQuestion(forest,false),/60 point/);});
+
+test('Four difficulty levels with the requested sizes; the deck follows the chosen level and defaults to Let + Normal',()=>{
+ const count=d=>bank.filter(q=>q.difficulty===d).length;
+ assert.deepEqual([count('let'),count('normal'),count('svaer'),count('ekspert')],[3000,5000,1000,500]);
+ assert.equal(bank.length,9500);assert.deepEqual(pack.difficulties,{Let:3000,Normal:5000,'Svær':1000,Ekspert:500});
+ assert.equal(byId('fruit_all').difficulty,'let');assert.equal(byId('country_africa').difficulty,'let');
+ for(const id of ['chess_champions','nobel_dk'])assert(['svaer','ekspert'].includes(byId(id)?.difficulty),id);
+ for(const q of bank.filter(q=>q.difficulty==='let'))assert(!/^sand:(chess|nobel|monarch_|uspres|f1|uscapital)/.test(q.id),q.id);
+ const rng=()=>0.42,levels=deck=>new Set(deck.map(q=>q.difficulty));
+ assert.deepEqual([...levels(pointlessDeck(bank,{pointlessRounds:12},rng))].sort(),['let','normal']);
+ for(const l of ['let','normal','svaer','ekspert'])assert.deepEqual([...levels(pointlessDeck(bank,{pointlessRounds:12,pointlessLevel:l},rng))],[l]);
+ assert(levels(pointlessDeck(bank,{pointlessRounds:12,pointlessLevel:'alle'},Math.random)).size>=2);
+ assert.match(pointlessSetup({count:2,names:['A','B'],form:{pointlessRounds:6,questionSeconds:0,pointlessLevel:'svaer'},pack}),/<option value="svaer" selected>Svær/);
+});
+
+test('Complete lists: every entry of the universe that fits the rule is valid, everything else is not',()=>{
+ const fishAll=byId('fish_all');for(const a of fish.answers)assert(a.text.replace(/[^\p{L}]/gu,'').length<=4||a.aliases.some(x=>x.replace(/[^\p{L}]/gu,'').length<=4),a.text);
+ for(const name of ['ål','tun','laks','haj','sild','sej','ulk','helt','sik','asp','uer','ide'])assert.notEqual(matchPointlessAnswer(fish,name).matchedId,null,name);
+ for(const name of ['torsk','makrel','delfin'])assert.equal(matchPointlessAnswer(fish,name).score,100,name);
+ for(const name of ['klovnefisk','piranha','stenbider','hornfisk','rødspætte'])assert.notEqual(matchPointlessAnswer(fishAll,name).matchedId,null,name);
+ const sa=byId('country_south_america');assert.equal(sa.answers.length,12);
+ assert.equal(byId('country_eu').answers.length,27);assert.equal(byId('country_nato').answers.length,32);assert.equal(byId('matador_streets').answers.length,22);
+ assert.equal(byId('greek_letters').answers.length,24);assert.equal(byId('nato_alphabet').answers.length,26);assert.equal(byId('usstate_all').answers.length,50);
+});
+
+test('Scores model popularity: famous answers score high, obscure ones low, and points shrink as rarity grows',()=>{
+ assert(score(nato,'Danmark')>score(nato,'Montenegro'));assert(score(nato,'Montenegro')>0,'a NATO member is never pointless');
+ const capK=byId('capital_start_k');assert(score(capK,'Kiev')>=50,'Kiev is a well-known capital');assert(score(byId('capital_africa'),'Addis Ababa')>=20);
+ for(const q of bank)for(const a of q.answers)if(a.score===0)assert(!['Danmark','Kiev','Paris','torsk','Pikachu','København'].includes(a.text),q.id+' '+a.text);
+ const sa=byId('country_south_america');assert(score(sa,'Brasilien')>40);assert(score(sa,'Surinam')<score(sa,'Brasilien')/4);
+ assert(score(fish,'laks')>score(fish,'ulk'));
+});
+
+test('Case, Danish letters, aliases and small typos resolve to the same answer automatically',()=>{
+ for(const x of [' SVERIGE! ','Sweden','Svreige','Sverge','sverig'])assert.equal(matchPointlessAnswer(nato,x).matchedId,'country:SWE',x);
+ for(const x of ['Holland','Nederlandene','nederlanderne'])assert.equal(matchPointlessAnswer(nato,x).matchedId,'country:NLD',x);
+ assert.equal(matchPointlessAnswer(nato,'Tyskladn').matchMethod,'spelling');
+ assert.equal(spellingAllowance(3),0);assert.equal(spellingAllowance(5),1);assert.equal(spellingAllowance(8),2);assert.equal(spellingAllowance(12),3);
+});
+
+test('Real answers that do not fit the question are wrong (100) and are never bent into a valid neighbour',()=>{
+ const a=matchPointlessAnswer(nato,'Østrig');assert.equal(a.status,'incorrect');assert.equal(a.canonical,'Østrig');assert.equal(a.score,100);
+ const g=matchPointlessAnswer(africa,'Gambia');assert.equal(g.matchedId,'country:GMB');const z=matchPointlessAnswer(africa,'Zambia');assert.equal(z.matchedId,'country:ZMB');
+ const whale=matchPointlessAnswer(byId('fish_all'),'delfin');assert.equal(whale.status,'incorrect');assert.equal(whale.score,100);
+});
+
+test('Answers not on the list cost 100 straight away; no review step, no invented score',()=>{
+ for(const text of ['Atlantis','raket','ikke Sverige','Sverige eller Norge','Sve']){const a=matchPointlessAnswer(nato,text);assert.equal(a.score,100,text);assert.equal(a.matchedId,null,text);}
+ const s=make();pointlessStartTurn(s,0);assert(submitRaw(s,'Atlantis',1));assert.equal(s.phase,'pointless-reveal');finish(s);assert.equal(s.answers[0].score,100);assert.equal(s.players[0].score,100);
+ assert.match(pointlessView(s),/står ikke på facitlisten/);
+ const t=make();pointlessStartTurn(t,0);pointlessSubmit(t,'Østrig',1);assert.match(pointlessView(t),/Østrig passer ikke til spørgsmålet/);
+});
+
+test('A genuinely ambiguous answer asks which meaning was intended, and the choice is enforced',()=>{
+ const s=make({questions:[startsC]});pointlessStartTurn(s,0);assert(submitRaw(s,'Congo',1));assert.equal(s.phase,'pointless-review');
+ assert.deepEqual(s.review.candidates.map(c=>c.id).sort(),['country:COD','country:COG']);
+ assert(!pointlessResolve(s,'country:SWE',2));assert(pointlessResolve(s,'country:COG',2));assert.equal(s.answers[0].matchedId,'country:COG');
+ const t=make({questions:[startsC]});pointlessStartTurn(t,0);submitRaw(t,'Congo',1);assert(pointlessResolve(t,'edit',2));assert.equal(t.phase,'pointless-write');
+});
+
+test('Name questions use the Danish name; an English name for a country does not satisfy a letter rule',()=>{
+ const b=byId('country_start_s');assert.equal(matchPointlessAnswer(b,'Germany').score,100);assert.equal(matchPointlessAnswer(b,'Sweden').matchedId,'country:SWE');
+ assert.equal(matchPointlessAnswer(byId('country_start_n'),'Holland').matchedId,'country:NLD');
+ assert(countryWords.answers.some(a=>a.text==='New Zealand'));assert(!countryWords.answers.some(a=>a.text==='Guinea-Bissau'));
+});
+
+test('Duplicate exact answers, aliases and spelling variants are rejected without losing the turn',()=>{
+ const s=make({questionSeconds:30});answer(s,'Sverige');next(s);pointlessStartTurn(s,100);
+ for(const text of ['Sverige','Sweden','Svreige']){assert(!pointlessSubmit(s,text,200));assert.equal(s.phase,'pointless-write');assert.match(s.error,/allerede brugt/);}
+ assert(pointlessSubmit(s,'Norge',300));assert.equal(s.answers[1].matchedId,'country:NOR');
+});
+
+test('The countdown runs from 100 down to the answer score before the points are added',()=>{
+ assert.equal(score(fish,'sik'),0);const s=make({questions:fishQs});pointlessStartTurn(s,0);submitRaw(s,'sik',10);assert.equal(s.phase,'pointless-reveal');assert.equal(s.revealValue,100);assert.equal(s.players[0].score,0);
+ tickRaw(s,10+700+45*30);assert(s.revealValue<100&&s.revealValue>0);tickRaw(s,s.revealDeadline);assert.equal(s.phase,'pointless-feedback');assert.equal(s.revealValue,0);assert.equal(s.players[0].score,-POINTLESS_ZERO_BONUS);
+});
+
+test('Rare zero subtracts the 50-point bonus exactly once; corrections and voids recalculate',()=>{
+ let s=make({questions:fishQs,pointlessRounds:1});answer(s,'sik');assert.equal(s.answers[0].bonus,POINTLESS_ZERO_BONUS);next(s);answer(s,'haj',4);next(s);assert.equal(s.phase,'pointless-results');
+ const sik=fish.answers.find(a=>a.text==='sik').id,haj=fish.answers.find(a=>a.text==='haj').id;s=JSON.parse(JSON.stringify(s));assert(pointlessCorrect(s,0,sik));assert(pointlessCorrect(s,0,sik));assert.equal(s.players[0].score,-POINTLESS_ZERO_BONUS);
+ assert(!pointlessCorrect(s,0,haj));assert(pointlessCorrect(s,1,'wrong'));assert.equal(s.players[1].score,100);
+ assert(pointlessVoidRound(s));assert.equal(s.players[0].score,0);assert.equal(s.players[1].score,0);
+});
+
+test('Pass and timeout cost 100; timers expire at the deadline and the next team gets a fresh timer',()=>{
+ const s=make({questionSeconds:10});pointlessStartTurn(s,0);pointlessPass(s,1);assert.equal(s.answers[0].score,100);next(s);
+ pointlessStartTurn(s,2);assert(!pointlessTick(s,9000));pointlessTick(s,10002);assert.equal(s.answers[1].status,'timeout');assert.equal(s.answers[1].score,100);
+ next(s);next(s);pointlessStartTurn(s,20000);assert.equal(s.questionRemaining,10000);
+});
+
+test('Pause and JSON restore preserve answers, draft and remaining time',()=>{
+ let s=make({questionSeconds:30});answer(s,'Sverige');next(s);pointlessStartTurn(s,100);s.draft='Norge';pause(s,5100);s=JSON.parse(JSON.stringify(s));resume(s,9000);
+ assert.equal(s.draft,'Norge');assert.equal(s.answers[0].matchedId,'country:SWE');assert(pointlessSubmit(s,'Norge',9100));
+});
+
+test('Whole games with 1–4 teams rotate the starting team and allow used answers again later',()=>{
+ for(let count=1;count<=4;count++){const s=make({players:['A','B','C','D'].slice(0,count)}),values=['Sverige','Norge','Danmark','Island'];
+  for(let round=0;round<4;round++){assert.equal(s.order[0],round%count);for(let i=0;i<count;i++){answer(s,values[i],round*100+i*10);next(s);}assert.equal(s.phase,'pointless-results');next(s);}
+  assert.equal(s.phase,'finished');assert.equal(pointlessRanking(s).length,count);}
+});
+
+test('Out-of-phase and repeated inputs never lock more than one answer',()=>{
+ const s=make();assert(!pointlessSubmit(s,'Sverige',1));pointlessStartTurn(s,2);assert(!pointlessSubmit(s,'   ',3));assert(pointlessSubmit(s,'Sverige',4));assert(!pointlessSubmit(s,'Norge',5));assert.equal(Object.keys(s.answers).length,1);
+});
+
+test('Decks mix families and categories, never repeat a family, and honour the round count',()=>{
+ for(let seed=0;seed<20;seed++){let x=seed+1;const rng=()=>(x=(x*16807)%2147483647)/2147483647;const deck=pointlessDeck(bank,{pointlessRounds:12},rng);
+  assert.equal(deck.length,12);assert.equal(new Set(deck.map(q=>q.family)).size,12);assert(new Set(deck.map(q=>q.category)).size>=6);}
+ assert.throws(()=>pointlessDeck(bank.slice(0,2),{pointlessRounds:6}),/ikke nok/);
+});
+
+test('Replay keeps teams, rounds and timer but deals new questions and clears scores',()=>{
+ const setup={game:'pointless',mode:'competition',players:['A','B'],pointlessRounds:8,questionSeconds:45,bindings:[],inputMode:'typing',pack:'pointless'};
+ const s=newSession(setup,buildDeck(bank,setup,()=>.3),0);answer(s,s.questions[0].answers[0].text);const replay=sessionSetup(s);assert.equal(replay.pointlessRounds,8);assert.equal(replay.questionSeconds,45);
+ const again=newSession(replay,buildDeck(bank,replay,()=>.7),0);assert.equal(again.players.every(p=>p.score===0),true);assert.equal(again.questions.length,8);
+});
+
+test('The sand pit sinks each buddy by the points after the countdown, with nerves and sweat as they go deeper',()=>{
+ const s=make();answer(s,'Danmark');const html=sandPit(s);assert.match(html,/sand-pit/);assert.match(html,/Anna/);
+ assert.match(html,/sand-buddy nerves-\d sinking/);assert.match(html,new RegExp('sand-delta[^>]*>\\+'+score(nato,'Danmark')));assert.match(html,/--from:0%/);
+ const depth=s.players[0].score/sandDepthScale(s)*100;assert(html.includes(`top:${depth}%`));
+ assert.equal(sandNerves(s,0),3);assert.match(html,/buddy-mood-panic/);assert.match(html,/buddy-sweat/);assert.equal(sandNerves(s,1),0);
+ next(s);pointlessStartTurn(s,50);submitRaw(s,'Montenegro',60);const during=pointlessView(s);
+ assert.match(during,/data-sand-ghost/);assert.match(during,/sand-buddy nerves-\d waiting/);
+ const fake={querySelectorAll(sel){return sel==='[data-sand-ghost]'?[this.ghost]:sel==='[data-sand-total]'?[this.total]:[];},querySelector(){return null;},ghost:{style:{}},total:{textContent:''}};
+ tickRaw(s,60+700+45*50);updatePointlessReveal(s,fake);assert.equal(fake.total.textContent,String(s.players[1].score+s.revealValue));assert(fake.ghost.style.top.endsWith('%'));
+ tickRaw(s,s.revealDeadline);assert.match(sandPit(s),/sinking/);
+ const z=make({questions:fishQs});answer(z,'sik');assert.match(sandPit(z),/rising/);assert.match(sandPit(z),/Nul! −50/);
+ s.phase='finished';assert.match(pointlessView(s),/sand-ending/);
+});
+
+test('Every screen escapes user text; setup explains the rules and the library lists answers',()=>{
+ const s=make({players:['<script>','Bo']});for(const phase of ['pointless-handoff','pointless-write']){s.phase=phase;assert(!pointlessView(s).includes('<script>'));}
+ const setup=pointlessSetup({count:2,names:['A','B'],form:{pointlessRounds:6,questionSeconds:0},pack,category:''});assert.match(setup,/100 point/);assert.match(setup,/sand/i);assert(!setup.includes('pointless-pool'));
+ assert.match(pointlessLibraryQuestion(nato,false),/Montenegro/);assert.equal(normalizePointlessAnswer('  Det Forenede Kongerige! '),'det forenede kongerige');
+});
