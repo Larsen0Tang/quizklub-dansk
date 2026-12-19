@@ -29,3 +29,11 @@ test('Combined mode alternates studios fairly; DreamWorks-only keeps both popula
   assert(both.every((q,i)=>i===0||((q.category==='DreamWorks')!==(both[i-1].category==='DreamWorks'))));
  }
 });
+
+test('Official Danish titles and known alternate names share one answer',()=>{
+ const shrek=dreamworks.find(q=>q.id==='dreamworks:shrek-movies');
+ const canonical=resolvePointlessAnswer(shrek,'Den bestøvlede kat og ønskestjernen').answer;
+ assert.equal(canonical?.text,'Den bestøvlede kat og ønskestjernen');
+ assert.equal(resolvePointlessAnswer(shrek,'Puss in Boots: The Last Wish').answer?.id,canonical.id);
+ assert.notEqual(resolvePointlessAnswer(shrek,'Den bestøvlede kat').answer?.id,canonical.id);
+});

@@ -1173,8 +1173,9 @@
       },
       {
         "id": "dreamworks:guardian-team:5",
-        "text": "Ole Lukøje",
+        "text": "Sandmanden",
         "aliases": [
+          "Ole Lukøje",
           "Sandman",
           "Sandy"
         ],
@@ -1184,12 +1185,14 @@
       },
       {
         "id": "dreamworks:guardian-team:6",
-        "text": "Bussemanden",
+        "text": "Mørkemanden",
         "aliases": [
+          "Bussemanden",
           "Pitch",
           "Pitch Black",
           "Boogeyman",
-          "Bøhmanden"
+          "Bøhmanden",
+          "Mørke"
         ],
         "score": 9,
         "estimated_score": 9,
@@ -1220,8 +1223,9 @@
     "answers": [
       {
         "id": "dreamworks:bad-guys-crew:1",
-        "text": "Hr. Ulv",
+        "text": "Herr Ulv",
         "aliases": [
+          "Hr. Ulv",
           "Ulv",
           "Mr Wolf",
           "Wolf"
@@ -1232,8 +1236,9 @@
       },
       {
         "id": "dreamworks:bad-guys-crew:2",
-        "text": "Hr. Slange",
+        "text": "Herr Slange",
         "aliases": [
+          "Hr. Slange",
           "Slange",
           "Mr Snake",
           "Snake"
@@ -1244,8 +1249,9 @@
       },
       {
         "id": "dreamworks:bad-guys-crew:3",
-        "text": "Hr. Haj",
+        "text": "Herr Haj",
         "aliases": [
+          "Hr. Haj",
           "Haj",
           "Mr Shark",
           "Shark"
@@ -1256,8 +1262,9 @@
       },
       {
         "id": "dreamworks:bad-guys-crew:4",
-        "text": "Hr. Piratfisk",
+        "text": "Don Piranha",
         "aliases": [
+          "Hr. Piratfisk",
           "Piratfisk",
           "Piranha",
           "Mr Piranha"
@@ -1268,8 +1275,9 @@
       },
       {
         "id": "dreamworks:bad-guys-crew:5",
-        "text": "Frk. Tarantel",
+        "text": "Frøken Tarantel",
         "aliases": [
+          "Frk. Tarantel",
           "Tarantel",
           "Ms Tarantula",
           "Tarantula",
@@ -1281,8 +1289,9 @@
       },
       {
         "id": "dreamworks:bad-guys-crew:6",
-        "text": "Diane Foxington",
+        "text": "Diana Rævenskjold",
         "aliases": [
+          "Diane Foxington",
           "Diane",
           "Foxington",
           "Crimson Paw"
@@ -1391,7 +1400,8 @@
     "sourceUrl": "https://www.dreamworks.com/movies",
     "sourceUrls": [
       "https://www.dreamworks.com/movies",
-      "https://www.dreamworks.com/movies/puss-in-boots-the-last-wish"
+      "https://www.dreamworks.com/movies/puss-in-boots-the-last-wish",
+      "https://www.nfbio.dk/film/den-bestoevlede-kat-og-oenskestjernen"
     ],
     "studioLabel": "DREAMWORKS",
     "closedSet": true,
@@ -1453,8 +1463,9 @@
       },
       {
         "id": "dreamworks:shrek-movies:6",
-        "text": "Den bestøvlede kat: Et sidste ønske",
+        "text": "Den bestøvlede kat og ønskestjernen",
         "aliases": [
+          "Den bestøvlede kat: Et sidste ønske",
           "Puss in Boots The Last Wish",
           "The Last Wish",
           "Den bestøvlede kat 2"
@@ -1763,7 +1774,8 @@
     "sourceUrl": "https://awardsdatabase.oscars.org/",
     "sourceUrls": [
       "https://awardsdatabase.oscars.org/",
-      "https://www.dreamworks.com/movies"
+      "https://www.dreamworks.com/movies",
+      "https://www.nfbio.dk/film/den-bestoevlede-kat-og-oenskestjernen"
     ],
     "studioLabel": "DREAMWORKS",
     "closedSet": true,
@@ -1902,13 +1914,902 @@
       },
       {
         "id": "dreamworks:oscars-nom:14",
-        "text": "Den bestøvlede kat: Et sidste ønske",
+        "text": "Den bestøvlede kat og ønskestjernen",
         "aliases": [
+          "Den bestøvlede kat: Et sidste ønske",
           "Puss in Boots The Last Wish",
           "Den bestøvlede kat 2"
         ],
         "score": 0,
         "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:egypt-album",
+    "category": "DreamWorks",
+    "theme": "sange",
+    "subjectGroup": "Prinsen af Egypten: musik",
+    "question": "Nævn et nummer fra det originale soundtrackalbum til Prinsen af Egypten (1998).",
+    "clueNote": "Både sange og musikstykker tæller; to albumversioner af samme sang tæller én gang. Brug gerne den engelske tracktitel.",
+    "scope": "UMG’s soundtrack med 19 tracks samlet til 17 forskellige titler.",
+    "sourceUrl": "https://open.spotify.com/intl-de/album/5l7lj9nJbbTs0vCHhV0hVA",
+    "sourceUrls": [
+      "https://open.spotify.com/intl-de/album/5l7lj9nJbbTs0vCHhV0hVA",
+      "https://hans-zimmer.com/product/the-prince-of-egypt/"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 17,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:egypt-album:1",
+        "text": "When You Believe",
+        "aliases": [
+          "The Prince of Egypt When You Believe"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:2",
+        "text": "Deliver Us",
+        "aliases": [],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:3",
+        "text": "All I Ever Wanted",
+        "aliases": [
+          "All I Ever Wanted With Queens Reprise"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:4",
+        "text": "Through Heaven’s Eyes",
+        "aliases": [
+          "Through Heavens Eyes"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:5",
+        "text": "Playing with the Big Boys",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:6",
+        "text": "The Plagues",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:7",
+        "text": "River Lullaby",
+        "aliases": [],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:8",
+        "text": "I Will Get There",
+        "aliases": [],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:9",
+        "text": "The Reprimand",
+        "aliases": [],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:10",
+        "text": "Following Tzipporah",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:11",
+        "text": "Goodbye Brother",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:12",
+        "text": "The Burning Bush",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:13",
+        "text": "Cry",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:14",
+        "text": "Rally",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:15",
+        "text": "Death of the First Born",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:16",
+        "text": "Red Sea",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:egypt-album:17",
+        "text": "Humanity",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:spirit-album",
+    "category": "DreamWorks",
+    "theme": "sange",
+    "subjectGroup": "Spirit: musik",
+    "question": "Nævn et nummer på Bryan Adams og Hans Zimmers originale soundtrackalbum til Spirit: Hingsten fra Cimarron.",
+    "clueNote": "Både sange og musikstykker tæller. Du kan bruge den engelske albumtitel til nummeret.",
+    "scope": "A&M / UMG’s 2002-album med 15 tracks samlet til 13 unikke titler.",
+    "sourceUrl": "https://open.spotify.com/intl-de/album/3pDG0vQ5LfL2BQZJJtkbg8",
+    "sourceUrls": [
+      "https://open.spotify.com/intl-de/album/3pDG0vQ5LfL2BQZJJtkbg8"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 13,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:spirit-album:1",
+        "text": "Here I Am",
+        "aliases": [
+          "Here I Am End Title"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:2",
+        "text": "I Will Always Return",
+        "aliases": [
+          "I Will Always Return Finale"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:3",
+        "text": "You Can't Take Me",
+        "aliases": [
+          "You Cant Take Me"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:4",
+        "text": "Get Off My Back",
+        "aliases": [],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:5",
+        "text": "Brothers Under the Sun",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:6",
+        "text": "Don't Let Go",
+        "aliases": [
+          "Dont Let Go"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:7",
+        "text": "This Is Where I Belong",
+        "aliases": [],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:8",
+        "text": "Sound the Bugle",
+        "aliases": [],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:9",
+        "text": "Nothing I've Ever Known",
+        "aliases": [
+          "Nothing Ive Ever Known"
+        ],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:10",
+        "text": "Run Free",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:11",
+        "text": "Homeland",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:12",
+        "text": "Rain",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:spirit-album:13",
+        "text": "The Long Road Back",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:dragons-guide",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "Drageguiden",
+    "question": "Nævn en drage i DreamWorks’ officielle drageguide til Sådan træner du din drage.",
+    "clueNote": "Guiderne regner nogle dragetyper og unger som egne opslag; de tæller også. Danske navne og de officielle navne i guiden tæller.",
+    "scope": "Opslag under All Dragons i DreamWorks’ officielle franchiseguide.",
+    "sourceUrl": "https://www.dreamworks.com/how-to-train-your-dragon/explore",
+    "sourceUrls": [
+      "https://www.dreamworks.com/how-to-train-your-dragon/explore"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 27,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:dragons-guide:1",
+        "text": "Tandløs",
+        "aliases": [
+          "Toothless"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:2",
+        "text": "Stormfly",
+        "aliases": [
+          "Stormflugt"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:3",
+        "text": "Barf & Belch",
+        "aliases": [
+          "Barf and Belch",
+          "Barf",
+          "Belch"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:4",
+        "text": "Grump",
+        "aliases": [],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:5",
+        "text": "Hookfang",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:6",
+        "text": "Light Fury",
+        "aliases": [
+          "Lysraser"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:7",
+        "text": "Meatlug",
+        "aliases": [],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:8",
+        "text": "Cloudjumper",
+        "aliases": [],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:9",
+        "text": "Skullcrusher",
+        "aliases": [],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:10",
+        "text": "Armorwing",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:11",
+        "text": "Eruptodon",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:12",
+        "text": "Night Terror",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:13",
+        "text": "Seashocker",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:14",
+        "text": "Skrill",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:15",
+        "text": "Snaptrapper",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:16",
+        "text": "Terrible Terror",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:17",
+        "text": "Thunderdrum",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:18",
+        "text": "Timberjack",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:19",
+        "text": "Whispering Death",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:20",
+        "text": "Baby Gronckle",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:21",
+        "text": "Baby Nadder",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:22",
+        "text": "Baby Nightmare",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:23",
+        "text": "Baby Zippleback",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:24",
+        "text": "Drago’s Bewilderbeast",
+        "aliases": [
+          "Dragos Bewilderbeast"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:25",
+        "text": "Valka’s Bewilderbeast",
+        "aliases": [
+          "Valkas Bewilderbeast"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:26",
+        "text": "Death Song",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-guide:27",
+        "text": "Dramillion",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:dragon-vikings",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "Vikingerne på Berk",
+    "question": "Nævn et af de seks unge drageryttere fra den første film, Hikkes far, Hikkes mor eller den enarmede smed på Berk.",
+    "clueNote": "Figurerne er fra de animerede spillefilm i Sådan træner du din drage. Drager tæller ikke.",
+    "scope": "De seks drageryttere i første film, begge Hikkes forældre og smeden fra den animerede serie af spillefilm.",
+    "sourceUrl": "https://www.dreamworks.com/how-to-train-your-dragon/explore",
+    "sourceUrls": [
+      "https://www.dreamworks.com/how-to-train-your-dragon/explore",
+      "https://dubbet.dk/film/how-to-train-your-dragon"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 9,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:dragon-vikings:1",
+        "text": "Hikke",
+        "aliases": [
+          "Hiccup",
+          "Hiccup Horrendous Haddock"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragon-vikings:2",
+        "text": "Astrid",
+        "aliases": [
+          "Astrid Hofferson"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragon-vikings:3",
+        "text": "Snotfjæs",
+        "aliases": [
+          "Snotlout",
+          "Snotlout Jorgenson"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragon-vikings:4",
+        "text": "Fiskeben",
+        "aliases": [
+          "Fishlegs",
+          "Fishlegs Ingerman"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragon-vikings:5",
+        "text": "Stenknold",
+        "aliases": [
+          "Stenknold Torskal",
+          "Tuffnut",
+          "Tuffnut Thorston"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragon-vikings:6",
+        "text": "Benknold",
+        "aliases": [
+          "Benknold Torskal",
+          "Ruffnut",
+          "Ruffnut Thorston"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragon-vikings:7",
+        "text": "Havblik",
+        "aliases": [
+          "Stoick",
+          "Stoick the Vast"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragon-vikings:8",
+        "text": "Valka",
+        "aliases": [],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragon-vikings:9",
+        "text": "Gorbert",
+        "aliases": [
+          "Gobber",
+          "Gobber the Belch"
+        ],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:films-0407",
+    "category": "DreamWorks",
+    "theme": "filmår",
+    "subjectGroup": "DreamWorks 2004 til 2007",
+    "question": "Nævn en spillefilm fra DreamWorks Animations officielle katalog, der havde premiere fra 2004 til og med 2007.",
+    "clueNote": "Også katalogets samproduktioner med Aardman tæller.",
+    "scope": "De otte animationer i DreamWorks Animations officielle katalog med første udgivelse 2004–07.",
+    "sourceUrl": "https://www.dreamworks.com/movies",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies",
+      "https://aardman.com/film-tv-games/flushed-away/"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 8,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:films-0407:1",
+        "text": "Shrek 2",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:films-0407:2",
+        "text": "Stor ståhaj",
+        "aliases": [
+          "Shark Tale"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:films-0407:3",
+        "text": "Madagascar",
+        "aliases": [
+          "Madagaskar"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:films-0407:4",
+        "text": "Wallace & Gromit: Varulvskaninens forbandelse",
+        "aliases": [
+          "Wallace and Gromit The Curse of the Were Rabbit",
+          "The Curse of the Were Rabbit"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:films-0407:5",
+        "text": "Over hækken",
+        "aliases": [
+          "Over the Hedge"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:films-0407:6",
+        "text": "Skyllet væk",
+        "aliases": [
+          "Flushed Away"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:films-0407:7",
+        "text": "Shrek den tredje",
+        "aliases": [
+          "Shrek the Third",
+          "Shrek 3"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:films-0407:8",
+        "text": "Bee Movie",
+        "aliases": [],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:family-duologies",
+    "category": "DreamWorks",
+    "theme": "filmserier",
+    "subjectGroup": "Familier i to omgange",
+    "question": "Nævn en af de animerede spillefilm om Boss Baby, Croods, hesten Spirit eller Bad Guys-banden, der var udgivet senest i 2025.",
+    "clueNote": "Korte tv-specials og tv-serier tæller ikke.",
+    "scope": "Otte film; to spillefilm i hvert af fire navngivne universer.",
+    "sourceUrl": "https://www.dreamworks.com/movies",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies",
+      "https://www.dreamworks.com/the-boss-baby",
+      "https://www.dreamworks.com/spirit"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 8,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:family-duologies:1",
+        "text": "Boss Baby",
+        "aliases": [
+          "The Boss Baby"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:family-duologies:2",
+        "text": "Boss Baby 2: Det bli’r i familien",
+        "aliases": [
+          "The Boss Baby Family Business",
+          "Boss Baby 2"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:family-duologies:3",
+        "text": "Croods",
+        "aliases": [
+          "The Croods"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:family-duologies:4",
+        "text": "Croods: En ny tid",
+        "aliases": [
+          "The Croods A New Age",
+          "Croods 2"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:family-duologies:5",
+        "text": "Spirit: Hingsten fra Cimarron",
+        "aliases": [
+          "Spirit Stallion of the Cimarron"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:family-duologies:6",
+        "text": "Spirit: En fri sjæl",
+        "aliases": [
+          "Spirit Untamed",
+          "Spirit 2"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:family-duologies:7",
+        "text": "Bad Guys: De er super barske",
+        "aliases": [
+          "The Bad Guys",
+          "Bad Guys"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:family-duologies:8",
+        "text": "Bad Guys 2",
+        "aliases": [
+          "The Bad Guys 2"
+        ],
+        "score": 3,
+        "estimated_score": 3,
         "zero_reviewed": true
       }
     ],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "language": "da",
-  "total": 70966,
+  "total": 70972,
   "defaultTotal": 67422,
   "packs": [
     {
@@ -755,14 +755,14 @@
       "files": [
         "dreamworks-pointless.json"
       ],
-      "count": 17,
-      "defaultCount": 17,
-      "friendlyCount": 17,
+      "count": 23,
+      "defaultCount": 23,
+      "friendlyCount": 23,
       "reviewCount": 0,
       "categories": [
         {
           "name": "DreamWorks",
-          "count": 17
+          "count": 23
         }
       ],
       "kind": "rarity"
@@ -774,9 +774,9 @@
         "birthday-pointless.json",
         "dreamworks-pointless.json"
       ],
-      "count": 249,
-      "defaultCount": 249,
-      "friendlyCount": 249,
+      "count": 255,
+      "defaultCount": 255,
+      "friendlyCount": 255,
       "reviewCount": 0,
       "categories": [
         {
@@ -789,7 +789,7 @@
         },
         {
           "name": "DreamWorks",
-          "count": 17
+          "count": 23
         }
       ],
       "kind": "rarity"
