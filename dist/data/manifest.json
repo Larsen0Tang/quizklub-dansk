@@ -1,590 +1,753 @@
 {
- "schemaVersion": 1,
- "language": "da",
- "total": 70657,
- "defaultTotal": 67422,
- "packs": [
-  {
-   "id": "general",
-   "title": "Den store danske quiz",
-   "kind": "trivia",
-   "file": "general.json",
-   "count": 49599,
-   "defaultCount": 46364,
-   "reviewCount": 3235,
-   "categories": [
+  "schemaVersion": 1,
+  "language": "da",
+  "total": 70949,
+  "defaultTotal": 67422,
+  "packs": [
     {
-     "name": "Almen viden",
-     "count": 3287
+      "id": "general",
+      "title": "Den store danske quiz",
+      "kind": "trivia",
+      "file": "general.json",
+      "count": 49599,
+      "defaultCount": 46364,
+      "reviewCount": 3235,
+      "categories": [
+        {
+          "name": "Almen viden",
+          "count": 3287
+        },
+        {
+          "name": "Bedømte spørgsmål",
+          "count": 2171
+        },
+        {
+          "name": "Computerspil",
+          "count": 598
+        },
+        {
+          "name": "Dyr",
+          "count": 1364
+        },
+        {
+          "name": "Film",
+          "count": 4311
+        },
+        {
+          "name": "For børn",
+          "count": 756
+        },
+        {
+          "name": "Geografi",
+          "count": 842
+        },
+        {
+          "name": "Historie",
+          "count": 1645
+        },
+        {
+          "name": "Hjernevridere",
+          "count": 203
+        },
+        {
+          "name": "Hobbyer",
+          "count": 1242
+        },
+        {
+          "name": "Kendte personer",
+          "count": 3190
+        },
+        {
+          "name": "Litteratur",
+          "count": 1282
+        },
+        {
+          "name": "Musik",
+          "count": 5526
+        },
+        {
+          "name": "Nyeste spørgsmål",
+          "count": 3016
+        },
+        {
+          "name": "Personer",
+          "count": 2740
+        },
+        {
+          "name": "Religion og tro",
+          "count": 637
+        },
+        {
+          "name": "Sport",
+          "count": 2840
+        },
+        {
+          "name": "Sprog og kultur",
+          "count": 1096
+        },
+        {
+          "name": "Tv",
+          "count": 5228
+        },
+        {
+          "name": "Underholdning",
+          "count": 280
+        },
+        {
+          "name": "Verden",
+          "count": 4860
+        },
+        {
+          "name": "Videnskab og teknologi",
+          "count": 2485
+        }
+      ],
+      "difficultyCounts": {
+        "unrated": 49599
+      },
+      "notes": [
+        "Dansk oversættelse af OpenTriviaQA. Ikke alle spørgsmål er manuelt faktatjekket.",
+        "Ingen sværhedsgrader i kilden; spørgsmålene er uklassificerede.",
+        "Spørgsmål markeret til kontrol bør være slået fra som standard."
+      ],
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "OpenTriviaQA — uberspot og bidragydere. Dansk bearbejdning leveret af brugeren.",
+        "sourceUrl": "https://github.com/uberspot/OpenTriviaQA"
+      }
     },
     {
-     "name": "Bedømte spørgsmål",
-     "count": 2171
+      "id": "disney",
+      "title": "Disney-universet",
+      "kind": "trivia",
+      "file": "disney.json",
+      "count": 5000,
+      "defaultCount": 5000,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Andeby og Mickey",
+          "count": 132
+        },
+        {
+          "name": "Disney Channel-film",
+          "count": 98
+        },
+        {
+          "name": "Disney Junior",
+          "count": 64
+        },
+        {
+          "name": "Disney-historie",
+          "count": 32
+        },
+        {
+          "name": "Disney-klassikere",
+          "count": 1153
+        },
+        {
+          "name": "Disney-kortfilm",
+          "count": 25
+        },
+        {
+          "name": "Disney-sange",
+          "count": 1
+        },
+        {
+          "name": "Disney-spillefilm",
+          "count": 563
+        },
+        {
+          "name": "Disney-tv",
+          "count": 228
+        },
+        {
+          "name": "Moderne Disney-film",
+          "count": 1262
+        },
+        {
+          "name": "Muppets",
+          "count": 21
+        },
+        {
+          "name": "Parader og shows",
+          "count": 16
+        },
+        {
+          "name": "Parker og forlystelser",
+          "count": 106
+        },
+        {
+          "name": "Pixar",
+          "count": 1299
+        }
+      ],
+      "difficultyCounts": {
+        "1": 1000,
+        "4": 1000,
+        "8": 1000,
+        "11": 1000,
+        "15": 1000
+      },
+      "notes": [
+        "5 sværhedsgrader er redaktionelle skøn, ikke målt med spillerdata.",
+        "Kildelinkene er opslagsreferencer; alle 5.000 svar er ikke individuelt kildeverificeret."
+      ]
     },
     {
-     "name": "Computerspil",
-     "count": 598
+      "id": "logic",
+      "title": "1 %-klubben · logik",
+      "kind": "logic",
+      "file": "logic.json",
+      "count": 10000,
+      "defaultCount": 10000,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Balance og modvægt",
+          "count": 24
+        },
+        {
+          "name": "Bevarelse og balance",
+          "count": 343
+        },
+        {
+          "name": "Det, der forsvinder",
+          "count": 123
+        },
+        {
+          "name": "Ender og mellemrum",
+          "count": 80
+        },
+        {
+          "name": "Gentagne regler",
+          "count": 159
+        },
+        {
+          "name": "Geometrisk optælling",
+          "count": 497
+        },
+        {
+          "name": "Logik",
+          "count": 35
+        },
+        {
+          "name": "Logisk deduktion",
+          "count": 1163
+        },
+        {
+          "name": "Logisk optælling",
+          "count": 202
+        },
+        {
+          "name": "Logiske kontakter",
+          "count": 184
+        },
+        {
+          "name": "Læs præcist",
+          "count": 85
+        },
+        {
+          "name": "Mængder og overlap",
+          "count": 132
+        },
+        {
+          "name": "Mønstergenkendelse",
+          "count": 46
+        },
+        {
+          "name": "Mønstre",
+          "count": 54
+        },
+        {
+          "name": "Mønstre og regler",
+          "count": 313
+        },
+        {
+          "name": "Opmærksom læsning",
+          "count": 844
+        },
+        {
+          "name": "Opmærksomhed",
+          "count": 174
+        },
+        {
+          "name": "Opmærksomhed og rækkefølge",
+          "count": 99
+        },
+        {
+          "name": "Ord og bogstaver",
+          "count": 1178
+        },
+        {
+          "name": "Placering og perspektiv",
+          "count": 23
+        },
+        {
+          "name": "Planlægning og optimering",
+          "count": 164
+        },
+        {
+          "name": "Praktisk logik",
+          "count": 131
+        },
+        {
+          "name": "Rumlig logik",
+          "count": 628
+        },
+        {
+          "name": "Rumlig optælling",
+          "count": 86
+        },
+        {
+          "name": "Rumlig tænkning",
+          "count": 1580
+        },
+        {
+          "name": "Ruter og planlægning",
+          "count": 288
+        },
+        {
+          "name": "Sidste skridt",
+          "count": 85
+        },
+        {
+          "name": "Sikkerhed i værste fald",
+          "count": 145
+        },
+        {
+          "name": "Sikkerhed og værste tilfælde",
+          "count": 150
+        },
+        {
+          "name": "Systematisk optælling",
+          "count": 18
+        },
+        {
+          "name": "Tid og rækkefølge",
+          "count": 125
+        },
+        {
+          "name": "Tilstande og handlinger",
+          "count": 79
+        },
+        {
+          "name": "Tællefælder",
+          "count": 178
+        },
+        {
+          "name": "Udelukkelseslogik",
+          "count": 185
+        },
+        {
+          "name": "Valg og begrænsninger",
+          "count": 229
+        },
+        {
+          "name": "Visuel optælling",
+          "count": 171
+        }
+      ],
+      "difficultyCounts": {
+        "1": 700,
+        "2": 700,
+        "3": 700,
+        "4": 700,
+        "5": 700,
+        "6": 700,
+        "7": 700,
+        "8": 700,
+        "9": 700,
+        "10": 700,
+        "11": 700,
+        "12": 700,
+        "13": 700,
+        "14": 600,
+        "15": 300
+      },
+      "notes": [
+        "Procenter er anslåede niveauer, ikke målte løsningsprocenter.",
+        "10.000 opgaver fordelt på 73 familier; vælg højst én fra hver familie i en runde.",
+        "Hele opgaven er bevaret i question. Bevar linjeskift og vis figurer i monospace."
+      ]
     },
     {
-     "name": "Dyr",
-     "count": 1364
+      "id": "personal",
+      "title": "Companion Guru",
+      "kind": "personal",
+      "file": "personal.json",
+      "count": 5000,
+      "defaultCount": 5000,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Dyr og sære væsner",
+          "count": 250
+        },
+        {
+          "name": "Eventyrlige steder",
+          "count": 250
+        },
+        {
+          "name": "Ferier og udflugter",
+          "count": 250
+        },
+        {
+          "name": "Fester og mærkelige traditioner",
+          "count": 250
+        },
+        {
+          "name": "Hjem med et twist",
+          "count": 250
+        },
+        {
+          "name": "Hverdagens små dilemmaer",
+          "count": 250
+        },
+        {
+          "name": "Mad og smag",
+          "count": 250
+        },
+        {
+          "name": "Magiske ting",
+          "count": 250
+        },
+        {
+          "name": "Musik og optræden",
+          "count": 250
+        },
+        {
+          "name": "Mysterier og overraskelser",
+          "count": 250
+        },
+        {
+          "name": "Natur og vejr",
+          "count": 250
+        },
+        {
+          "name": "Opfindelser og dimser",
+          "count": 250
+        },
+        {
+          "name": "Små talenter",
+          "count": 250
+        },
+        {
+          "name": "Spil og leg",
+          "count": 250
+        },
+        {
+          "name": "Sport på skøre måder",
+          "count": 250
+        },
+        {
+          "name": "Superkræfter med bagsider",
+          "count": 250
+        },
+        {
+          "name": "Sære hverdagsregler",
+          "count": 250
+        },
+        {
+          "name": "Tidsrejser og rumfart",
+          "count": 250
+        },
+        {
+          "name": "Udseende og tilbehør",
+          "count": 250
+        },
+        {
+          "name": "Venner og fællesskab",
+          "count": 250
+        }
+      ],
+      "difficultyCounts": {
+        "unrated": 5000
+      },
+      "notes": [
+        "5.000 spørgsmål bygger på 500 scenariefamilier med 10 varianter.",
+        "Alle svar er præferencer; intet facit i kilden.",
+        "Vælg højst én variant fra hver familie i et spil."
+      ]
     },
     {
-     "name": "Film",
-     "count": 4311
+      "id": "pointless",
+      "title": "Pointless · sandgraven",
+      "kind": "rarity",
+      "file": "pointless-sand.json",
+      "count": 9500,
+      "defaultCount": 9500,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Danmark",
+          "count": 419,
+          "friendlyCount": 419
+        },
+        {
+          "name": "Dyr",
+          "count": 1618,
+          "friendlyCount": 1618
+        },
+        {
+          "name": "Film og tv",
+          "count": 132,
+          "friendlyCount": 132
+        },
+        {
+          "name": "Historie",
+          "count": 142,
+          "friendlyCount": 142
+        },
+        {
+          "name": "Hovedstæder",
+          "count": 446,
+          "friendlyCount": 446
+        },
+        {
+          "name": "Hverdag og leg",
+          "count": 1876,
+          "friendlyCount": 1876
+        },
+        {
+          "name": "Krop og sundhed",
+          "count": 769,
+          "friendlyCount": 769
+        },
+        {
+          "name": "Kultur og litteratur",
+          "count": 122,
+          "friendlyCount": 122
+        },
+        {
+          "name": "Lande og flag",
+          "count": 855,
+          "friendlyCount": 855
+        },
+        {
+          "name": "Mad og drikke",
+          "count": 1181,
+          "friendlyCount": 1181
+        },
+        {
+          "name": "Musik og underholdning",
+          "count": 221,
+          "friendlyCount": 221
+        },
+        {
+          "name": "Mytologi",
+          "count": 39,
+          "friendlyCount": 39
+        },
+        {
+          "name": "Natur",
+          "count": 582,
+          "friendlyCount": 582
+        },
+        {
+          "name": "Spil og popkultur",
+          "count": 103,
+          "friendlyCount": 103
+        },
+        {
+          "name": "Sport",
+          "count": 445,
+          "friendlyCount": 445
+        },
+        {
+          "name": "Sprog og bogstaver",
+          "count": 142,
+          "friendlyCount": 142
+        },
+        {
+          "name": "Tal og matematik",
+          "count": 201,
+          "friendlyCount": 201
+        },
+        {
+          "name": "Videnskab og rummet",
+          "count": 207,
+          "friendlyCount": 207
+        }
+      ],
+      "friendlyCount": 9500,
+      "files": [
+        "pointless-sand.json"
+      ],
+      "notes": [
+        "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
+        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
+      ],
+      "difficulties": {
+        "Let": 3000,
+        "Normal": 5000,
+        "Svær": 1000,
+        "Ekspert": 500
+      }
     },
     {
-     "name": "For børn",
-     "count": 756
+      "id": "birthday",
+      "title": "Fødselsdag · Disney og tegnefilm",
+      "kind": "trivia",
+      "file": "birthday-disney.json",
+      "count": 60,
+      "defaultCount": 60,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Disney",
+          "count": 29
+        },
+        {
+          "name": "Pixar og tegnefilm",
+          "count": 31
+        }
+      ]
     },
     {
-     "name": "Geografi",
-     "count": 842
+      "id": "birthday-pointless",
+      "title": "Disney & tegnefilm",
+      "kind": "rarity",
+      "file": "birthday-pointless.json",
+      "count": 232,
+      "defaultCount": 232,
+      "friendlyCount": 232,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Disney",
+          "count": 230
+        },
+        {
+          "name": "Pixar",
+          "count": 2
+        }
+      ]
     },
     {
-     "name": "Historie",
-     "count": 1645
-    },
-    {
-     "name": "Hjernevridere",
-     "count": 203
-    },
-    {
-     "name": "Hobbyer",
-     "count": 1242
-    },
-    {
-     "name": "Kendte personer",
-     "count": 3190
-    },
-    {
-     "name": "Litteratur",
-     "count": 1282
-    },
-    {
-     "name": "Musik",
-     "count": 5526
-    },
-    {
-     "name": "Nyeste spørgsmål",
-     "count": 3016
-    },
-    {
-     "name": "Personer",
-     "count": 2740
-    },
-    {
-     "name": "Religion og tro",
-     "count": 637
-    },
-    {
-     "name": "Sport",
-     "count": 2840
-    },
-    {
-     "name": "Sprog og kultur",
-     "count": 1096
-    },
-    {
-     "name": "Tv",
-     "count": 5228
-    },
-    {
-     "name": "Underholdning",
-     "count": 280
-    },
-    {
-     "name": "Verden",
-     "count": 4860
-    },
-    {
-     "name": "Videnskab og teknologi",
-     "count": 2485
+      "id": "pointless-mixed",
+      "title": "Alle emner inkl. Disney",
+      "kind": "rarity",
+      "file": "pointless-sand.json",
+      "count": 9732,
+      "defaultCount": 9500,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Danmark",
+          "count": 419,
+          "friendlyCount": 419
+        },
+        {
+          "name": "Dyr",
+          "count": 1618,
+          "friendlyCount": 1618
+        },
+        {
+          "name": "Film og tv",
+          "count": 132,
+          "friendlyCount": 132
+        },
+        {
+          "name": "Historie",
+          "count": 142,
+          "friendlyCount": 142
+        },
+        {
+          "name": "Hovedstæder",
+          "count": 446,
+          "friendlyCount": 446
+        },
+        {
+          "name": "Hverdag og leg",
+          "count": 1876,
+          "friendlyCount": 1876
+        },
+        {
+          "name": "Krop og sundhed",
+          "count": 769,
+          "friendlyCount": 769
+        },
+        {
+          "name": "Kultur og litteratur",
+          "count": 122,
+          "friendlyCount": 122
+        },
+        {
+          "name": "Lande og flag",
+          "count": 855,
+          "friendlyCount": 855
+        },
+        {
+          "name": "Mad og drikke",
+          "count": 1181,
+          "friendlyCount": 1181
+        },
+        {
+          "name": "Musik og underholdning",
+          "count": 221,
+          "friendlyCount": 221
+        },
+        {
+          "name": "Mytologi",
+          "count": 39,
+          "friendlyCount": 39
+        },
+        {
+          "name": "Natur",
+          "count": 582,
+          "friendlyCount": 582
+        },
+        {
+          "name": "Spil og popkultur",
+          "count": 103,
+          "friendlyCount": 103
+        },
+        {
+          "name": "Sport",
+          "count": 445,
+          "friendlyCount": 445
+        },
+        {
+          "name": "Sprog og bogstaver",
+          "count": 142,
+          "friendlyCount": 142
+        },
+        {
+          "name": "Tal og matematik",
+          "count": 201,
+          "friendlyCount": 201
+        },
+        {
+          "name": "Videnskab og rummet",
+          "count": 207,
+          "friendlyCount": 207
+        },
+        {
+          "name": "Disney",
+          "count": 230
+        },
+        {
+          "name": "Pixar",
+          "count": 2
+        }
+      ],
+      "friendlyCount": 9500,
+      "files": [
+        "pointless-sand.json",
+        "birthday-pointless.json"
+      ],
+      "notes": [
+        "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
+        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
+      ],
+      "difficulties": {
+        "Let": 3000,
+        "Normal": 5000,
+        "Svær": 1000,
+        "Ekspert": 500
+      }
     }
-   ],
-   "difficultyCounts": {
-    "unrated": 49599
-   },
-   "notes": [
-    "Dansk oversættelse af OpenTriviaQA. Ikke alle spørgsmål er manuelt faktatjekket.",
-    "Ingen sværhedsgrader i kilden; spørgsmålene er uklassificerede.",
-    "Spørgsmål markeret til kontrol bør være slået fra som standard."
-   ],
-   "license": {
-    "name": "CC BY-SA 4.0",
-    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "attribution": "OpenTriviaQA — uberspot og bidragydere. Dansk bearbejdning leveret af brugeren.",
-    "sourceUrl": "https://github.com/uberspot/OpenTriviaQA"
-   }
-  },
-  {
-   "id": "disney",
-   "title": "Disney-universet",
-   "kind": "trivia",
-   "file": "disney.json",
-   "count": 5000,
-   "defaultCount": 5000,
-   "reviewCount": 0,
-   "categories": [
-    {
-     "name": "Andeby og Mickey",
-     "count": 132
-    },
-    {
-     "name": "Disney Channel-film",
-     "count": 98
-    },
-    {
-     "name": "Disney Junior",
-     "count": 64
-    },
-    {
-     "name": "Disney-historie",
-     "count": 32
-    },
-    {
-     "name": "Disney-klassikere",
-     "count": 1153
-    },
-    {
-     "name": "Disney-kortfilm",
-     "count": 25
-    },
-    {
-     "name": "Disney-sange",
-     "count": 1
-    },
-    {
-     "name": "Disney-spillefilm",
-     "count": 563
-    },
-    {
-     "name": "Disney-tv",
-     "count": 228
-    },
-    {
-     "name": "Moderne Disney-film",
-     "count": 1262
-    },
-    {
-     "name": "Muppets",
-     "count": 21
-    },
-    {
-     "name": "Parader og shows",
-     "count": 16
-    },
-    {
-     "name": "Parker og forlystelser",
-     "count": 106
-    },
-    {
-     "name": "Pixar",
-     "count": 1299
-    }
-   ],
-   "difficultyCounts": {
-    "1": 1000,
-    "4": 1000,
-    "8": 1000,
-    "11": 1000,
-    "15": 1000
-   },
-   "notes": [
-    "5 sværhedsgrader er redaktionelle skøn, ikke målt med spillerdata.",
-    "Kildelinkene er opslagsreferencer; alle 5.000 svar er ikke individuelt kildeverificeret."
-   ]
-  },
-  {
-   "id": "logic",
-   "title": "1 %-klubben · logik",
-   "kind": "logic",
-   "file": "logic.json",
-   "count": 10000,
-   "defaultCount": 10000,
-   "reviewCount": 0,
-   "categories": [
-    {
-     "name": "Balance og modvægt",
-     "count": 24
-    },
-    {
-     "name": "Bevarelse og balance",
-     "count": 343
-    },
-    {
-     "name": "Det, der forsvinder",
-     "count": 123
-    },
-    {
-     "name": "Ender og mellemrum",
-     "count": 80
-    },
-    {
-     "name": "Gentagne regler",
-     "count": 159
-    },
-    {
-     "name": "Geometrisk optælling",
-     "count": 497
-    },
-    {
-     "name": "Logik",
-     "count": 35
-    },
-    {
-     "name": "Logisk deduktion",
-     "count": 1163
-    },
-    {
-     "name": "Logisk optælling",
-     "count": 202
-    },
-    {
-     "name": "Logiske kontakter",
-     "count": 184
-    },
-    {
-     "name": "Læs præcist",
-     "count": 85
-    },
-    {
-     "name": "Mængder og overlap",
-     "count": 132
-    },
-    {
-     "name": "Mønstergenkendelse",
-     "count": 46
-    },
-    {
-     "name": "Mønstre",
-     "count": 54
-    },
-    {
-     "name": "Mønstre og regler",
-     "count": 313
-    },
-    {
-     "name": "Opmærksom læsning",
-     "count": 844
-    },
-    {
-     "name": "Opmærksomhed",
-     "count": 174
-    },
-    {
-     "name": "Opmærksomhed og rækkefølge",
-     "count": 99
-    },
-    {
-     "name": "Ord og bogstaver",
-     "count": 1178
-    },
-    {
-     "name": "Placering og perspektiv",
-     "count": 23
-    },
-    {
-     "name": "Planlægning og optimering",
-     "count": 164
-    },
-    {
-     "name": "Praktisk logik",
-     "count": 131
-    },
-    {
-     "name": "Rumlig logik",
-     "count": 628
-    },
-    {
-     "name": "Rumlig optælling",
-     "count": 86
-    },
-    {
-     "name": "Rumlig tænkning",
-     "count": 1580
-    },
-    {
-     "name": "Ruter og planlægning",
-     "count": 288
-    },
-    {
-     "name": "Sidste skridt",
-     "count": 85
-    },
-    {
-     "name": "Sikkerhed i værste fald",
-     "count": 145
-    },
-    {
-     "name": "Sikkerhed og værste tilfælde",
-     "count": 150
-    },
-    {
-     "name": "Systematisk optælling",
-     "count": 18
-    },
-    {
-     "name": "Tid og rækkefølge",
-     "count": 125
-    },
-    {
-     "name": "Tilstande og handlinger",
-     "count": 79
-    },
-    {
-     "name": "Tællefælder",
-     "count": 178
-    },
-    {
-     "name": "Udelukkelseslogik",
-     "count": 185
-    },
-    {
-     "name": "Valg og begrænsninger",
-     "count": 229
-    },
-    {
-     "name": "Visuel optælling",
-     "count": 171
-    }
-   ],
-   "difficultyCounts": {
-    "1": 700,
-    "2": 700,
-    "3": 700,
-    "4": 700,
-    "5": 700,
-    "6": 700,
-    "7": 700,
-    "8": 700,
-    "9": 700,
-    "10": 700,
-    "11": 700,
-    "12": 700,
-    "13": 700,
-    "14": 600,
-    "15": 300
-   },
-   "notes": [
-    "Procenter er anslåede niveauer, ikke målte løsningsprocenter.",
-    "10.000 opgaver fordelt på 73 familier; vælg højst én fra hver familie i en runde.",
-    "Hele opgaven er bevaret i question. Bevar linjeskift og vis figurer i monospace."
-   ]
-  },
-  {
-   "id": "personal",
-   "title": "Companion Guru",
-   "kind": "personal",
-   "file": "personal.json",
-   "count": 5000,
-   "defaultCount": 5000,
-   "reviewCount": 0,
-   "categories": [
-    {
-     "name": "Dyr og sære væsner",
-     "count": 250
-    },
-    {
-     "name": "Eventyrlige steder",
-     "count": 250
-    },
-    {
-     "name": "Ferier og udflugter",
-     "count": 250
-    },
-    {
-     "name": "Fester og mærkelige traditioner",
-     "count": 250
-    },
-    {
-     "name": "Hjem med et twist",
-     "count": 250
-    },
-    {
-     "name": "Hverdagens små dilemmaer",
-     "count": 250
-    },
-    {
-     "name": "Mad og smag",
-     "count": 250
-    },
-    {
-     "name": "Magiske ting",
-     "count": 250
-    },
-    {
-     "name": "Musik og optræden",
-     "count": 250
-    },
-    {
-     "name": "Mysterier og overraskelser",
-     "count": 250
-    },
-    {
-     "name": "Natur og vejr",
-     "count": 250
-    },
-    {
-     "name": "Opfindelser og dimser",
-     "count": 250
-    },
-    {
-     "name": "Små talenter",
-     "count": 250
-    },
-    {
-     "name": "Spil og leg",
-     "count": 250
-    },
-    {
-     "name": "Sport på skøre måder",
-     "count": 250
-    },
-    {
-     "name": "Superkræfter med bagsider",
-     "count": 250
-    },
-    {
-     "name": "Sære hverdagsregler",
-     "count": 250
-    },
-    {
-     "name": "Tidsrejser og rumfart",
-     "count": 250
-    },
-    {
-     "name": "Udseende og tilbehør",
-     "count": 250
-    },
-    {
-     "name": "Venner og fællesskab",
-     "count": 250
-    }
-   ],
-   "difficultyCounts": {
-    "unrated": 5000
-   },
-   "notes": [
-    "5.000 spørgsmål bygger på 500 scenariefamilier med 10 varianter.",
-    "Alle svar er præferencer; intet facit i kilden.",
-    "Vælg højst én variant fra hver familie i et spil."
-   ]
-  },
-  {
-   "id": "pointless",
-   "title": "Pointless · sandgraven",
-   "kind": "rarity",
-   "file": "pointless-sand.json",
-   "count": 9500,
-   "defaultCount": 9500,
-   "reviewCount": 0,
-   "categories": [
-    {
-     "name": "Danmark",
-     "count": 419,
-     "friendlyCount": 419
-    },
-    {
-     "name": "Dyr",
-     "count": 1618,
-     "friendlyCount": 1618
-    },
-    {
-     "name": "Film og tv",
-     "count": 132,
-     "friendlyCount": 132
-    },
-    {
-     "name": "Historie",
-     "count": 142,
-     "friendlyCount": 142
-    },
-    {
-     "name": "Hovedstæder",
-     "count": 446,
-     "friendlyCount": 446
-    },
-    {
-     "name": "Hverdag og leg",
-     "count": 1876,
-     "friendlyCount": 1876
-    },
-    {
-     "name": "Krop og sundhed",
-     "count": 769,
-     "friendlyCount": 769
-    },
-    {
-     "name": "Kultur og litteratur",
-     "count": 122,
-     "friendlyCount": 122
-    },
-    {
-     "name": "Lande og flag",
-     "count": 855,
-     "friendlyCount": 855
-    },
-    {
-     "name": "Mad og drikke",
-     "count": 1181,
-     "friendlyCount": 1181
-    },
-    {
-     "name": "Musik og underholdning",
-     "count": 221,
-     "friendlyCount": 221
-    },
-    {
-     "name": "Mytologi",
-     "count": 39,
-     "friendlyCount": 39
-    },
-    {
-     "name": "Natur",
-     "count": 582,
-     "friendlyCount": 582
-    },
-    {
-     "name": "Spil og popkultur",
-     "count": 103,
-     "friendlyCount": 103
-    },
-    {
-     "name": "Sport",
-     "count": 445,
-     "friendlyCount": 445
-    },
-    {
-     "name": "Sprog og bogstaver",
-     "count": 142,
-     "friendlyCount": 142
-    },
-    {
-     "name": "Tal og matematik",
-     "count": 201,
-     "friendlyCount": 201
-    },
-    {
-     "name": "Videnskab og rummet",
-     "count": 207,
-     "friendlyCount": 207
-    }
-   ],
-   "friendlyCount": 9500,
-   "files": [
-    "pointless-sand.json"
-   ],
-   "notes": [
-    "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
-    "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
-   ],
-   "difficulties": {
-    "Let": 3000,
-    "Normal": 5000,
-    "Svær": 1000,
-    "Ekspert": 500
-   }
-  }
- ]
+  ]
 }

@@ -1,0 +1,121 @@
+[
+  {
+    "id": "sange-frost",
+    "theme": "sange",
+    "group": "soundtrack-frost",
+    "question": "Nævn en sang, der synges på dansk i Frost eller Frost 2.",
+    "scope": "Sangnumrene fra filmenes originale danske soundtrack. En reprise giver ikke et nyt svar.",
+    "sourceUrls": [
+      "https://music.apple.com/us/album/lad-det-ske/1440653973?i=1440654165",
+      "https://tidal.com/album/frost-2-originalt-dansk-soundtrack-deluxe-edition/122895498"
+    ],
+    "answers": "Lad det ske~Let It Go;Skal vi ikke lave en snemand?~Vil du ikke bygge en snemand~Do You Want to Build a Snowman;Jeg har ventet alt for længe~Jeg har ventet alt for længe reprise~For the First Time in Forever;Vi lukker døren op~Love Is an Open Door;Det frosne hjertes slag~Frozen Heart;Til sommer~In Summer;Ud i ukendt land~Into the Unknown;Kom nu frem~Show Yourself;Tag ét skridt frem~The Next Right Thing;Faret vild~Lost in the Woods;Rensdyr er bedre end mennesker~Reindeers Are Better Than People;Når jeg bliver ældre~When I Am Older;Alle svar~All Is Found;Livet går sin gang~Some Things Never Change;Småskavanker~Fixer Upper"
+  },
+  {
+    "id": "sange-vaiana-encanto",
+    "theme": "sange",
+    "group": "soundtrack-nyere",
+    "question": "Nævn en sang, der synges på dansk i den første Vaiana eller i Encanto.",
+    "scope": "De danske sangnumre på de to originale soundtracks. Repriser tæller ikke som nye sange; sange uden dansk tekst tæller ikke.",
+    "sourceUrls": [
+      "https://open.spotify.com/album/19DZkHLLFWouZWP2H1Ap8u",
+      "https://music.apple.com/us/album/hvad-mere-mon-jeg-kunne/1596543871?i=1596544187"
+    ],
+    "answers": "Hvor langt min verden når~How Far I’ll Go;Vi taler ikke om Bruno~Vi snakker ikke om Bruno~We Don’t Talk About Bruno;Selv tak~You’re Welcome;Familien Madrigal~The Family Madrigal;Venter på miraklet sker~Waiting on a Miracle;Presset~Surface Pressure;Hvad mere mon jeg kunne?~What Else Can I Do;Alle jer~All of You;Her hvor du er~Where You Are;Vi kender vejen~We Know the Way;Spejlblank~Shiny;Jeg er Vaiana (Sang til forfædrene)~Jeg er Vaiana~Sang til forfædrene~I Am Moana;Du ved hvem du er~Know Who You Are"
+  },
+  {
+    "id": "figurer-woody-riley",
+    "theme": "figurer",
+    "group": "figurer-pixar",
+    "question": "Nævn en figur fra Pixars persongalleri for den første Toy Story eller den første Inderst inde.",
+    "scope": "Figurer med egen, individuel profil i Pixars persongallerier. Grupperne af legetøj hos Sid samt Rileys forældre, der har en fælles profil, tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/toy-story",
+      "https://www.pixar.com/inside-out"
+    ],
+    "answers": "Woody;Buzz Lightyear~Buzz;Glæde~Joy;Vrede~Anger;Triste~Sadness;Afsky~Disgust;Frygt~Fear;Riley~Riley Andersen;Bing Bong;Rex;Hamm~Sparegrisen;Hr. Kartoffelhoved~Mister Kartoffelhoved~Mr Potato Head;Slinky~Slink;Andy~Andy Davis;Sid~Sid Phillips"
+  },
+  {
+    "id": "oscar-animation",
+    "theme": "filmpriser",
+    "group": "oscar",
+    "question": "Nævn en spillefilm fra Disney Animation eller Pixar, der har vundet en Oscar for bedste animerede spillefilm.",
+    "scope": "Oscar-uddelinger til og med 2024. Nomineringer og andre Oscar-kategorier tæller ikke.",
+    "sourceUrls": [
+      "https://d23.com/a-to-z/academy-awards/"
+    ],
+    "filmTitles": [
+      "Find Nemo",
+      "De utrolige",
+      "Ratatouille",
+      "WALL-E",
+      "Op",
+      "Toy Story 3",
+      "Modig",
+      "Frost",
+      "Big Hero 6",
+      "Inderst inde",
+      "Zootropolis",
+      "Coco",
+      "Toy Story 4",
+      "Sjæl",
+      "Encanto"
+    ]
+  },
+  {
+    "id": "figurer-biler",
+    "theme": "figurer",
+    "group": "figurer-biler",
+    "question": "Nævn en af bilerne fra Pixars officielle persongalleri for den første Biler.",
+    "scope": "De biler, Pixar præsenterer som figurer på filmsiden. Luigi og Guido tæller hver for sig.",
+    "sourceUrls": [
+      "https://www.pixar.com/cars",
+      "https://www.disneyplus.com/da-gl/browse/entity-9c1b0ec2-2e4e-4717-89fb-bdf3a45523df"
+    ],
+    "answers": "Lynet McQueen~Lightning McQueen~Lynet;Bumle~Mater;Sally~Sally Carrera;Doc Hudson~Doc;Luigi;Guido;Fillmore;Sheriffen~Sherif~Sheriff;Sarge;Ramone;Flo"
+  },
+  {
+    "id": "figurer-encanto",
+    "theme": "figurer",
+    "group": "figurer-encanto",
+    "question": "Nævn en fra familien Madrigal i Encanto.",
+    "scope": "Bedstefar Pedro og indgiftede forældre tæller også. Dyr og huset tæller ikke.",
+    "sourceUrls": [
+      "https://d23.com/meet-the-characters-of-encanto/"
+    ],
+    "answers": "Mirabel;Bruno;Alma~Abuela Alma~Bedstemor Alma~Abuela;Pedro~Abuelo Pedro~Bedstefar Pedro~Abuelo;Julieta;Pepa;Agustín~Agustin;Félix~Felix;Isabela;Luisa;Antonio;Camilo;Dolores"
+  },
+  {
+    "id": "sange-skurke",
+    "theme": "sange",
+    "group": "soundtrack-skurke",
+    "question": "Nævn en sang fra den danske Disney-samleplade “Disney’s skurke synger”.",
+    "scope": "De 10 numre på Walt Disney Records’ danske udgivelse. Andre skurkesange tæller ikke i dette spørgsmål.",
+    "sourceUrls": [
+      "https://bibliotek.dk/materiale/disney-s-skurke-synger/work-of:870970-basis:22926624"
+    ],
+    "answers": "Cruella De Ville~Cruella de Vil;Stol på mig;Siameserkattesangen~Siameserkatte-sangen;Små ulykkelige pus;Gaston;Prins Ali;Et himmelsk skær / et helved’ af flammer~Et himmelsk skær~Et helved af flammer;Gør jer klar;Mit, mit, mit;Et sørøverliv"
+  },
+  {
+    "id": "sange-prinsesser",
+    "theme": "sange",
+    "group": "soundtrack-prinsesser",
+    "question": "Nævn en sang fra den danske Disney-samleplade “Disney’s prinsesser synger”.",
+    "scope": "De 12 numre på Walt Disney Records’ danske udgivelse. Andre Disney-sange tæller ikke i dette spørgsmål.",
+    "sourceUrls": [
+      "https://bibliotek.dk/materiale/disney-s-prinsesser-synger/work-of:870970-basis:23093790"
+    ],
+    "answers": "Spejlbilledet;Belle;Leve som dem;Der hvor floden bugter sig;Jeg er den samme som før;Gud, vær barmhjertig;Det er sikkert og vist;Alice i Drømmeland;Prinsens sang;Kærlighedsvalsen;Vi mødtes i en drøm;Hvor går jeg hen herfra?"
+  },
+  {
+    "id": "figurer-nemo",
+    "theme": "figurer",
+    "group": "figurer-nemo",
+    "question": "Nævn en fra akvariebanden, hajtrioen eller havskildpadderne i Find Nemo.",
+    "scope": "De 12 figurer, Pixar navngiver i de tre grupper på filmens officielle side. Nemo selv tæller ikke som del af den navngivne akvariebande.",
+    "sourceUrls": [
+      "https://www.pixar.com/finding-nemo"
+    ],
+    "answers": "Gælle~Gill~Gil;Petra~Peach;Kugle~Bloat;Gurgle;Liv~Deb;Boble~Bubbles;Jacques;Bruce;Anker~Anchor;Chum;Crush;Strint~Squirt"
+  }
+]

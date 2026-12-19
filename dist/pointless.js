@@ -20,8 +20,39 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
  const levels=pointlessLevels(pointlessLevel);
  const pool=bank.filter(q=>q.answer_set_complete===true&&(!levels||!q.difficulty||levels.includes(q.difficulty)));for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
  const seen=new Set(),groups=new Map();
- for(const q of pool){const key=q.family||normalizePointlessAnswer(q.question);if(seen.has(key)||q.answer_set_complete!==true||q.answers?.length<5||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}seen.add(key);const family=q.category;if(!groups.has(family))groups.set(family,[]);groups.get(family).push(q);}
- const deck=[];while(deck.length<count&&groups.size){for(const [id,items] of groups){deck.push(items.shift());if(!items.length)groups.delete(id);if(deck.length===count)break;}}
+ for(const q of pool){const key=q.family||normalizePointlessAnswer(q.question);if(seen.has(key)||q.answer_set_complete!==true||q.answers?.length<5||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}seen.add(key);const family=q.closedSet?(q.theme||q.category):q.category;if(!groups.has(family))groups.set(family,[]);groups.get(family).push(q);}
+ const deck=[];
+ if(bank.length&&bank.every(q=>q.broad===true)){
+  const all=[...groups.values()].flat();
+  const normalized=q=>new Set(q.answers.map(a=>normalizePointlessAnswer(a.text)));
+  const sets=new Map(all.map(q=>[q.id,normalized(q)]));
+  const overlap=(a,b)=>{const aSet=sets.get(a.id),bSet=sets.get(b.id),n=[...aSet].filter(x=>bSet.has(x)).length;return n/(aSet.size+bSet.size-n);};
+  const pool=all.slice();const countTheme=q=>deck.filter(p=>p.theme===q.theme).length;
+  const story=q=>['figurer','sange','filmpriser','filmserier'].includes(q.theme);
+  const title=q=>/bogstav|titel|titlen|ord og år/.test(q.theme);
+  const subject=q=>q.subjectGroup||q.theme;
+  function choose(test){
+   const ranked=pool.filter(test).sort((a,b)=>countTheme(a)-countTheme(b));
+   const pick=ranked.find(q=>deck.every(p=>overlap(q,p)<0.70))||ranked[0];
+   if(!pick)return false;deck.push(pick);pool.splice(pool.indexOf(pick),1);return true;
+  }
+  const unseenGroup=q=>!deck.some(p=>subject(p)===subject(q));
+  // One music and one character round when both exist, then other film knowledge.
+  const keyThemes=rng()<0.5?['sange','figurer']:['figurer','sange'];
+  for(const kind of keyThemes)if(deck.length<count){if(!choose(q=>q.theme===kind&&!q.id.endsWith('sange-skurke')&&!q.id.endsWith('sange-prinsesser')))choose(q=>q.theme===kind);}
+  const factTarget=Math.min(count,Math.max(3,Math.floor(count*0.68)));
+  while(deck.length<factTarget&&choose(q=>story(q)&&unseenGroup(q))) {}
+  const atMostTitles=count>=10?2:1, atMostYears=count>=10?3:2;
+  while(deck.length<count&&choose(q=>!story(q)&&!title(q)&&deck.filter(p=>!story(p)&&!title(p)).length<atMostYears&&unseenGroup(q))) {}
+  while(deck.length<count&&choose(q=>title(q)&&deck.filter(title).length<atMostTitles&&unseenGroup(q))) {}
+  while(deck.length<count&&choose(q=>story(q)&&unseenGroup(q))) {}
+  while(deck.length<count&&choose(q=>!title(q)&&unseenGroup(q))) {}
+  while(deck.length<count&&choose(q=>unseenGroup(q))) {}
+  while(deck.length<count&&choose(()=>true)) {}
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+ }else{
+  while(deck.length<count&&groups.size){for(const [id,items] of groups){deck.push(items.shift());if(!items.length)groups.delete(id);if(deck.length===count)break;}}
+ }
  if(deck.length<count)throw Error('Der er ikke nok Pointless-spørgsmål med de valgte emner. Vælg færre runder, en anden sværhedsgrad eller flere emner.');return deck;
 }
 export function makePointless({players,questions,pointlessRounds=6,questionSeconds=0,clock=0}){
@@ -50,6 +81,7 @@ export function pointlessSubmit(s,text,now){
  if(s.paused||s.phase!=='pointless-write'||pointlessTick(s,now))return false;
  const value=String(text??'').trim();if(!value||value.length>120){s.error='Skriv ét svar, eller vælg Pas.';return false;}s.draft=value;
  const a=matchPointlessAnswer(pointlessQuestion(s),value);if(taken(s,a)){s.error='Det svar er allerede brugt i denne runde. Vælg et andet.';return false;}
+ if(a.status==='ambiguous'&&pointlessQuestion(s).closedSet){s.error='Skriv det fulde navn. Intet svar er låst endnu.';return false;}
  if(a.status==='ambiguous'){s.questionRemaining=s.questionSeconds?Math.max(0,s.questionDeadline-now):0;s.review={text:value,candidates:a.candidates||[],search:value,status:a.status};s.phase='pointless-review';s.error='';return true;}
  return lockAnswer(s,a,now);
 }
@@ -79,7 +111,7 @@ export function pointlessAdvance(s){
 }
 export function pointlessCorrect(s,player,answerId){
  if(s.paused||s.phase!=='pointless-results'||s.result.voided||!s.players[player])return false;
- const q=pointlessQuestion(s),match=answerId==='wrong'?null:q.answers.find(a=>a.id===answerId),prior=s.result.answers[player];if(answerId!=='wrong'&&!match||!prior||['timeout','pass'].includes(prior.status))return false;
+ const q=pointlessQuestion(s);if(q.closedSet)return false;const match=answerId==='wrong'?null:q.answers.find(a=>a.id===answerId),prior=s.result.answers[player];if(answerId!=='wrong'&&!match||!prior||['timeout','pass'].includes(prior.status))return false;
  const a=match?matched(q,match,prior.text,{manual:true}):incorrect(prior.text,'unknown',{manual:true});if(taken(s,a,player)){s.error='Svaret er allerede brugt af et andet hold. Rettelsen blev ikke gemt.';return false;}
  s.result.answers[player]=a;s.history[s.history.length-1]=s.result;s.answers=structuredClone(s.result.answers);s.error='';recount(s);return true;
 }
