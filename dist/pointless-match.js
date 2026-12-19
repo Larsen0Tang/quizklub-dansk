@@ -1,3 +1,4 @@
+import {birthdayFilms} from './birthday-film-index.js';
 // Answer recognition for Pointless. Every question carries its full answer list
 // plus the rest of its universe (`others`), so a real-but-wrong answer such as
 // a whale for "Nævn en fisk" is recognised as wrong instead of being bent into
@@ -7,7 +8,7 @@ function keys(value){const text=String(value??'').toLocaleLowerCase('da');return
 const terms=a=>[a.text,...(a.aliases||[]),...(a.aliases_en||[]),...(a.aliases_da||[])].filter(Boolean);
 function indexOf(entries){const index=new Map();for(const a of entries)for(const t of terms(a))for(const k of keys(t)){if(!index.has(k))index.set(k,new Map());index.get(k).set(a.id,a);}return index;}
 const cache=new WeakMap();
-function resolver(q){if(cache.has(q))return cache.get(q);const result={all:indexOf([...q.answers,...(q.others||[])]),byId:new Map(q.answers.map(a=>[a.id,a]))};cache.set(q,result);return result;}
+function resolver(q){if(cache.has(q))return cache.get(q);const valid=new Set(q.answers.map(a=>a.text));const external=q.catalogUniverse==='film'?birthdayFilms.filter(a=>!valid.has(a.text)).map((a,i)=>({...a,id:'birthday-other:'+i})):[];const result={all:indexOf([...q.answers,...(q.others||[]),...external]),byId:new Map(q.answers.map(a=>[a.id,a]))};cache.set(q,result);return result;}
 function lookup(index,variants){const found=new Map();for(const k of variants)for(const [id,a] of index.get(k)||[])found.set(id,a);return found;}
 function distance(a,b,limit){if(Math.abs(a.length-b.length)>limit)return limit+1;let prev=Array.from({length:b.length+1},(_,i)=>i),older=null;for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++){row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]!==b[j-1]?1:0));if(older&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],older[j-2]+1);}older=prev;prev=row;}return prev[b.length];}
 /** How many typing mistakes we forgive for an answer of this length. */
@@ -36,8 +37,8 @@ export function resolvePointlessAnswer(q,text){
  const exact=lookup(r.all,variants);if(exact.size)return decide(r,exact,'alias');
  if(/\b(ikke|eller|not|or)\b/i.test(normalizePointlessAnswer(text)))return {status:'unknown',candidates:[]};
  let best=Infinity;const close=new Map();
- for(const key of variants){const limit=spellingAllowance(key.length);if(!limit)continue;
-  for(const [term,entries] of r.all){if(Math.abs(term.length-key.length)>limit||term.length<3)continue;
+ for(const key of variants){const shortFilm=q.catalogUniverse==='film'&&key.length===4;const limit=(q.catalogUniverse==='film'||q.factKey)?Number(shortFilm||key.length>=5):spellingAllowance(key.length);if(!limit)continue;
+  for(const [term,entries] of r.all){if(Math.abs(term.length-key.length)>limit||term.length<3||(shortFilm&&term.length!==4))continue;
    // Numbers must agree: Toy Story 2 is not Toy Story 3.
    if((term.match(/\d+/g)||[]).join()!==(key.match(/\d+/g)||[]).join())continue;
    const d=distance(key,term,limit);if(d>limit||d>best)continue;if(d<best){best=d;close.clear();}for(const [id,a] of entries)close.set(id,a);

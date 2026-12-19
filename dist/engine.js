@@ -47,7 +47,7 @@ export function resolve(s){
   s.result={correct,choice:vote.choice,answer:q.answer,answers:{...s.answers},votes:vote.counts};
  }else{
   const correct=eligible.filter(i=>s.answers[i]===q.answer);
-  for(const i of eligible){const p=s.players[i];if(correct.includes(i)){p.correct++;if(s.game==='million'){p.reached=s.round+1;p.score=LADDER[s.round];}else p.score+=(s.round+1)*100;}else if(s.game==='million')p.alive=false;else p.score-=Math.ceil((s.round+1)*100/2);}
+  for(const i of eligible){const p=s.players[i];if(correct.includes(i)){p.correct++;if(s.game==='million'){p.reached=s.round+1;p.score=LADDER[s.round];}else p.score+=s.game==='birthday'?1:(s.round+1)*100;}else if(s.game==='million')p.alive=false;else if(s.game!=='birthday')p.score-=Math.ceil((s.round+1)*100/2);}
   s.result={correctPlayers:correct,answer:q.answer,answers:{...s.answers}};
  }
  s.phase='reveal';rememberRound(s,s.answers,q.answer);

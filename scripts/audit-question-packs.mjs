@@ -5,14 +5,17 @@ import {reviewedQuestion,QUESTION_REVIEW} from '../dist/question-review.js';
 
 const read=async file=>JSON.parse(await fs.readFile(new URL('../dist/data/'+file,import.meta.url),'utf8'));
 const manifest=await read('manifest.json');
-const seen=new Set(),reviewed=new Set();
+const seen=new Set(),reviewed=new Set(),seenFiles=new Set();
 let total=0,playable=0;
 for(const pack of manifest.packs){
- const bank=(await Promise.all((pack.files||[pack.file]).map(read))).flatMap(expandPointlessPack);
+ const files=pack.files||[pack.file];
+ // A combined pack (e.g. pointless-animation) only reuses files of earlier packs: check it, but count its cards once.
+ const combined=files.every(file=>seenFiles.has(file));files.forEach(file=>seenFiles.add(file));
+ const bank=(await Promise.all(files.map(read))).flatMap(expandPointlessPack);
  let enabled=0;
  for(const raw of bank){
   const q=reviewedQuestion(raw);
-  assert(q.id&&!seen.has(q.id),pack.id+' duplicate ID: '+q.id);
+  assert(q.id&&(combined||!seen.has(q.id)),pack.id+' duplicate ID: '+q.id);
   seen.add(q.id);
   if(q!==raw)reviewed.add(q.id);
   assert(typeof q.question==='string'&&q.question.trim(),q.id);
@@ -31,8 +34,8 @@ for(const pack of manifest.packs){
  assert.equal(bank.length,pack.count,pack.id);
  assert.equal(enabled,pack.defaultCount,pack.id);
  if(pack.reviewCount!=null)assert.equal(pack.reviewCount,bank.length-enabled,pack.id);
- total+=bank.length;playable+=enabled;
- console.log(`${pack.id}: ${bank.length} checked structurally, ${enabled} playable`);
+ if(!combined){total+=bank.length;playable+=enabled;}
+ console.log(`${pack.id}: ${bank.length} checked structurally, ${enabled} playable${combined?" (combined pack, counted once)":""}`);
 }
 assert.equal(reviewed.size,Object.keys(QUESTION_REVIEW).length,'Some corrections failed to match an original card');
 assert.equal(total,manifest.total);

@@ -1,0 +1,268 @@
+[
+  {
+    "id": "sange-frost",
+    "theme": "sange",
+    "group": "soundtrack-frost",
+    "question": "Nævn en sang, der synges på dansk i Frost eller Frost 2.",
+    "scope": "Sangnumrene fra filmenes originale danske soundtrack. En reprise giver ikke et nyt svar.",
+    "sourceUrls": [
+      "https://music.apple.com/us/album/lad-det-ske/1440653973?i=1440654165",
+      "https://tidal.com/album/frost-2-originalt-dansk-soundtrack-deluxe-edition/122895498"
+    ],
+    "answers": "Lad det ske~Let It Go;Skal vi ikke lave en snemand?~Vil du ikke bygge en snemand~Do You Want to Build a Snowman;Jeg har ventet alt for længe~Jeg har ventet alt for længe reprise~For the First Time in Forever;Vi lukker døren op~Love Is an Open Door;Det frosne hjertes slag~Frozen Heart;Til sommer~In Summer;Ud i ukendt land~Into the Unknown;Kom nu frem~Show Yourself;Tag ét skridt frem~The Next Right Thing;Faret vild~Lost in the Woods;Rensdyr er bedre end mennesker~Rensdyr er bedre end mennesker (forts.)~Reindeers Are Better Than People;Når jeg bliver ældre~When I Am Older;Alle svar~All Is Found;Livet går sin gang~Some Things Never Change;Småskavanker~Fixer Upper"
+  },
+  {
+    "id": "sange-vaiana-encanto",
+    "theme": "sange",
+    "group": "soundtrack-nyere",
+    "question": "Nævn en sang, der synges på dansk i den første Vaiana eller i Encanto.",
+    "scope": "De danske sangnumre på de to originale soundtracks. Repriser tæller ikke som nye sange; sange uden dansk tekst tæller ikke.",
+    "sourceUrls": [
+      "https://open.spotify.com/album/19DZkHLLFWouZWP2H1Ap8u",
+      "https://music.apple.com/us/album/hvad-mere-mon-jeg-kunne/1596543871?i=1596544187"
+    ],
+    "answers": "Hvor langt min verden når~How Far I’ll Go;Vi taler ikke om Bruno~Vi snakker ikke om Bruno~We Don’t Talk About Bruno;Selv tak~You’re Welcome;Familien Madrigal~The Family Madrigal;Venter på miraklet sker~Waiting on a Miracle;Presset~Surface Pressure;Hvad mere mon jeg kunne?~What Else Can I Do;Alle jer~All of You;Her hvor du er~Where You Are;Vi kender vejen~We Know the Way;Spejlblank~Shiny;Jeg er Vaiana (Sang til forfædrene)~Jeg er Vaiana~Sang til forfædrene~I Am Moana;Du ved hvem du er~Know Who You Are"
+  },
+  {
+    "id": "figurer-woody-riley",
+    "theme": "figurer",
+    "group": "figurer-pixar",
+    "question": "Nævn en figur med sin egen profil i Pixars persongalleri for den første Toy Story eller den første Inderst inde.",
+    "scope": "Figurer med egen, individuel profil i Pixars persongallerier. Grupperne af legetøj hos Sid samt Rileys forældre, der har en fælles profil, tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/toy-story",
+      "https://www.pixar.com/inside-out"
+    ],
+    "answers": "Woody;Buzz Lightyear~Buzz;Glæde~Joy;Vrede~Anger;Triste~Sadness;Afsky~Disgust;Frygt~Fear;Riley~Riley Andersen;Bing Bong;Rex;Hamm~Sparegrisen;Hr. Kartoffelhoved~Mister Kartoffelhoved~Mr Potato Head;Slinky~Slink;Andy~Andy Davis;Sid~Sid Phillips"
+  },
+  {
+    "id": "oscar-animation",
+    "theme": "filmpriser",
+    "group": "oscar",
+    "question": "Nævn en spillefilm fra Disney Animation eller Pixar, der har vundet en Oscar for bedste animerede spillefilm.",
+    "scope": "Oscar-uddelinger til og med 2024. Nomineringer og andre Oscar-kategorier tæller ikke.",
+    "sourceUrls": [
+      "https://d23.com/a-to-z/academy-awards/"
+    ],
+    "filmTitles": [
+      "Find Nemo",
+      "De utrolige",
+      "Ratatouille",
+      "WALL-E",
+      "Op",
+      "Toy Story 3",
+      "Modig",
+      "Frost",
+      "Big Hero 6",
+      "Inderst inde",
+      "Zootropolis",
+      "Coco",
+      "Toy Story 4",
+      "Sjæl",
+      "Encanto"
+    ]
+  },
+  {
+    "id": "figurer-biler",
+    "theme": "figurer",
+    "group": "figurer-biler",
+    "question": "Nævn en af bilerne fra Pixars officielle persongalleri for den første Biler.",
+    "scope": "De biler, Pixar præsenterer som figurer på filmsiden. Luigi og Guido tæller hver for sig.",
+    "sourceUrls": [
+      "https://www.pixar.com/cars",
+      "https://www.disneyplus.com/da-gl/browse/entity-9c1b0ec2-2e4e-4717-89fb-bdf3a45523df"
+    ],
+    "answers": "Lynet McQueen~Lightning McQueen~Lynet;Bumle~Mater;Sally~Sally Carrera;Doc Hudson~Doc;Luigi;Guido;Fillmore;Sheriffen~Sherif~Sheriff;Sarge;Ramone;Flo"
+  },
+  {
+    "id": "figurer-encanto",
+    "theme": "figurer",
+    "group": "figurer-encanto",
+    "question": "Nævn en fra familien Madrigal i Encanto.",
+    "scope": "Bedstefar Pedro og indgiftede forældre tæller også. Dyr og huset tæller ikke.",
+    "sourceUrls": [
+      "https://d23.com/meet-the-characters-of-encanto/"
+    ],
+    "answers": "Mirabel;Bruno;Alma~Abuela Alma~Bedstemor Alma~Abuela;Pedro~Abuelo Pedro~Bedstefar Pedro~Abuelo;Julieta;Pepa;Agustín~Agustin;Félix~Felix;Isabela;Luisa;Antonio;Camilo;Dolores"
+  },
+  {
+    "id": "sange-skurke",
+    "theme": "sange",
+    "group": "soundtrack-skurke",
+    "question": "Nævn en sang fra den danske Disney-samleplade “Disney’s skurke synger”.",
+    "scope": "De 10 numre på Walt Disney Records’ danske udgivelse. Andre skurkesange tæller ikke i dette spørgsmål.",
+    "sourceUrls": [
+      "https://bibliotek.dk/materiale/disney-s-skurke-synger/work-of:870970-basis:22926624"
+    ],
+    "answers": "Cruella De Ville~Cruella de Vil;Stol på mig;Siameserkattesangen~Siameserkatte-sangen;Små ulykkelige pus~Sma ulik’lige pus;Gaston;Prins Ali;Et himmelsk skær / et helved’ af flammer~Et himmelsk skær~Et helved af flammer;Gør jer klar;Mit, mit, mit;Et sørøverliv"
+  },
+  {
+    "id": "sange-prinsesser",
+    "theme": "sange",
+    "group": "soundtrack-prinsesser",
+    "question": "Nævn en sang fra den danske Disney-samleplade “Disney’s prinsesser synger”.",
+    "scope": "De 12 numre på Walt Disney Records’ danske udgivelse. Andre Disney-sange tæller ikke i dette spørgsmål.",
+    "sourceUrls": [
+      "https://bibliotek.dk/materiale/disney-s-prinsesser-synger/work-of:870970-basis:23093790"
+    ],
+    "answers": "Spejlbilledet;Belle;Leve som dem;Der hvor floden bugter sig;Jeg er den samme som før;Gud, vær barmhjertig~Gud, vær bamhjertig;Det er sikkert og vist;Alice i Drømmeland;Prinsens sang;Kærlighedsvalsen;Vi mødtes i en drøm;Hvor går jeg hen herfra?"
+  },
+  {
+    "id": "figurer-nemo",
+    "theme": "figurer",
+    "group": "figurer-nemo",
+    "question": "Nævn en figur, Pixar navngiver i akvariebanden, hajtrioen eller blandt havskildpadderne i Find Nemo. Nemo tæller ikke.",
+    "scope": "De 12 figurer, Pixar navngiver i de tre grupper på filmens officielle side. Nemo selv tæller ikke som del af den navngivne akvariebande.",
+    "sourceUrls": [
+      "https://www.pixar.com/finding-nemo"
+    ],
+    "answers": "Gælle~Gill~Gil;Petra~Peach;Kugle~Bloat;Gurgle;Liv~Deb;Boble~Bubbles;Jacques;Bruce;Anker~Anchor;Chum;Crush;Strint~Squirt"
+  },
+  {
+    "id": "figurer-monsters-inc",
+    "theme": "figurer",
+    "group": "figurer-monsters-inc",
+    "question": "Nævn en af de figurer, Pixar giver sin egen profil på filmsiden for Monsters, Inc.",
+    "scope": "De ni navngivne personer eller monstre med egen indgang i Pixars persongalleri. Hold og grupper tæller ikke. Originalfilmen, ikke Monsters University.",
+    "sourceUrls": [
+      "https://www.pixar.com/monsters-inc"
+    ],
+    "answers": "Sulley~Sully~James P. Sullivan~James Sullivan;Mike Wazowski~Mike;Bøh~Boh~Boo;Randall Boggs~Randall;Henry J. Waternoose III~Henry Waternoose~Waternoose;Roz;Celia~Celia Mae;Yeti~Yetien~Den afskyelige snemand;George Sanderson~George"
+  },
+  {
+    "id": "figurer-ratatouille",
+    "theme": "figurer",
+    "group": "figurer-ratatouille",
+    "question": "Nævn en af de navngivne figurer, der har sin egen profil på Pixars side for Ratatouille.",
+    "scope": "De otte individuelt præsenterede figurer. Gruppen af kokke har et fælles afsnit og tæller ikke som enkeltprofiler.",
+    "sourceUrls": [
+      "https://www.pixar.com/ratatouille"
+    ],
+    "answers": "Remy~Rémy;Auguste Gusteau~Gusteau;Linguini~Alfredo Linguini;Colette~Colette Tatou;Anton Ego~Ego;Skinner~Køkkenchef Skinner;Emile~Émile;Django"
+  },
+  {
+    "id": "figurer-coco",
+    "theme": "figurer",
+    "group": "figurer-coco",
+    "question": "Nævn en af de navngivne personer eller dyrefigurer, Pixar giver sin egen profil på filmsiden for Coco.",
+    "scope": "De ti individuelle figurer på Pixars officielle persongalleri. Afsnit om musik, skeletter og familien som gruppe tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/coco"
+    ],
+    "answers": "Miguel~Miguel Rivera;Héctor~Hector~Héctor Rivera;Dante;Ernesto de la Cruz~Ernesto;Abuelita~Elena~Elena Rivera;Pepita;Mamá Imelda~Mama Imelda~Imelda~Imelda Rivera;Frida~Frida Kahlo;Mamá Coco~Mama Coco~Coco~Socorro;Chicharrón~Chicharron"
+  },
+  {
+    "id": "figurer-de-utrolige",
+    "theme": "figurer",
+    "group": "figurer-de-utrolige",
+    "question": "Nævn en person, der har sin egen figurprofil på Pixars filmside for den første De utrolige.",
+    "scope": "De ti personer med egen profil. Robotten Omnidroid og personer, der kun er med i De utrolige 2, tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/the-incredibles"
+    ],
+    "answers": "Hr. Utrolig~Hr Utrolig~Mr Incredible~Bob Parr;Elastipigen~Elastigirl~Helen Parr;Dash~Dashiell Parr~Dashiell~Dash Parr;Violet~Violet Parr;Syndrom~Syndrome~Buddy Pine;Edna Mode~Edna~Edna E Mode;Jack-Jack~Jack Jack~Jack-Jack Parr;Frozone~Lucius Best;Mirage;Gilbert Huph~Hr Huph~Huph"
+  },
+  {
+    "id": "figurer-graesroedderne",
+    "theme": "figurer",
+    "group": "figurer-graesroedderne",
+    "question": "Nævn en figur fra Pixars officielle persongalleri for Græsrødderne.",
+    "scope": "De seksten figurer, der står med navn i overskrifterne i persongalleriet. Parløbene Tuck og Roll samt Manny og Gypsy tæller hver for sig.",
+    "sourceUrls": [
+      "https://www.pixar.com/a-bugs-life"
+    ],
+    "answers": "Flik;Prinsesse Atta~Atta~Princess Atta;Dot;Dronningen~The Queen;Francis;Heimlich;Dim;Tuck;Roll;Manny;Gypsy;Slim;P.T. Loppe~P T Flea~PT Flea;Hopper;Molt;Rosie"
+  },
+  {
+    "id": "figurer-biler-2",
+    "theme": "figurer",
+    "group": "figurer-biler",
+    "question": "Nævn en af figurerne fra Biler 2, der har sin egen profil på Pixars officielle filmside.",
+    "scope": "De ti individuelt præsenterede figurer i persongalleriet. Øvrige racerkørere har en fælles profil og tæller ikke her.",
+    "sourceUrls": [
+      "https://www.pixar.com/cars-2"
+    ],
+    "answers": "Bumle~Mater;Lynet McQueen~Lynet~Lightning McQueen;Francesco Bernoulli~Francesco;Finn McMissile~Finn;Holley Shiftwell~Holley;Professor Z~Professor Zündapp~Professor Zundapp;Miles Axlerod~Sir Miles Axlerod~Axlerod;Acer;Grem;Siddeley"
+  },
+  {
+    "id": "sange-fire-klassikere",
+    "theme": "sange",
+    "group": "sange-disney-hits",
+    "question": "Nævn en sang fra Løvernes konge, Den lille havfrue, Pinocchio eller Junglebogen, som er med på samlepladen Danske Disney hits.",
+    "scope": "De tolv indspilninger under netop de fire film i indholdslisten til Walt Disney Records' danske cd-udgave. Andre sange fra filmene tæller ikke i dette spørgsmål.",
+    "sourceUrls": [
+      "https://bibliotek.dk/materiale/danske-disney-hits/work-of:870970-basis:25766105"
+    ],
+    "answers": "En verden af liv~Circle of Life;Jeg blir meget snart majestæt~Jeg bliver meget snart majestæt~I Just Can't Wait to Be King;Hakuna Matata;Havet er skønt~Under the Sea;Gi' det kys~Giv det kys~Kiss the Girl;Leve som dem~Part of Your World;Der er ingen bånd der binder mig~Ingen bånd der binder mig~I've Got No Strings;Slå en lille trille~Give a Little Whistle;Når du ser et stjerneskud~When You Wish Upon a Star;Elefanternes march~Colonel Hathi's March;Det rent og skært nødvendige~Det rent og skære nødvendige~The Bare Necessities;Et menn'ske li'som du~Et menneske ligesom du~I Wan'na Be Like You"
+  },
+  {
+    "id": "stemmer-fire-klassikere",
+    "theme": "stemmer",
+    "group": "sange-disney-hits",
+    "question": "Nævn en sanger, krediteret med navn på samlepladen Danske Disney hits under Løvernes konge, Den lille havfrue, Pinocchio eller Junglebogen.",
+    "scope": "Personerne nævnt på Walt Disney Records' cd-indholdsliste under disse fire film. Sangere krediteret som 'kor' uden navn tæller ikke.",
+    "sourceUrls": [
+      "https://bibliotek.dk/materiale/danske-disney-hits/work-of:870970-basis:25766105"
+    ],
+    "answers": "Lise Dandanell;Lebo M~Lebo M.;Andreas Hviis~Andreas Hviid;Amalie Alstrup;Peter Zhelder;Henrik Kofoed;Lars Thiesgaard;Peter Jorde;Thomas Eje;Sissel Kyrkjebø~Sissel Kyrkjebo;Alexander Glæsel~Alexander Glaesel;Ove Sprogøe~Ove Sprogoe;Bjørn Tidmand~Bjoern Tidmand;Gert Bastian;Carl Ottosen;Svend Asmussen"
+  },
+  {
+    "id": "film-musik-menken-newman",
+    "theme": "filmmusik",
+    "group": "film-musik-menken-newman",
+    "question": "Nævn en film fra Disney Animation eller Pixar, som Alan Menken eller Randy Newman har skrevet musik til ifølge deres Disney Legends-profiler.",
+    "scope": "Krediterede animerede spillefilm fra Walt Disney Animation Studios eller Pixar, som D23 nævner som filmarbejde i de to profiler. Sceneversioner, videofilm, film fra andre studier og direkte hybridindspilninger tæller ikke.",
+    "sourceUrls": [
+      "https://d23.com/walt-disney-legend/alan-menken/",
+      "https://d23.com/walt-disney-legend/randy-newman/",
+      "https://www.disneyanimation.com/films/",
+      "https://www.pixar.com/feature-films/"
+    ],
+    "filmTitles": [
+      "Den lille havfrue",
+      "Skønheden og Udyret",
+      "Aladdin",
+      "Pocahontas",
+      "Klokkeren fra Notre Dame",
+      "Hercules",
+      "To på flugt",
+      "De frygtløse: The Muuhvie",
+      "Prinsessen og frøen",
+      "Toy Story",
+      "Græsrødderne",
+      "Toy Story 2",
+      "Monsters, Inc.",
+      "Biler",
+      "Toy Story 3",
+      "Monsters University"
+    ]
+  },
+  {
+    "id": "film-instruktor-pixar",
+    "theme": "instruktører",
+    "group": "film-instruktor-pixar",
+    "question": "Nævn en Pixar-spillefilm, som Pete Docter, Andrew Stanton eller Brad Bird har instrueret eller medinstrueret.",
+    "scope": "Pixars officielle spillefilmskatalog til og med 2023 og de officielle instruktørkrediteringer. Arbejde som producer, forfatter eller stemme tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/docter",
+      "https://www.pixar.com/stanton",
+      "https://d23.com/a-to-z/bugs-life-a-film/",
+      "https://www.pixar.com/the-incredibles",
+      "https://d23.com/a-to-z/incredibles-2-film/",
+      "https://d23.com/a-to-z/ratatouille-film/"
+    ],
+    "filmTitles": [
+      "Monsters, Inc.",
+      "Op",
+      "Inderst inde",
+      "Sjæl",
+      "Græsrødderne",
+      "Find Nemo",
+      "WALL-E",
+      "Find Dory",
+      "De utrolige",
+      "Ratatouille",
+      "De utrolige 2"
+    ]
+  }
+]
