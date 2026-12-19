@@ -8,12 +8,15 @@ const manifest=await read('manifest.json');
 const seen=new Set(),reviewed=new Set();
 let total=0,playable=0;
 for(const pack of manifest.packs){
+ const virtual=new Set(['pointless-animation','pointless-mixed']).has(pack.id);
+ const local=new Set();
  const bank=(await Promise.all((pack.files||[pack.file]).map(read))).flatMap(expandPointlessPack);
  let enabled=0;
  for(const raw of bank){
   const q=reviewedQuestion(raw);
-  assert(q.id&&!seen.has(q.id),pack.id+' duplicate ID: '+q.id);
-  seen.add(q.id);
+  assert(q.id&&!local.has(q.id),pack.id+' duplicate ID: '+q.id);
+  local.add(q.id);
+  if(!virtual){assert(!seen.has(q.id),q.id);seen.add(q.id);}
   if(q!==raw)reviewed.add(q.id);
   assert(typeof q.question==='string'&&q.question.trim(),q.id);
   if(Array.isArray(q.options)){
@@ -31,7 +34,7 @@ for(const pack of manifest.packs){
  assert.equal(bank.length,pack.count,pack.id);
  assert.equal(enabled,pack.defaultCount,pack.id);
  if(pack.reviewCount!=null)assert.equal(pack.reviewCount,bank.length-enabled,pack.id);
- total+=bank.length;playable+=enabled;
+ if(!virtual){total+=bank.length;playable+=enabled;}
  console.log(`${pack.id}: ${bank.length} checked structurally, ${enabled} playable`);
 }
 assert.equal(reviewed.size,Object.keys(QUESTION_REVIEW).length,'Some corrections failed to match an original card');

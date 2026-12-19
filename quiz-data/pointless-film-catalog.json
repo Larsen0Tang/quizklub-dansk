@@ -1,0 +1,913 @@
+[
+  {
+    "studio": "Disney Animation",
+    "year": 1937,
+    "title": "Snehvide og de syv små dværge",
+    "english": "Snow White and the Seven Dwarfs",
+    "source_title": "Snow White and the Seven Dwarfs",
+    "aliases": [
+      "Snow White and the Seven Dwarfs",
+      "Snehvide"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1940,
+    "title": "Pinocchio",
+    "english": "Pinocchio",
+    "source_title": "Pinocchio",
+    "aliases": [
+      "Pinokkio"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1940,
+    "title": "Fantasia",
+    "english": "Fantasia",
+    "source_title": "Fantasia",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1941,
+    "title": "Dumbo",
+    "english": "Dumbo",
+    "source_title": "Dumbo",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1942,
+    "title": "Bambi",
+    "english": "Bambi",
+    "source_title": "Bambi",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1943,
+    "title": "Saludos Amigos",
+    "english": "Saludos Amigos",
+    "source_title": "Saludos Amigos",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1945,
+    "title": "De tre caballeros",
+    "english": "The Three Caballeros",
+    "source_title": "The Three Caballeros",
+    "aliases": [
+      "The Three Caballeros",
+      "Tre caballeros"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1946,
+    "title": "Make Mine Music",
+    "english": "Make Mine Music",
+    "source_title": "Make Mine Music",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1947,
+    "title": "Fun and Fancy Free",
+    "english": "Fun and Fancy Free",
+    "source_title": "Fun and Fancy Free",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1948,
+    "title": "Melody Time",
+    "english": "Melody Time",
+    "source_title": "Melody Time",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1949,
+    "title": "Det suser i sivene og Søvnige Ådal",
+    "english": "The Adventures of Ichabod and Mr. Toad",
+    "source_title": "The Adventures of Ichabod and Mr. Toad",
+    "aliases": [
+      "The Adventures of Ichabod and Mr. Toad",
+      "Ichabod and Mr Toad"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1950,
+    "title": "Askepot",
+    "english": "Cinderella",
+    "source_title": "Cinderella",
+    "aliases": [
+      "Cinderella"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1951,
+    "title": "Alice i Eventyrland",
+    "english": "Alice in Wonderland",
+    "source_title": "Alice in Wonderland",
+    "aliases": [
+      "Alice in Wonderland"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1953,
+    "title": "Peter Pan",
+    "english": "Peter Pan",
+    "source_title": "Peter Pan",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1955,
+    "title": "Lady og Vagabonden",
+    "english": "Lady and the Tramp",
+    "source_title": "Lady and the Tramp",
+    "aliases": [
+      "Lady and the Tramp"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1959,
+    "title": "Tornerose",
+    "english": "Sleeping Beauty",
+    "source_title": "Sleeping Beauty",
+    "aliases": [
+      "Sleeping Beauty",
+      "Torne Rose"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1961,
+    "title": "101 dalmatinere",
+    "english": "One Hundred and One Dalmatians",
+    "source_title": "One Hundred and One Dalmatians",
+    "aliases": [
+      "One Hundred and One Dalmatians",
+      "101 Dalmatians",
+      "Hundrede og en dalmatiner",
+      "101 dalmatiner",
+      "De 101 dalmatinere"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1963,
+    "title": "Sværdet i stenen",
+    "english": "The Sword in the Stone",
+    "source_title": "The Sword in the Stone",
+    "aliases": [
+      "The Sword in the Stone"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1967,
+    "title": "Junglebogen",
+    "english": "The Jungle Book",
+    "source_title": "The Jungle Book",
+    "aliases": [
+      "The Jungle Book"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1970,
+    "title": "Aristocats",
+    "english": "The Aristocats",
+    "source_title": "The Aristocats",
+    "aliases": [
+      "The Aristocats"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1973,
+    "title": "Robin Hood",
+    "english": "Robin Hood",
+    "source_title": "Robin Hood",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1977,
+    "title": "Peter Plys’ mange eventyr",
+    "english": "The Many Adventures of Winnie the Pooh",
+    "source_title": "The Many Adventures of Winnie the Pooh",
+    "aliases": [
+      "The Many Adventures of Winnie the Pooh"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1977,
+    "title": "Bernard og Bianca",
+    "english": "The Rescuers",
+    "source_title": "The Rescuers",
+    "aliases": [
+      "The Rescuers"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1981,
+    "title": "Mads og Mikkel",
+    "english": "The Fox and the Hound",
+    "source_title": "The Fox and the Hound",
+    "aliases": [
+      "The Fox and the Hound"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1985,
+    "title": "Taran og den magiske gryde",
+    "english": "The Black Cauldron",
+    "source_title": "The Black Cauldron",
+    "aliases": [
+      "The Black Cauldron"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1986,
+    "title": "Mesterdetektiven Basil Mus",
+    "english": "The Great Mouse Detective",
+    "source_title": "The Great Mouse Detective",
+    "aliases": [
+      "The Great Mouse Detective",
+      "Basil Mus",
+      "Basil the Great Mouse Detective"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1988,
+    "title": "Oliver & Co.",
+    "english": "Oliver & Company",
+    "source_title": "Oliver & Company",
+    "aliases": [
+      "Oliver & Company",
+      "Oliver and Company",
+      "Oliver og co"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1989,
+    "title": "Den lille havfrue",
+    "english": "The Little Mermaid",
+    "source_title": "The Little Mermaid",
+    "aliases": [
+      "The Little Mermaid"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1990,
+    "title": "Bernard og Bianca i Australien",
+    "english": "The Rescuers Down Under",
+    "source_title": "The Rescuers Down Under",
+    "aliases": [
+      "The Rescuers Down Under",
+      "Bernard og Bianca 2"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1991,
+    "title": "Skønheden og Udyret",
+    "english": "Beauty and the Beast",
+    "source_title": "Beauty and the Beast",
+    "aliases": [
+      "Beauty and the Beast"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1992,
+    "title": "Aladdin",
+    "english": "Aladdin",
+    "source_title": "Aladdin",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1994,
+    "title": "Løvernes konge",
+    "english": "The Lion King",
+    "source_title": "The Lion King",
+    "aliases": [
+      "The Lion King",
+      "Lion King",
+      "Løvernes Konge 1"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1995,
+    "title": "Pocahontas",
+    "english": "Pocahontas",
+    "source_title": "Pocahontas",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1996,
+    "title": "Klokkeren fra Notre Dame",
+    "english": "The Hunchback of Notre Dame",
+    "source_title": "The Hunchback of Notre Dame",
+    "aliases": [
+      "The Hunchback of Notre Dame"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1997,
+    "title": "Hercules",
+    "english": "Hercules",
+    "source_title": "Hercules",
+    "aliases": [
+      "Herkules"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1998,
+    "title": "Mulan",
+    "english": "Mulan",
+    "source_title": "Mulan",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 1999,
+    "title": "Tarzan",
+    "english": "Tarzan",
+    "source_title": "Tarzan",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2000,
+    "title": "Fantasia 2000",
+    "english": "Fantasia 2000",
+    "source_title": "Fantasia 2000",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2000,
+    "title": "Dinosaurerne",
+    "english": "Dinosaur",
+    "source_title": "Dinosaur",
+    "aliases": [
+      "Dinosaur",
+      "Dinosaurus"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2000,
+    "title": "Kejserens nye flip",
+    "english": "The Emperor's New Groove",
+    "source_title": "The Emperor's New Groove",
+    "aliases": [
+      "The Emperor's New Groove",
+      "The Emperor’s New Groove",
+      "Emperors New Groove"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2001,
+    "title": "Atlantis: Det forsvundne rige",
+    "english": "Atlantis: The Lost Empire",
+    "source_title": "Atlantis: The Lost Empire",
+    "aliases": [
+      "Atlantis: The Lost Empire",
+      "Atlantis The Lost Empire",
+      "Atlantis"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2002,
+    "title": "Lilo & Stitch",
+    "english": "Lilo & Stitch",
+    "source_title": "Lilo & Stitch",
+    "aliases": [
+      "Lilo og Stitch",
+      "Lilo and Stitch"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2002,
+    "title": "Skatteplaneten",
+    "english": "Treasure Planet",
+    "source_title": "Treasure Planet",
+    "aliases": [
+      "Treasure Planet"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2003,
+    "title": "Bjørnebrødre",
+    "english": "Brother Bear",
+    "source_title": "Brother Bear",
+    "aliases": [
+      "Brother Bear"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2004,
+    "title": "De frygtløse: The Muuhvie",
+    "english": "Home on the Range",
+    "source_title": "Home on the Range",
+    "aliases": [
+      "Home on the Range",
+      "De frygtløse"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2005,
+    "title": "Lille Kylling",
+    "english": "Chicken Little",
+    "source_title": "Chicken Little",
+    "aliases": [
+      "Chicken Little"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2007,
+    "title": "Min skøre familie Robinson",
+    "english": "Meet the Robinsons",
+    "source_title": "Meet the Robinsons",
+    "aliases": [
+      "Familien Robinson",
+      "Meet the Robinsons",
+      "Mød familien Robinson",
+      "Mød Robinson-familien"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2008,
+    "title": "Bolt",
+    "english": "Bolt",
+    "source_title": "Bolt",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2009,
+    "title": "Prinsessen og frøen",
+    "english": "The Princess and the Frog",
+    "source_title": "The Princess and the Frog",
+    "aliases": [
+      "The Princess and the Frog",
+      "Princess and the Frog"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2010,
+    "title": "To på flugt",
+    "english": "Tangled",
+    "source_title": "Tangled",
+    "aliases": [
+      "Tangled"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2011,
+    "title": "Peter Plys",
+    "english": "Winnie the Pooh",
+    "source_title": "Winnie the Pooh",
+    "aliases": [
+      "Winnie the Pooh"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2012,
+    "title": "Vilde Rolf",
+    "english": "Wreck-It Ralph",
+    "source_title": "Wreck-It Ralph",
+    "aliases": [
+      "Wreck-It Ralph",
+      "Wreck It Ralph"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2013,
+    "title": "Frost",
+    "english": "Frozen",
+    "source_title": "Frozen",
+    "aliases": [
+      "Frozen",
+      "Frost 1",
+      "Frozen 1"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2014,
+    "title": "Big Hero 6",
+    "english": "Big Hero 6",
+    "source_title": "Big Hero 6",
+    "aliases": [
+      "Big Hero Six"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2016,
+    "title": "Zootropolis",
+    "english": "Zootopia",
+    "source_title": "Zootopia",
+    "aliases": [
+      "Zootopia"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2016,
+    "title": "Vaiana",
+    "english": "Moana",
+    "source_title": "Moana",
+    "aliases": [
+      "Moana",
+      "Vaiana 1",
+      "Moana 1"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2018,
+    "title": "Vilde Rolf smadrer internettet",
+    "english": "Ralph Breaks the Internet",
+    "source_title": "Ralph Breaks the Internet",
+    "aliases": [
+      "Ralph Breaks the Internet",
+      "Vilde Rolf 2"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2019,
+    "title": "Frost 2",
+    "english": "Frozen 2",
+    "source_title": "Frozen 2",
+    "aliases": [
+      "Frozen 2",
+      "Frozen II",
+      "Frost II"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2021,
+    "title": "Raya og den sidste drage",
+    "english": "Raya and the Last Dragon",
+    "source_title": "Raya and the Last Dragon",
+    "aliases": [
+      "Raya and the Last Dragon"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2021,
+    "title": "Encanto",
+    "english": "Encanto",
+    "source_title": "Encanto",
+    "aliases": []
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2022,
+    "title": "En forunderlig verden",
+    "english": "Strange World",
+    "source_title": "Strange World",
+    "aliases": [
+      "Strange World"
+    ]
+  },
+  {
+    "studio": "Disney Animation",
+    "year": 2023,
+    "title": "Ønsket",
+    "english": "Wish",
+    "source_title": "Wish",
+    "aliases": [
+      "Wish",
+      "Ønske",
+      "Disneys Ønske"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 1995,
+    "title": "Toy Story",
+    "english": "Toy Story",
+    "source_title": "Toy Story",
+    "aliases": [
+      "Toy Story 1"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 1998,
+    "title": "Græsrødderne",
+    "english": "A Bug's Life",
+    "source_title": "A Bug's Life",
+    "aliases": [
+      "A Bug's Life",
+      "A Bug’s Life",
+      "A Bugs Life",
+      "Bugs Life"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 1999,
+    "title": "Toy Story 2",
+    "english": "Toy Story 2",
+    "source_title": "Toy Story 2",
+    "aliases": [
+      "Toy Story II"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2001,
+    "title": "Monsters, Inc.",
+    "english": "Monsters, Inc.",
+    "source_title": "Monster's Inc.",
+    "aliases": [
+      "Monsters Inc",
+      "Monster Inc",
+      "Monsters Incorporated"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2003,
+    "title": "Find Nemo",
+    "english": "Finding Nemo",
+    "source_title": "Finding Nemo",
+    "aliases": [
+      "Finding Nemo"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2004,
+    "title": "De utrolige",
+    "english": "The Incredibles",
+    "source_title": "The Incredibles",
+    "aliases": [
+      "The Incredibles",
+      "Incredibles",
+      "De utrolige 1"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2006,
+    "title": "Biler",
+    "english": "Cars",
+    "source_title": "Cars",
+    "aliases": [
+      "Cars",
+      "Biler 1",
+      "Cars 1"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2007,
+    "title": "Ratatouille",
+    "english": "Ratatouille",
+    "source_title": "Ratatouille",
+    "aliases": []
+  },
+  {
+    "studio": "Pixar",
+    "year": 2008,
+    "title": "WALL-E",
+    "english": "WALL-E",
+    "source_title": "WALL-E",
+    "aliases": [
+      "Wall E",
+      "Walle",
+      "Wall·E"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2009,
+    "title": "Op",
+    "english": "Up",
+    "source_title": "Up",
+    "aliases": [
+      "Up"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2010,
+    "title": "Toy Story 3",
+    "english": "Toy Story 3",
+    "source_title": "Toy Story 3",
+    "aliases": [
+      "Toy Story III"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2011,
+    "title": "Biler 2",
+    "english": "Cars 2",
+    "source_title": "Cars 2",
+    "aliases": [
+      "Cars 2",
+      "Cars II"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2012,
+    "title": "Modig",
+    "english": "Brave",
+    "source_title": "Brave",
+    "aliases": [
+      "Brave"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2013,
+    "title": "Monsters University",
+    "english": "Monsters University",
+    "source_title": "Monster's University",
+    "aliases": [
+      "Monster University",
+      "Monsters Universitet"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2015,
+    "title": "Inderst inde",
+    "english": "Inside Out",
+    "source_title": "Inside Out",
+    "aliases": [
+      "Inside Out",
+      "Inderst inde 1",
+      "Inside Out 1"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2015,
+    "title": "Den gode dinosaur",
+    "english": "The Good Dinosaur",
+    "source_title": "The Good Dinosaur",
+    "aliases": [
+      "The Good Dinosaur",
+      "Good Dinosaur"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2016,
+    "title": "Find Dory",
+    "english": "Finding Dory",
+    "source_title": "Finding Dory",
+    "aliases": [
+      "Finding Dory"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2017,
+    "title": "Biler 3",
+    "english": "Cars 3",
+    "source_title": "Cars 3",
+    "aliases": [
+      "Cars 3",
+      "Cars III"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2017,
+    "title": "Coco",
+    "english": "Coco",
+    "source_title": "Coco",
+    "aliases": []
+  },
+  {
+    "studio": "Pixar",
+    "year": 2018,
+    "title": "De utrolige 2",
+    "english": "Incredibles 2",
+    "source_title": "Incredibles 2",
+    "aliases": [
+      "Incredibles 2",
+      "The Incredibles 2",
+      "Incredibles II"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2019,
+    "title": "Toy Story 4",
+    "english": "Toy Story 4",
+    "source_title": "Toy Story 4",
+    "aliases": [
+      "Toy Story IV"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2020,
+    "title": "Fremad",
+    "english": "Onward",
+    "source_title": "Onward",
+    "aliases": [
+      "Onward"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2020,
+    "title": "Sjæl",
+    "english": "Soul",
+    "source_title": "Soul",
+    "aliases": [
+      "Soul"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2021,
+    "title": "Luca",
+    "english": "Luca",
+    "source_title": "Luca",
+    "aliases": []
+  },
+  {
+    "studio": "Pixar",
+    "year": 2022,
+    "title": "Rød",
+    "english": "Turning Red",
+    "source_title": "Turning Red",
+    "aliases": [
+      "Turning Red",
+      "Roed",
+      "Röd",
+      "Red"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2022,
+    "title": "Lightyear",
+    "english": "Lightyear",
+    "source_title": "Lightyear",
+    "aliases": [
+      "Buzz Lightyear"
+    ]
+  },
+  {
+    "studio": "Pixar",
+    "year": 2023,
+    "title": "Elementært",
+    "english": "Elemental",
+    "source_title": "Elemental",
+    "aliases": [
+      "Elemental",
+      "Elementaert"
+    ]
+  }
+]
