@@ -94,7 +94,7 @@
     "sourceUrls": [
       "https://bibliotek.dk/materiale/disney-s-skurke-synger/work-of:870970-basis:22926624"
     ],
-    "answers": "Cruella De Ville~Cruella de Vil;Stol på mig;Siameserkattesangen~Siameserkatte-sangen;Små ulykkelige pus;Gaston;Prins Ali;Et himmelsk skær / et helved’ af flammer~Et himmelsk skær~Et helved af flammer;Gør jer klar;Mit, mit, mit;Et sørøverliv"
+    "answers": "Cruella De Ville~Cruella de Vil;Stol på mig;Siameserkattesangen~Siameserkatte-sangen;Små ulykkelige pus~Sma ulik’lige pus;Gaston;Prins Ali;Et himmelsk skær / et helved’ af flammer~Et himmelsk skær~Et helved af flammer;Gør jer klar;Mit, mit, mit;Et sørøverliv"
   },
   {
     "id": "sange-prinsesser",
@@ -105,7 +105,7 @@
     "sourceUrls": [
       "https://bibliotek.dk/materiale/disney-s-prinsesser-synger/work-of:870970-basis:23093790"
     ],
-    "answers": "Spejlbilledet;Belle;Leve som dem;Der hvor floden bugter sig;Jeg er den samme som før;Gud, vær barmhjertig;Det er sikkert og vist;Alice i Drømmeland;Prinsens sang;Kærlighedsvalsen;Vi mødtes i en drøm;Hvor går jeg hen herfra?"
+    "answers": "Spejlbilledet;Belle;Leve som dem;Der hvor floden bugter sig;Jeg er den samme som før;Gud, vær barmhjertig~Gud, vær bamhjertig;Det er sikkert og vist;Alice i Drømmeland;Prinsens sang;Kærlighedsvalsen;Vi mødtes i en drøm;Hvor går jeg hen herfra?"
   },
   {
     "id": "figurer-nemo",

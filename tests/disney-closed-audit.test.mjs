@@ -102,3 +102,15 @@ test('Danish movie songs and characters are playable; soundtrack rules exclude o
  assert.equal(resolvePointlessAnswer(vaiana,'Vi snakker ikke om Bruno').answer?.text,'Vi taler ikke om Bruno');
  assert.equal(resolvePointlessAnswer(bank.find(q=>q.factKey==='figurer-woody-riley'),'Glæde').answer?.text,'Glæde');
 });
+
+test('Manual title checks use the Danish catalog names and preserve short spellings',()=>{
+ const pre=bank.find(q=>q.id==='disney-broad:pre2000');
+ const newer=bank.find(q=>q.id==='disney-broad:new2000');
+ assert.equal(resolvePointlessAnswer(pre,'Pocahontas 2: Rejsen til England').answer?.text,'Pocahontas 2: Rejsen til England');
+ assert.equal(resolvePointlessAnswer(pre,'Pocahontas II').answer?.text,'Pocahontas 2: Rejsen til England');
+ assert.equal(resolvePointlessAnswer(newer,'Peter Plys').answer?.text,'Peter Plys: Nye eventyr i Hundredemeterskoven');
+ assert.equal(resolvePointlessAnswer(newer,'Nye eventyr i Hundredemeterskoven').answer?.text,'Peter Plys: Nye eventyr i Hundredemeterskoven');
+ assert.equal(resolvePointlessAnswer(newer,'Lilo og Stitch 2').answer?.text,'Lilo & Stitch 2');
+ assert.match(pre.question,/Disney Animation eller Pixar.*D23/);
+ assert.notEqual(resolvePointlessAnswer(pre,'Jafars tilbagekomst').status,'matched');
+});

@@ -2720,14 +2720,15 @@
     "category": "DreamWorks",
     "theme": "filmserier",
     "subjectGroup": "Familier i to omgange",
-    "question": "Nævn en af de animerede spillefilm om Boss Baby, Croods, hesten Spirit eller Bad Guys-banden, der var udgivet senest i 2025.",
+    "question": "Nævn en animeret spillefilm fra Boss Baby-, Croods-, Spirit- eller Bad Guys-serien, som var udgivet senest i 2025.",
     "clueNote": "Korte tv-specials og tv-serier tæller ikke.",
     "scope": "Otte film; to spillefilm i hvert af fire navngivne universer.",
     "sourceUrl": "https://www.dreamworks.com/movies",
     "sourceUrls": [
       "https://www.dreamworks.com/movies",
       "https://www.dreamworks.com/the-boss-baby",
-      "https://www.dreamworks.com/spirit"
+      "https://www.dreamworks.com/spirit",
+      "https://www.nfbio.dk/film/bad-guys-2-de-er-super-barske"
     ],
     "studioLabel": "DREAMWORKS",
     "closedSet": true,
@@ -2813,9 +2814,11 @@
       },
       {
         "id": "dreamworks:family-duologies:8",
-        "text": "Bad Guys 2",
+        "text": "Bad Guys 2: De er super barske",
         "aliases": [
-          "The Bad Guys 2"
+          "The Bad Guys 2",
+          "Bad Guys 2",
+          "De er super barske 2"
         ],
         "score": 3,
         "estimated_score": 3,
