@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "language": "da",
   "total": 79242,
-  "defaultTotal": 75997,
+  "defaultTotal": 75899,
   "packs": [
     {
       "id": "general",
@@ -477,8 +477,8 @@
       "kind": "rarity",
       "file": "pointless-sand.json",
       "count": 9500,
-      "defaultCount": 9500,
-      "reviewCount": 0,
+      "defaultCount": 9402,
+      "reviewCount": 98,
       "categories": [
         {
           "name": "Danmark",
@@ -571,20 +571,22 @@
           "friendlyCount": 207
         }
       ],
-      "friendlyCount": 9500,
+      "friendlyCount": 9402,
       "files": [
         "pointless-sand.json"
       ],
       "notes": [
         "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
-        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
+        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.",
+        "98 ældre Disney-spørgsmål om titelstavning er sat på pause, fordi deres sprogregler ikke gav et entydigt facit."
       ],
       "difficulties": {
         "Let": 3000,
         "Normal": 5000,
         "Svær": 1000,
         "Ekspert": 500
-      }
+      },
+      "dataRevision": "pointless-spiltest-1"
     },
     {
       "id": "birthday",
@@ -623,7 +625,8 @@
           "name": "Pixar",
           "count": 2
         }
-      ]
+      ],
+      "dataRevision": "pointless-spiltest-1"
     },
     {
       "id": "pointless-mixed",
@@ -631,8 +634,8 @@
       "kind": "rarity",
       "file": "pointless-sand.json",
       "count": 9558,
-      "defaultCount": 9558,
-      "reviewCount": 0,
+      "defaultCount": 9460,
+      "reviewCount": 98,
       "categories": [
         {
           "name": "Danmark",
@@ -733,21 +736,23 @@
           "count": 2
         }
       ],
-      "friendlyCount": 9558,
+      "friendlyCount": 9460,
       "files": [
         "pointless-sand.json",
         "birthday-pointless.json"
       ],
       "notes": [
         "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
-        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
+        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.",
+        "98 ældre Disney-spørgsmål om titelstavning er sat på pause, fordi deres sprogregler ikke gav et entydigt facit."
       ],
       "difficulties": {
         "Let": 3000,
         "Normal": 5000,
         "Svær": 1000,
         "Ekspert": 500
-      }
+      },
+      "dataRevision": "pointless-spiltest-1"
     },
     {
       "id": "dreamworks-pointless",
@@ -765,7 +770,8 @@
           "count": 25
         }
       ],
-      "kind": "rarity"
+      "kind": "rarity",
+      "dataRevision": "pointless-spiltest-1"
     },
     {
       "id": "pointless-animation",
@@ -792,7 +798,8 @@
           "count": 25
         }
       ],
-      "kind": "rarity"
+      "kind": "rarity",
+      "dataRevision": "pointless-spiltest-1"
     }
   ]
 }
