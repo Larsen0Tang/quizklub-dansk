@@ -37,3 +37,21 @@ test('Official Danish titles and known alternate names share one answer',()=>{
  assert.equal(resolvePointlessAnswer(shrek,'Puss in Boots: The Last Wish').answer?.id,canonical.id);
  assert.notEqual(resolvePointlessAnswer(shrek,'Den bestøvlede kat').answer?.id,canonical.id);
 });
+
+test('Printed reprise and album-version titles count as the same song, not new answers',()=>{
+ const variants=[
+  ['shrek-songs',"I'm a Believer","I'm a Believer (Reprise)"],
+  ['trolls-world-tour-songs','Just Sing','Just Sing (Trolls World Tour)'],
+  ['trolls-band-songs','Better Place','Better Place (from Trolls Band Together)'],
+  ['trolls-band-songs','Better Place','Better Place (Family Harmony)'],
+  ['trolls-band-songs','Better Place','Better Place (Reunion)'],
+  ['egypt-album','I Will Get There','I Will Get There (A Cappella)'],
+ ];
+ for(const [id,title,variant] of variants){
+  const q=dreamworks.find(x=>x.id==='dreamworks:'+id);
+  const a=resolvePointlessAnswer(q,title).answer;
+  assert.equal(a?.text,title);
+  assert.equal(resolvePointlessAnswer(q,variant).answer?.id,a.id,variant);
+ }
+ assert.notEqual(resolvePointlessAnswer(dreamworks.find(q=>q.id==='dreamworks:shrek-songs'),"True Love's First Kiss").status,'matched');
+});
