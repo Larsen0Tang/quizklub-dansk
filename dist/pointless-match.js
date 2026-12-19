@@ -27,8 +27,8 @@ export function resolvePointlessAnswer(q,text){
  const exact=lookup(r.all,variants);if(exact.size)return decide(r,exact,'alias');
  if(/\b(ikke|eller|not|or)\b/i.test(normalizePointlessAnswer(text)))return {status:'unknown',candidates:[]};
  let best=Infinity;const close=new Map();
- for(const key of variants){const limit=(q.catalogUniverse==='film'||q.factKey)?Number(key.length>=5):spellingAllowance(key.length);if(!limit)continue;
-  for(const [term,entries] of r.all){if(Math.abs(term.length-key.length)>limit||term.length<3)continue;
+ for(const key of variants){const shortFilm=q.catalogUniverse==='film'&&key.length===4;const limit=(q.catalogUniverse==='film'||q.factKey)?Number(shortFilm||key.length>=5):spellingAllowance(key.length);if(!limit)continue;
+  for(const [term,entries] of r.all){if(Math.abs(term.length-key.length)>limit||term.length<3||(shortFilm&&term.length!==4))continue;
    // Numbers must agree: Toy Story 2 is not Toy Story 3.
    if((term.match(/\d+/g)||[]).join()!==(key.match(/\d+/g)||[]).join())continue;
    const d=distance(key,term,limit);if(d>limit||d>best)continue;if(d<best){best=d;close.clear();}for(const [id,a] of entries)close.set(id,a);

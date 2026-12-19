@@ -159,3 +159,9 @@ DEN VARME KARTOFFEL
 Standardlunten er 15 sekunder (valg: 10, 15, 20 eller 30). Hver rigtig aflevering giver fuld tid til den næste holder.
 Forkert svar trækker 3 sekunder uden nulstilling. Spillet bruger korte, lette hverdagsspørgsmål med egne kategorier.
 
+
+## Pointless: Disney/Pixar & DreamWorks
+
+Vælg **Disney og tegnefilm**, **DreamWorks** eller **Disney/Pixar + DreamWorks** i Pointless. Den fælles pakke skifter mellem studierne, når ingen kategori er valgt. De tre pakker bruger ét fælles tastatur eller en telefon på skift. Navne og titler vises på dansk, hvor der findes etablerede danske udgaver; engelske alternativer kan accepteres af facit. De lave point er redaktionelle skøn, ikke en spørgeundersøgelse.
+
+Nye film-, figur- og sangspørgsmål har afgrænsede svarlister og kilder i datafilerne. Se [bygning og kontrol af den danske facitbank](quiz-data/POINTLESS-AUDIT.md). DreamWorks-kildedata kan indlæses igen med `python3 quiz-data/register-dreamworks.py quiz-data/dreamworks-pointless.json`. Kør derefter `npm test`.

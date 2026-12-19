@@ -1,4 +1,5 @@
 from pathlib import Path
+from pointless_familiarity import rarity_score
 import collections,json,re,string
 h=Path(__file__).resolve().parent
 data=h.parent/'dist/data'
@@ -74,13 +75,9 @@ while len(expanded)<208 and any(buckets.values()):
   st,clue,records,extra=v.pop(0)
   idx+=1
   slug='disney-pool-'+str(idx)
-  # Fixed editorial familiarity estimates, independent of the order the films appear in a generated set.
-  familiar='Løvernes konge|Frost|Aladdin|Toy Story|Biler|Find Nemo|Snehvide og de syv små dværge|Askepot|Den lille havfrue|Mulan|Vaiana|Skønheden og Udyret|Junglebogen|Tornerose|Pinocchio|Rød|Encanto|Bambi|Dumbo|Op|Coco|Inside Out|Zootropolis|Peter Pan|Ratatouille|De utrolige|Lady og Vagabonden|WALL-E|Lilo & Stitch'.split('|')
-  rank={x:i for i,x in enumerate(familiar)}
-  records=sorted(records,key=lambda r:(rank.get(r['name'],100),abs(2005-r['y']),r['name']))
   ans=[]
   for j,r in enumerate(records):
-   est=round(90-85*j/(len(records)-1))
+   est=rarity_score(r['name'])
    ans.append(dict(id=slug+':'+str(j),text=r['name'],aliases=list(dict.fromkeys(r['aliases'])),score=est,estimated_score=est,zero_reviewed=True))
   if st=='both':lead='Nævn en spillefilm fra Disney eller Pixar'
   elif st=='disney':lead='Nævn en spillefilm fra Disney Animation'
@@ -105,7 +102,7 @@ assert len({frozenset(a['text'] for a in q['answers']) for q in allq})==len(allq
 print(collections.Counter(q['theme'] for q in allq))
 (data/'birthday-pointless.json').write_text(json.dumps(allq,ensure_ascii=False,separators=(',',':')))
 m=data/'manifest.json';o=json.loads(m.read_text());full=next(x for x in o['packs'] if x['id']=='birthday-pointless');o['total']+=len(allq)-full['count']
-cats=[dict(name=n,count=sum(q['category']==n for q in allq)) for n in ('Disney','Pixar')]
+cats=[dict(name='Disney',count=sum(q['category']=='Disney' for q in allq)),dict(name='Pixar',count=sum(q['category']=='Pixar' or (q['category']=='Disney' and q.get('studioLabel')=='KUN PIXAR') for q in allq))]
 full.update(count=len(allq),defaultCount=len(allq),friendlyCount=len(allq),categories=cats)
 mix=next(x for x in o['packs'] if x['id']=='pointless-mixed');orig=next(x for x in o['packs'] if x['id']=='pointless');mix.update(count=orig['count']+len(allq),categories=orig['categories']+cats);m.write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n')
 print(cats)

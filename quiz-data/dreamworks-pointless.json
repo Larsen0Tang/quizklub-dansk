@@ -1,0 +1,1917 @@
+[
+  {
+    "id": "dreamworks:shrek-songs",
+    "category": "DreamWorks",
+    "theme": "sange",
+    "subjectGroup": "Shrek: musik",
+    "question": "Nævn en sang på det originale soundtrackalbum til den første Shrek (2001).",
+    "clueNote": "Baggrundsmusik uden sang tæller ikke. Samme sang i forskellige versioner tæller én gang.",
+    "scope": "DreamWorks Records / Interscopes originale soundtrackudgave.",
+    "sourceUrl": "https://interscope.com/collections/soundtrack-vinyl/products/shrek-soundtrack-lp",
+    "sourceUrls": [
+      "https://interscope.com/collections/soundtrack-vinyl/products/shrek-soundtrack-lp"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 11,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:shrek-songs:1",
+        "text": "All Star",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:2",
+        "text": "I'm a Believer",
+        "aliases": [
+          "Im a Believer"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:3",
+        "text": "Hallelujah",
+        "aliases": [],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:4",
+        "text": "I'm on My Way",
+        "aliases": [
+          "Im on My Way"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:5",
+        "text": "Bad Reputation",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:6",
+        "text": "Stay Home",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:7",
+        "text": "You Belong to Me",
+        "aliases": [],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:8",
+        "text": "My Beloved Monster",
+        "aliases": [],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:9",
+        "text": "Best Years of Our Lives",
+        "aliases": [],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:10",
+        "text": "Like Wow!",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-songs:11",
+        "text": "It Is You (I Have Loved)",
+        "aliases": [
+          "It Is You",
+          "I Have Loved"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:shrek2-songs",
+    "category": "DreamWorks",
+    "theme": "sange",
+    "subjectGroup": "Shrek 2: musik",
+    "question": "Nævn en sang på det originale soundtrackalbum til Shrek 2.",
+    "clueNote": "Albumversion og filmversion af samme sang tæller som ét svar.",
+    "scope": "Interscopes soundtrackudgave, unikke sangtitler.",
+    "sourceUrl": "https://interscope.com/products/shrek-2-original-motion-picture-soundtrack-sky-blue-green-mix-1lp",
+    "sourceUrls": [
+      "https://interscope.com/products/shrek-2-original-motion-picture-soundtrack-sky-blue-green-mix-1lp"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 13,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:shrek2-songs:1",
+        "text": "Holding Out for a Hero",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:2",
+        "text": "Accidentally in Love",
+        "aliases": [],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:3",
+        "text": "Livin’ la Vida Loca",
+        "aliases": [
+          "Living la Vida Loca"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:4",
+        "text": "Funkytown",
+        "aliases": [
+          "Funky Town"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:5",
+        "text": "I Need Some Sleep",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:6",
+        "text": "Changes",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:7",
+        "text": "As Lovers Go",
+        "aliases": [
+          "As Lovers Go Remix"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:8",
+        "text": "I'm on My Way",
+        "aliases": [
+          "Im on My Way"
+        ],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:9",
+        "text": "Ever Fallen in Love",
+        "aliases": [],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:10",
+        "text": "Little Drop of Poison",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:11",
+        "text": "You're So True",
+        "aliases": [
+          "Youre So True"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:12",
+        "text": "People Ain’t No Good",
+        "aliases": [
+          "People Aint No Good"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek2-songs:13",
+        "text": "Fairy Godmother Song",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:trolls-songs",
+    "category": "DreamWorks",
+    "theme": "sange",
+    "subjectGroup": "Trolls: musik",
+    "question": "Nævn en sang fra det originale soundtrackalbum til Trolls (2016).",
+    "clueNote": "Repriser og filmversioner tæller som samme sang. En titel fra et medley er nok.",
+    "scope": "De unikke sangtitler og medleydele fra RCA’s soundtrack.",
+    "sourceUrl": "https://bibliotek.dk/materiale/trolls/work-of:870970-basis:52682010",
+    "sourceUrls": [
+      "https://bibliotek.dk/materiale/trolls/work-of:870970-basis:52682010",
+      "https://music.apple.com/us/album/trolls-original-motion-picture-soundtrack/1154238159"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 14,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:trolls-songs:1",
+        "text": "Can't Stop the Feeling!",
+        "aliases": [
+          "Cant Stop the Feeling"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:2",
+        "text": "True Colors",
+        "aliases": [],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:3",
+        "text": "September",
+        "aliases": [],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:4",
+        "text": "Get Back Up Again",
+        "aliases": [],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:5",
+        "text": "Hair Up",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:6",
+        "text": "Move Your Feet",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:7",
+        "text": "D.A.N.C.E.",
+        "aliases": [
+          "DANCE"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:8",
+        "text": "It's a Sunshine Day",
+        "aliases": [
+          "Its a Sunshine Day"
+        ],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:9",
+        "text": "The Sound of Silence",
+        "aliases": [
+          "Sound of Silence"
+        ],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:10",
+        "text": "Hello",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:11",
+        "text": "I'm Coming Out",
+        "aliases": [
+          "Im Coming Out"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:12",
+        "text": "Mo’ Money Mo’ Problems",
+        "aliases": [
+          "Mo Money Mo Problems"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:13",
+        "text": "They Don't Know",
+        "aliases": [
+          "They Dont Know"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-songs:14",
+        "text": "What U Workin’ With?",
+        "aliases": [
+          "What U Working With"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:trolls-world-tour-songs",
+    "category": "DreamWorks",
+    "theme": "sange",
+    "subjectGroup": "Trolls World Tour: musik",
+    "question": "Nævn et nummer på soundtrackalbummet til Trolls på verdensturné (Trolls World Tour).",
+    "clueNote": "Både sange og musiknumre på albummet tæller. Du kan svare med medleyets albumtitel. Versioner af samme titel tæller én gang.",
+    "scope": "RCA’s officielle udgave med 20 tracks, samlet til 18 titler.",
+    "sourceUrl": "https://www.sonymusic.ca/press_release/trolls-world-tour-original-motion-picture-soundtrack-out-now",
+    "sourceUrls": [
+      "https://www.sonymusic.ca/press_release/trolls-world-tour-original-motion-picture-soundtrack-out-now"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 18,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:trolls-world-tour-songs:1",
+        "text": "The Other Side",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:2",
+        "text": "Just Sing",
+        "aliases": [],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:3",
+        "text": "One More Time",
+        "aliases": [],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:4",
+        "text": "Crazy Train",
+        "aliases": [],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:5",
+        "text": "Barracuda",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:6",
+        "text": "Rock You Like a Hurricane",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:7",
+        "text": "Trolls Wanna Have Good Times",
+        "aliases": [],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:8",
+        "text": "Don't Slack",
+        "aliases": [
+          "Dont Slack"
+        ],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:9",
+        "text": "It's All Love",
+        "aliases": [
+          "Its All Love",
+          "It's All Love History of Funk"
+        ],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:10",
+        "text": "Atomic Dog World Tour Remix",
+        "aliases": [
+          "Atomic Dog"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:11",
+        "text": "Rainbows, Unicorns, Everything Nice",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:12",
+        "text": "Rock N Roll Rules",
+        "aliases": [
+          "Rock and Roll Rules"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:13",
+        "text": "Leaving Lonesome Flats",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:14",
+        "text": "Born to Die",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:15",
+        "text": "Trolls 2 Many Hits Mashup",
+        "aliases": [
+          "Too Many Hits"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:16",
+        "text": "Yodel Beat",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:17",
+        "text": "I Fall to Pieces",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-world-tour-songs:18",
+        "text": "Perfect for Me",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:trolls-band-songs",
+    "category": "DreamWorks",
+    "theme": "sange",
+    "subjectGroup": "Trolls sammen igen: musik",
+    "question": "Nævn et nummer på det almindelige soundtrackalbum til Trolls: Sammen igen.",
+    "clueNote": "Numrene på deluxeudgaven tæller ikke ekstra. Better Place-versioner tæller som én sang.",
+    "scope": "RCA’s almindelige udgave med 14 tracks, samlet til 12 titler.",
+    "sourceUrl": "https://cdn-p.smehost.net/sites/8e1f40b762984a27a20f577d99b7ac97/wp-content/uploads/2023/10/TROLLS-BAND-TOGETHER-ORIGINAL-MOTION-PICTURE-SOUNDTRACK-10.20.pdf#page=2",
+    "sourceUrls": [
+      "https://cdn-p.smehost.net/sites/8e1f40b762984a27a20f577d99b7ac97/wp-content/uploads/2023/10/TROLLS-BAND-TOGETHER-ORIGINAL-MOTION-PICTURE-SOUNDTRACK-10.20.pdf#page=2",
+      "https://music.apple.com/us/album/trolls-band-together-original-motion-picture-soundtrack/1709149482"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 12,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:trolls-band-songs:1",
+        "text": "Better Place",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:2",
+        "text": "It Takes Two",
+        "aliases": [],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:3",
+        "text": "9 to 5",
+        "aliases": [
+          "Nine to Five",
+          "9 til 5"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:4",
+        "text": "Let's Get Married",
+        "aliases": [
+          "Lets Get Married"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:5",
+        "text": "Watch Me Work",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:6",
+        "text": "Perfect",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:7",
+        "text": "Vacay Island",
+        "aliases": [],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:8",
+        "text": "BroZone’s Back",
+        "aliases": [
+          "BroZones Back"
+        ],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:9",
+        "text": "Lonely People",
+        "aliases": [],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:10",
+        "text": "Hustle Dimension",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:11",
+        "text": "Mount Rageous",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-band-songs:12",
+        "text": "Family",
+        "aliases": [],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:trolls-music-tribes",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "Trolls: stammer",
+    "question": "Nævn en af de seks musikgenrer, som troldestammerne i Trolls på verdensturné er knyttet til.",
+    "clueNote": "Svar med en musikgenre, ikke navnet på trolden eller landet.",
+    "scope": "De seks officielle stammegenrer i 2020-filmen.",
+    "sourceUrl": "https://www.dreamworks.com/movies/trolls-world-tour",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies/trolls-world-tour"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 6,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:trolls-music-tribes:1",
+        "text": "Pop",
+        "aliases": [
+          "Popmusik"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-music-tribes:2",
+        "text": "Rock",
+        "aliases": [
+          "Rockmusik"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-music-tribes:3",
+        "text": "Techno",
+        "aliases": [
+          "Tekno"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-music-tribes:4",
+        "text": "Country",
+        "aliases": [
+          "Countrymusik"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-music-tribes:5",
+        "text": "Funk",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-music-tribes:6",
+        "text": "Klassisk",
+        "aliases": [
+          "Klassisk musik",
+          "Classical"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:madagascar-animals",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "Madagascar: dyr",
+    "question": "Nævn en af de fire venner fra New York Zoo eller en af de fire pingviner i Madagascar-filmene.",
+    "clueNote": "Dyreart tæller ikke; brug figurens navn.",
+    "scope": "De fire venner i filmenes hovedgruppe og de fire navngivne pingviner.",
+    "sourceUrl": "https://www.dreamworks.com/movies/madagascar-escape-2-africa",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies/madagascar-escape-2-africa",
+      "https://www.dreamworks.com/movies/penguins-of-madagascar"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 8,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:madagascar-animals:1",
+        "text": "Alex",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:madagascar-animals:2",
+        "text": "Marty",
+        "aliases": [],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:madagascar-animals:3",
+        "text": "Gloria",
+        "aliases": [],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:madagascar-animals:4",
+        "text": "Melman",
+        "aliases": [],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:madagascar-animals:5",
+        "text": "Skipper",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:madagascar-animals:6",
+        "text": "Kowalski",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:madagascar-animals:7",
+        "text": "Rico",
+        "aliases": [],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:madagascar-animals:8",
+        "text": "Menig",
+        "aliases": [
+          "Private"
+        ],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:croods-families",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "Croods: familier",
+    "question": "Nævn et familiemedlem fra familien Croods eller familien Betterman i Croods: En ny tid.",
+    "clueNote": "Eeps kæreste Guy, kæledyr og andre gæster tæller ikke.",
+    "scope": "De seks Croods og de tre Bettermans.",
+    "sourceUrl": "https://www.dreamworks.com/movies/the-croods-2",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies/the-croods-2",
+      "https://www.dreamworks.com/shows/dawn-of-the-croods"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 9,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:croods-families:1",
+        "text": "Grug",
+        "aliases": [
+          "Grug Crood"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:croods-families:2",
+        "text": "Eep",
+        "aliases": [
+          "Eep Crood"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:croods-families:3",
+        "text": "Ugga",
+        "aliases": [
+          "Ugga Crood"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:croods-families:4",
+        "text": "Thunk",
+        "aliases": [
+          "Thunk Crood"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:croods-families:5",
+        "text": "Sandy",
+        "aliases": [
+          "Sandy Crood"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:croods-families:6",
+        "text": "Bedstemor",
+        "aliases": [
+          "Gran",
+          "Granny"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:croods-families:7",
+        "text": "Phil",
+        "aliases": [
+          "Phil Betterman"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:croods-families:8",
+        "text": "Hope",
+        "aliases": [
+          "Hope Betterman"
+        ],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:croods-families:9",
+        "text": "Dawn",
+        "aliases": [
+          "Dawn Betterman"
+        ],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:panda-masters",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "Kung Fu Panda: mestre",
+    "question": "Nævn pandaen, et medlem af De Frygtløse Fem eller en af de to mestre — den lille røde panda og den gamle skildpadde — fra den første Kung Fu Panda.",
+    "clueNote": "Navne fra både dansk og engelsk tale tæller.",
+    "scope": "De fem krigere, Po og deres to navngivne mestre.",
+    "sourceUrl": "https://www.dreamworks.com/kung-fu-panda",
+    "sourceUrls": [
+      "https://www.dreamworks.com/kung-fu-panda",
+      "https://www.dreamworks.com/movies/kung-fu-panda"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 8,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:panda-masters:1",
+        "text": "Po",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:panda-masters:2",
+        "text": "Shifu",
+        "aliases": [
+          "Mester Shifu"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:panda-masters:3",
+        "text": "Oogway",
+        "aliases": [
+          "Mester Oogway"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:panda-masters:4",
+        "text": "Tiger",
+        "aliases": [
+          "Tigress",
+          "Tigerinden"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:panda-masters:5",
+        "text": "Abe",
+        "aliases": [
+          "Monkey"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:panda-masters:6",
+        "text": "Trane",
+        "aliases": [
+          "Crane"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:panda-masters:7",
+        "text": "Knæler",
+        "aliases": [
+          "Mantis",
+          "Knæleren"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:panda-masters:8",
+        "text": "Hugorm",
+        "aliases": [
+          "Viper",
+          "Slange"
+        ],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:guardian-team",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "De eventyrlige vogtere",
+    "question": "Nævn en af de fem vogtere eller deres hovedmodstander i De eventyrlige vogtere (Rise of the Guardians).",
+    "clueNote": "Folkelige navne som Julemanden eller Tandfeen tæller.",
+    "scope": "De fem vogtere i filmen og skurken Pitch.",
+    "sourceUrl": "https://www.dreamworks.com/movies/rise-of-the-guardians",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies/rise-of-the-guardians"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 6,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:guardian-team:1",
+        "text": "Jack Frost",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:guardian-team:2",
+        "text": "Julemanden",
+        "aliases": [
+          "Nord",
+          "North",
+          "Santa Claus",
+          "Santa",
+          "Nicholas St North"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:guardian-team:3",
+        "text": "Påskeharen",
+        "aliases": [
+          "Bunnymund",
+          "Bunny",
+          "Easter Bunny"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:guardian-team:4",
+        "text": "Tandfeen",
+        "aliases": [
+          "Tooth",
+          "Tooth Fairy",
+          "Toothiana"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:guardian-team:5",
+        "text": "Ole Lukøje",
+        "aliases": [
+          "Sandman",
+          "Sandy"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:guardian-team:6",
+        "text": "Bussemanden",
+        "aliases": [
+          "Pitch",
+          "Pitch Black",
+          "Boogeyman",
+          "Bøhmanden"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:bad-guys-crew",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "Bad Guys: banden",
+    "question": "Nævn en af de fem dyr i Bad Guys-banden eller guvernøren i den første Bad Guys-film.",
+    "clueNote": "I banden tæller figurernes almindelige øgenavne som navn.",
+    "scope": "Filmens fem oprindelige bandemedlemmer samt guvernørens navn.",
+    "sourceUrl": "https://www.dreamworks.com/movies/the-bad-guys",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies/the-bad-guys"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 6,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:bad-guys-crew:1",
+        "text": "Hr. Ulv",
+        "aliases": [
+          "Ulv",
+          "Mr Wolf",
+          "Wolf"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:bad-guys-crew:2",
+        "text": "Hr. Slange",
+        "aliases": [
+          "Slange",
+          "Mr Snake",
+          "Snake"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:bad-guys-crew:3",
+        "text": "Hr. Haj",
+        "aliases": [
+          "Haj",
+          "Mr Shark",
+          "Shark"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:bad-guys-crew:4",
+        "text": "Hr. Piratfisk",
+        "aliases": [
+          "Piratfisk",
+          "Piranha",
+          "Mr Piranha"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:bad-guys-crew:5",
+        "text": "Frk. Tarantel",
+        "aliases": [
+          "Tarantel",
+          "Ms Tarantula",
+          "Tarantula",
+          "Webs"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:bad-guys-crew:6",
+        "text": "Diane Foxington",
+        "aliases": [
+          "Diane",
+          "Foxington",
+          "Crimson Paw"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:monster-team",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "Monsters vs. Aliens",
+    "question": "Nævn et af de fem monstre i holdet eller den fremmede hovedskurk i Monsters vs. Aliens.",
+    "clueNote": "Figurens navn eller dokumenterede alias tæller.",
+    "scope": "De fem monstre, som studiet fremhæver som holdet, samt Gallaxhar.",
+    "sourceUrl": "https://www.dreamworks.com/movies/monsters-vs-aliens",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies/monsters-vs-aliens"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 6,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:monster-team:1",
+        "text": "Susan Murphy",
+        "aliases": [
+          "Susan",
+          "Ginormica"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:monster-team:2",
+        "text": "B.O.B.",
+        "aliases": [
+          "BOB"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:monster-team:3",
+        "text": "Dr. Kakerlak",
+        "aliases": [
+          "Dr Cockroach",
+          "Doctor Cockroach",
+          "Kakerlak"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:monster-team:4",
+        "text": "Det manglende led",
+        "aliases": [
+          "The Missing Link",
+          "Missing Link",
+          "Link"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:monster-team:5",
+        "text": "Insectosaurus",
+        "aliases": [
+          "Insectosaurous"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:monster-team:6",
+        "text": "Gallaxhar",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:shrek-movies",
+    "category": "DreamWorks",
+    "theme": "filmserier",
+    "subjectGroup": "Shrek: film",
+    "question": "Nævn en animeret spillefilm i Shrek-universet udgivet senest i 2024. Filmene om Den bestøvlede kat tæller også.",
+    "clueNote": "Korte tv-specials og endnu ikke udgivne film tæller ikke.",
+    "scope": "Seks spillefilm i universet udgivet til og med 2024.",
+    "sourceUrl": "https://www.dreamworks.com/movies",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies",
+      "https://www.dreamworks.com/movies/puss-in-boots-the-last-wish"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 6,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:shrek-movies:1",
+        "text": "Shrek",
+        "aliases": [
+          "Shrek 1"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-movies:2",
+        "text": "Shrek 2",
+        "aliases": [],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-movies:3",
+        "text": "Shrek den tredje",
+        "aliases": [
+          "Shrek the Third",
+          "Shrek 3"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-movies:4",
+        "text": "Shrek den lykkelige",
+        "aliases": [
+          "Shrek Forever After",
+          "Shrek 4"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-movies:5",
+        "text": "Den bestøvlede kat",
+        "aliases": [
+          "Puss in Boots"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:shrek-movies:6",
+        "text": "Den bestøvlede kat: Et sidste ønske",
+        "aliases": [
+          "Puss in Boots The Last Wish",
+          "The Last Wish",
+          "Den bestøvlede kat 2"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:dragons-panda-films",
+    "category": "DreamWorks",
+    "theme": "filmserier",
+    "subjectGroup": "Drager og pandaer",
+    "question": "Nævn en animeret spillefilm fra enten Sådan træner du din drage eller Kung Fu Panda, der udkom senest i 2024.",
+    "clueNote": "Tv-serier, korte specials og live action-versioner tæller ikke.",
+    "scope": "De tre animerede dragetrilogi-film og de fire Kung Fu Panda-film.",
+    "sourceUrl": "https://www.dreamworks.com/movies",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies",
+      "https://www.dreamworks.com/how-to-train-your-dragon",
+      "https://www.dreamworks.com/kung-fu-panda"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 7,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:dragons-panda-films:1",
+        "text": "Sådan træner du din drage",
+        "aliases": [
+          "How to Train Your Dragon",
+          "Dragetræneren"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-panda-films:2",
+        "text": "Sådan træner du din drage 2",
+        "aliases": [
+          "How to Train Your Dragon 2",
+          "Dragetræneren 2"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-panda-films:3",
+        "text": "Sådan træner du din drage 3",
+        "aliases": [
+          "How to Train Your Dragon The Hidden World",
+          "The Hidden World",
+          "Dragetræneren 3"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-panda-films:4",
+        "text": "Kung Fu Panda",
+        "aliases": [
+          "Kung Fu Panda 1"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-panda-films:5",
+        "text": "Kung Fu Panda 2",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-panda-films:6",
+        "text": "Kung Fu Panda 3",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:dragons-panda-films:7",
+        "text": "Kung Fu Panda 4",
+        "aliases": [],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:trolls-madagascar-films",
+    "category": "DreamWorks",
+    "theme": "filmserier",
+    "subjectGroup": "Trolde og zoo-dyr",
+    "question": "Nævn en spillefilm fra Trolls- eller Madagascar-universet, udgivet senest i 2024. Pingvinernes egen spillefilm tæller også.",
+    "clueNote": "Tv-serier og korte specialer tæller ikke.",
+    "scope": "De tre Trolls-film og de fire Madagascar-film i studiets katalog.",
+    "sourceUrl": "https://www.dreamworks.com/movies",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies",
+      "https://www.dreamworks.com/movies/penguins-of-madagascar"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 7,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:trolls-madagascar-films:1",
+        "text": "Madagascar",
+        "aliases": [
+          "Madagaskar",
+          "Madagascar 1"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-madagascar-films:2",
+        "text": "Madagascar 2",
+        "aliases": [
+          "Madagaskar 2",
+          "Madagascar Escape 2 Africa"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-madagascar-films:3",
+        "text": "Madagascar 3",
+        "aliases": [
+          "Madagaskar 3",
+          "Madagascar 3 Europes Most Wanted"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-madagascar-films:4",
+        "text": "Pingvinerne fra Madagascar",
+        "aliases": [
+          "Pingvinerne fra Madagaskar",
+          "Penguins of Madagascar"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-madagascar-films:5",
+        "text": "Trolls",
+        "aliases": [
+          "Trolde",
+          "Trolls 1"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-madagascar-films:6",
+        "text": "Trolls på verdensturné",
+        "aliases": [
+          "Trolls World Tour",
+          "Trolls 2"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:trolls-madagascar-films:7",
+        "text": "Trolls: Sammen igen",
+        "aliases": [
+          "Trolls Band Together",
+          "Trolls 3"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:early-dreamworks",
+    "category": "DreamWorks",
+    "theme": "filmår",
+    "subjectGroup": "Tidlig DreamWorks",
+    "question": "Nævn en spillefilm fra DreamWorks Animations officielle katalog, der havde premiere fra 1998 til og med 2003.",
+    "clueNote": "Også katalogets samproduktioner tæller. Titler fra andre studier uden for kataloget tæller ikke.",
+    "scope": "Syv film i DreamWorks Animations katalog fra oktober 1998 til og med 2003.",
+    "sourceUrl": "https://www.dreamworks.com/movies",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 7,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:early-dreamworks:1",
+        "text": "Antz",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:early-dreamworks:2",
+        "text": "Prinsen af Egypten",
+        "aliases": [
+          "The Prince of Egypt"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:early-dreamworks:3",
+        "text": "Vejen til El Dorado",
+        "aliases": [
+          "The Road to El Dorado",
+          "El Dorado"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:early-dreamworks:4",
+        "text": "Flugten fra hønsegården",
+        "aliases": [
+          "Chicken Run"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:early-dreamworks:5",
+        "text": "Shrek",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:early-dreamworks:6",
+        "text": "Spirit: Hingsten fra Cimarron",
+        "aliases": [
+          "Spirit Stallion of the Cimarron",
+          "Spirit"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:early-dreamworks:7",
+        "text": "Sinbad: Legenden om de syv have",
+        "aliases": [
+          "Sinbad Legend of the Seven Seas",
+          "Sinbad"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:oscars-nom",
+    "category": "DreamWorks",
+    "theme": "filmpriser",
+    "subjectGroup": "DreamWorks: Oscar",
+    "question": "Nævn en spillefilm fra DreamWorks Animations katalog, der var nomineret til en Oscar for bedste animerede spillefilm senest ved prisuddelingen i 2023.",
+    "clueNote": "Vinderne tæller også. Sangkategorien og andre Oscar-kategorier tæller ikke.",
+    "scope": "Academy-kategorien Animated Feature Film ved uddelinger fra 2002 til og med 2023, matchet mod studiets filmkatalog. Wallace & Gromit er en samproduktion.",
+    "sourceUrl": "https://awardsdatabase.oscars.org/",
+    "sourceUrls": [
+      "https://awardsdatabase.oscars.org/",
+      "https://www.dreamworks.com/movies"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 14,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "dreamworks:oscars-nom:1",
+        "text": "Shrek",
+        "aliases": [],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:2",
+        "text": "Spirit: Hingsten fra Cimarron",
+        "aliases": [
+          "Spirit Stallion of the Cimarron",
+          "Spirit"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:3",
+        "text": "Shrek 2",
+        "aliases": [],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:4",
+        "text": "Stor ståhaj",
+        "aliases": [
+          "Shark Tale"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:5",
+        "text": "Wallace & Gromit: Varulvkaninens forbandelse",
+        "aliases": [
+          "Wallace and Gromit The Curse of the Were Rabbit",
+          "The Curse of the Were Rabbit"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:6",
+        "text": "Kung Fu Panda",
+        "aliases": [],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:7",
+        "text": "Sådan træner du din drage",
+        "aliases": [
+          "How to Train Your Dragon",
+          "Dragetræneren"
+        ],
+        "score": 5,
+        "estimated_score": 5,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:8",
+        "text": "Kung Fu Panda 2",
+        "aliases": [],
+        "score": 3,
+        "estimated_score": 3,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:9",
+        "text": "Den bestøvlede kat",
+        "aliases": [
+          "Puss in Boots"
+        ],
+        "score": 1,
+        "estimated_score": 1,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:10",
+        "text": "Croods",
+        "aliases": [
+          "The Croods"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:11",
+        "text": "Sådan træner du din drage 2",
+        "aliases": [
+          "How to Train Your Dragon 2",
+          "Dragetræneren 2"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:12",
+        "text": "Boss Baby",
+        "aliases": [
+          "The Boss Baby"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:13",
+        "text": "Sådan træner du din drage 3",
+        "aliases": [
+          "How to Train Your Dragon The Hidden World",
+          "Dragetræneren 3"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      },
+      {
+        "id": "dreamworks:oscars-nom:14",
+        "text": "Den bestøvlede kat: Et sidste ønske",
+        "aliases": [
+          "Puss in Boots The Last Wish",
+          "Den bestøvlede kat 2"
+        ],
+        "score": 0,
+        "estimated_score": 0,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  }
+]

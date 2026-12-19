@@ -1,4 +1,5 @@
 from pathlib import Path
+from pointless_familiarity import rarity_score
 import json,re,collections
 h=Path(__file__).resolve().parent.parent;data=h/'dist/data'; source=h/'quiz-data'
 films=[(int(l.split('|')[0]),l.split('|')[1]) for l in (source/'studio-titles.txt').read_text().splitlines() if l]
@@ -17,7 +18,7 @@ def add(slug,theme,prompt,answers,scope,src=furl,level=None):
  items=[]
  for i,s in enumerate(answers):
   text,*aliases=s.split('~')
-  score=max(2,round(88-84*i/max(1,len(answers)-1)))
+  score=rarity_score(text)
   items.append(dict(id=slug+':'+str(i),text=text,aliases=aliases,score=score,estimated_score=score,zero_reviewed=True))
  out.append(dict(id='disney-broad:'+slug,theme=theme,category='Disney',question=prompt,scope=scope+' Danske og engelske navne eller titler tæller. Pointene for sjældenhed er skøn.',sourceUrl=src,closedSet=True,broad=True,answer_count=len(items),answer_set_complete=True,party_friendly=True,scoring_mode='simulation',answers=items,others=[]))
 scope='Spillefilm fra Walt Disney Animation Studios eller Pixar i de to officielle animationskataloger. Katalogernes udgivelsesår gælder. Også film med streamingpremiere og katalogets blandinger af animation og realfilm.'

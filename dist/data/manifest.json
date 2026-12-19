@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "language": "da",
-  "total": 70949,
+  "total": 70966,
   "defaultTotal": 67422,
   "packs": [
     {
@@ -621,7 +621,7 @@
         },
         {
           "name": "Pixar",
-          "count": 2
+          "count": 30
         }
       ]
     },
@@ -730,7 +730,7 @@
         },
         {
           "name": "Pixar",
-          "count": 2
+          "count": 30
         }
       ],
       "friendlyCount": 9500,
@@ -748,6 +748,51 @@
         "Svær": 1000,
         "Ekspert": 500
       }
+    },
+    {
+      "id": "dreamworks-pointless",
+      "title": "DreamWorks",
+      "files": [
+        "dreamworks-pointless.json"
+      ],
+      "count": 17,
+      "defaultCount": 17,
+      "friendlyCount": 17,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "DreamWorks",
+          "count": 17
+        }
+      ],
+      "kind": "rarity"
+    },
+    {
+      "id": "pointless-animation",
+      "title": "Disney/Pixar + DreamWorks",
+      "files": [
+        "birthday-pointless.json",
+        "dreamworks-pointless.json"
+      ],
+      "count": 249,
+      "defaultCount": 249,
+      "friendlyCount": 249,
+      "reviewCount": 0,
+      "categories": [
+        {
+          "name": "Disney",
+          "count": 230
+        },
+        {
+          "name": "Pixar",
+          "count": 30
+        },
+        {
+          "name": "DreamWorks",
+          "count": 17
+        }
+      ],
+      "kind": "rarity"
     }
   ]
 }

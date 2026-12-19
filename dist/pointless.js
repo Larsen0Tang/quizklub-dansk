@@ -15,8 +15,16 @@ function matched(q,a,text,extra={}){return {text:String(text).trim(),matchedId:a
 export function matchPointlessAnswer(q,text){const found=resolvePointlessAnswer(q,text);return found.status==='matched'?matched(q,found.answer,text,{matchMethod:found.matchMethod}):incorrect(text,found.status,found);}
 // Difficulty: '' or missing = the standard mix of Let and Normal; 'alle' = everything; otherwise one level id.
 export function pointlessLevels(level){return !level?['let','normal']:level==='alle'?null:[level];}
-export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='friendly',pointlessLevel=''}={},rng=Math.random){
+export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='friendly',pointlessLevel='',pack,category,pointlessHistory=[]}={},rng=Math.random){
  const count=Number(pointlessRounds??rounds);if(!Number.isInteger(count)||count<1||count>12)throw Error('Vælg 1–12 runder.');
+ if(pack==='pointless-animation'&&!category&&count>=2){
+  const firstDreamWorks=rng()<0.5;
+  const half=Math.floor(count/2),dreamCount=half+(firstDreamWorks?count%2:0);
+  const dw=pointlessDeck(bank.filter(q=>q.category==='DreamWorks'),{pointlessRounds:dreamCount,pointlessLevel,pointlessPool,pointlessHistory},rng);
+  const disney=pointlessDeck(bank.filter(q=>q.category!=='DreamWorks'),{pointlessRounds:count-dreamCount,pointlessLevel,pointlessPool,pointlessHistory},rng);
+  const a=firstDreamWorks?dw:disney,b=firstDreamWorks?disney:dw;
+  return a.flatMap((q,i)=>b[i]?[q,b[i]]:[q]);
+ }
  const levels=pointlessLevels(pointlessLevel);
  const pool=bank.filter(q=>q.answer_set_complete===true&&(!levels||!q.difficulty||levels.includes(q.difficulty)));for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
  const seen=new Set(),groups=new Map();
@@ -31,8 +39,10 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
   const story=q=>['figurer','sange','filmpriser','filmserier'].includes(q.theme);
   const title=q=>/bogstav|titel|titlen|ord og år/.test(q.theme);
   const subject=q=>q.subjectGroup||q.theme;
+  const lastSeen=new Map(pointlessHistory.map((id,i)=>[id,i]));
+  const recency=q=>lastSeen.get(q.id)??-1;
   function choose(test){
-   const ranked=pool.filter(test).sort((a,b)=>countTheme(a)-countTheme(b));
+   const ranked=pool.filter(test).sort((a,b)=>countTheme(a)-countTheme(b)||recency(a)-recency(b));
    const pick=ranked.find(q=>deck.every(p=>overlap(q,p)<0.70))||ranked[0];
    if(!pick)return false;deck.push(pick);pool.splice(pool.indexOf(pick),1);return true;
   }
@@ -47,6 +57,7 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
   while(deck.length<count&&choose(q=>title(q)&&deck.filter(title).length<atMostTitles&&unseenGroup(q))) {}
   while(deck.length<count&&choose(q=>story(q)&&unseenGroup(q))) {}
   while(deck.length<count&&choose(q=>!title(q)&&unseenGroup(q))) {}
+  while(deck.length<count&&choose(q=>!title(q))) {}
   while(deck.length<count&&choose(q=>unseenGroup(q))) {}
   while(deck.length<count&&choose(()=>true)) {}
   for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
