@@ -27,7 +27,7 @@
     "id": "figurer-woody-riley",
     "theme": "figurer",
     "group": "figurer-pixar",
-    "question": "Nævn en figur med sin egen profil i Pixars persongalleri for den første Toy Story eller den første Inderst inde.",
+    "question": "Nævn en figur med sin egen profil hos Pixar for den første Toy Story eller den første Inderst inde.",
     "scope": "Figurer med egen, individuel profil i Pixars persongallerier. Grupperne af legetøj hos Sid samt Rileys forældre, der har en fælles profil, tæller ikke.",
     "sourceUrls": [
       "https://www.pixar.com/toy-story",
@@ -111,7 +111,7 @@
     "id": "figurer-nemo",
     "theme": "figurer",
     "group": "figurer-nemo",
-    "question": "Nævn en figur, Pixar navngiver i akvariebanden, hajtrioen eller blandt havskildpadderne i Find Nemo. Nemo tæller ikke.",
+    "question": "Nævn en af de figurer, Pixar navngiver i akvariebanden, hajtrioen eller blandt havskildpadderne. Nemo selv tæller ikke.",
     "scope": "De 12 figurer, Pixar navngiver i de tre grupper på filmens officielle side. Nemo selv tæller ikke som del af den navngivne akvariebande.",
     "sourceUrls": [
       "https://www.pixar.com/finding-nemo"
@@ -264,5 +264,175 @@
       "Ratatouille",
       "De utrolige 2"
     ]
+  },
+  {
+    "id": "figurer-luca",
+    "theme": "figurer",
+    "group": "luca",
+    "question": "Nævn en navngiven figur med sin egen profil hos Pixar for Luca.",
+    "scope": "Kun navngivne enkeltfigurer med egen overskrift; fælles gruppeprofiler tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/luca"
+    ],
+    "answers": "Luca Paguro~Luca;Alberto Scorfano~Alberto;Giulia Marcovaldo~Giulia;Ercole Visconti~Ercole;Massimo Marcovaldo~Massimo;Daniela Paguro~Daniela;Lorenzo Paguro~Lorenzo;Bedstemor Paguro~Grandma Paguro~Bedstemor;Onkel Ugo~Uncle Ugo~Ugo;Machiavelli"
+  },
+  {
+    "id": "figurer-sjael",
+    "theme": "figurer",
+    "group": "sjael",
+    "question": "Nævn en navngiven figur med sin egen profil hos Pixar for Sjæl.",
+    "scope": "Også navngivne dyrefigurer. Fælles profiler for rådgiverne, nye sjæle og fortabte sjæle tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/soul"
+    ],
+    "answers": "Joe Gardner~Joe;22~Toogtyve;Dez;Dorothea Williams~Dorothea;Libba Gardner~Libba;Moonwind;Terry;Curley;Miho;Mr. Mittens~Mittens"
+  },
+  {
+    "id": "figurer-op",
+    "theme": "figurer",
+    "group": "op",
+    "question": "Nævn en navngiven figur med sin egen profil hos Pixar for Op.",
+    "scope": "Kun navngivne enkeltfigurer med egen overskrift; fælles gruppeprofiler tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/upfilm"
+    ],
+    "answers": "Carl Fredricksen~Carl;Russell;Dug;Kevin;Charles F. Muntz~Charles Muntz~Muntz;Ellie"
+  },
+  {
+    "id": "figurer-foelelser-inderst-inde-2",
+    "theme": "figurer",
+    "group": "inderst-inde",
+    "question": "Nævn en af følelserne, som har sin egen figurprofil på Pixars side for Inderst inde 2.",
+    "scope": "Kun følelser, ikke mennesker. Nostalgia er med i filmen, men står ikke som egen figurprofil på Pixars filmside.",
+    "sourceUrls": [
+      "https://www.pixar.com/inside-out-2",
+      "https://www.disney.dk/film/inderst-inde-2"
+    ],
+    "answers": "Glæde~Joy;Angst~Anxiety~Bekymring;Vrede~Anger~Raseri;Triste~Sadness~Tristhed;Frygt~Fear;Afsky~Disgust;Ennui~Kedsomhed;Misundelse~Envy;Flove~Embarrassment~Pinlighed~Flovhed"
+  },
+  {
+    "id": "figurer-find-dory",
+    "theme": "figurer",
+    "group": "find-nemo-dory",
+    "question": "Nævn en navngiven dyrefigur med egen eller delt figurprofil på Pixars side for Find Dory.",
+    "scope": "Også de navngivne figurer med fælles profiler: Nemo & Marlin og Fluke & Rudder.",
+    "sourceUrls": [
+      "https://www.pixar.com/finding-dory"
+    ],
+    "answers": "Dory;Nemo;Marlin;Hank;Bailey;Destiny;Becky;Fluke;Rudder"
+  },
+  {
+    "id": "figurer-toy-story-3",
+    "theme": "figurer",
+    "group": "toy-story",
+    "question": "Nævn en navngiven figur med sin egen profil hos Pixar for Toy Story 3.",
+    "scope": "Fælles profiler for Andys legetøj og ærterne i bælgen tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/toy-story-3"
+    ],
+    "answers": "Woody;Buzz Lightyear~Buzz;Lotso~Lots-o’ Huggin’ Bear;Ken;Buttercup;Dolly;Mr. Pricklepants;Big Baby;Chunk;Stretch;Sparks;Twitch;Bonnie"
+  },
+  {
+    "id": "figurer-monsters-university",
+    "theme": "figurer",
+    "group": "monsters",
+    "question": "Nævn en af de navngivne monstre med egen figurprofil hos Pixar for Monsters University. Terri og Terry tæller også.",
+    "scope": "Også Terri og Terry, som deler én profil. Broderskabs- og andre gruppeprofiler tæller ikke.",
+    "sourceUrls": [
+      "https://www.pixar.com/monsters-university"
+    ],
+    "answers": "Mike Wazowski~Mike;Sulley~James P. Sullivan~James Sullivan;Randy Boggs~Randy~Randall Boggs;Dekan Hardscrabble~Dean Hardscrabble~Hardscrabble;Scott Squibbles~Squishy~Scott “Squishy” Squibbles;Don Carlton~Don;Terri Perry~Terri;Terry Perry~Terry;Art"
+  },
+  {
+    "id": "figurer-disney-heste",
+    "theme": "figurer",
+    "group": "dyr",
+    "question": "Nævn en af de otte Disney- og Pixar-heste i D23’s officielle galleri for Hestens år.",
+    "scope": "Kun heste med deres egen overskrift i Disney-galleriet, inklusive Zootropolis 2.",
+    "sourceUrls": [
+      "https://d23.com/enchanting-disney-equines-to-celebrate-the-year-of-the-horse/"
+    ],
+    "answers": "Samson;Frou-Frou~Frou Frou;Philippe~Philip;Khan;Bullseye;Angus;Maximus;Brian Winddancer~Mayor Brian Winddancer~Mayor Winddancer~Borgmester Winddancer"
+  },
+  {
+    "id": "figurer-disney-insekter",
+    "theme": "figurer",
+    "group": "dyr",
+    "question": "Nævn en af de otte insektfigurer i Disney D23’s galleri “The Buzz on Bugs”.",
+    "scope": "Kun de otte med deres egen overskrift i Disney-galleriet. Tv- og spillefilm tæller begge.",
+    "sourceUrls": [
+      "https://d23.com/biggest-little-heroes-the-buzz-on-bugs/"
+    ],
+    "answers": "Ray;Cri-Kee~Cri Kee;Evinrude;Zipper;Anty;Dot;Fru Mariehøne~Mrs. Ladybug~Ladybug;Jesper Fårekylling~Jiminy Cricket~Jiminy"
+  },
+  {
+    "id": "figurer-syv-dvaerge",
+    "theme": "figurer",
+    "group": "snehvide",
+    "question": "Nævn en af de syv dværge i Disneys animerede Snehvide.",
+    "scope": "Kun de syv dværge fra den animerede film.",
+    "sourceUrls": [
+      "https://movies.disney.com/snow-white-and-the-seven-dwarfs",
+      "https://tv.apple.com/dk/movie/snehvide-og-de-syv-sma-dv%C3%A6rge/umc.cmc.5uuypkuso8d8hpir1y348k5n9?l=da"
+    ],
+    "answers": "Brille~Doc;Prosit~Sneezy;Gnavpot~Grumpy;Lystig~Happy;Flovmand~Bashful;Søvnig~Sleepy;Dumpe~Dopey"
+  },
+  {
+    "id": "figurer-lilo-stitch",
+    "theme": "figurer",
+    "group": "lilo-stitch",
+    "question": "Nævn en figur fra Disney D23’s stemmeliste for den animerede Lilo & Stitch, eller Stitch selv.",
+    "scope": "D23’s otte navngivne roller fra 2002-filmens stemmeliste samt Stitch. Senere film og realfilmsversionen tæller ikke.",
+    "sourceUrls": [
+      "https://d23.com/a-to-z/lilo-stitch-film/",
+      "https://d23.com/a-to-z/stitch/"
+    ],
+    "answers": "Lilo~Lilo Pelekai;Stitch~Eksperiment 626~Experiment 626~626;Nani~Nani Pelekai;Cobra Bubbles~Cobra;Jumba~Jumba Jookiba~Dr. Jumba;Pleakley~Pleakly~Agent Pleakley;David Kawena~David;Storministeren~Grand Councilwoman;Kaptajn Gantu~Gantu~Captain Gantu"
+  },
+  {
+    "id": "figurer-mulan",
+    "theme": "figurer",
+    "group": "mulan",
+    "question": "Nævn en af de otte figurer i Disney D23’s stemmeliste for den første animerede Mulan.",
+    "scope": "Kun rollerne på D23’s stemmeliste. Dublerede tale- og sangstemmer tæller som én figur.",
+    "sourceUrls": [
+      "https://d23.com/a-to-z/mulan-film/"
+    ],
+    "answers": "Mulan~Fa Mulan~Ping;Shang~Li Shang;Mushu;Shan-Yu~Shan Yu;Yao;Ling;Chien-Po~Chien Po;Bedstemor Fa~Grandmother Fa~Grandma Fa"
+  },
+  {
+    "id": "sange-disney-festsange",
+    "theme": "sange",
+    "group": "disney-fest",
+    "question": "Nævn en dansk sang fra Disneys samleplade Disney’s fest sange.",
+    "scope": "De ni dansk-sungne numre. Mambo del Flubber tæller ikke.",
+    "sourceUrls": [
+      "https://bibliotek.dk/materiale/disney-s-fest-sange/work-of:870970-basis:23095300"
+    ],
+    "answers": "Vær vor gæst~Be Our Guest;Der skal holdes fest i Agrabah~Der skal holdes fest i Agrabah, 1~There Is a Party Here in Agrabah~There Is a Party Here in Agrabah, Part 1;Så går vi ud i verden~Following the Leader;Hakuna Matata;En tosset sang~The Silly Song~The Dwarf’s Yodel Song;Slet slet ikke tillykke~The Unbirthday Song;Hvem vil ikke gerne være kat~Everybody Wants to Be a Cat;Et menn'ske li'som du~Et menneske ligesom du~I Wanna Be Like You~I Wan'na Be Like You (The Monkey Song);Hul i ho'det~Hul i hovedet~Topsy Turvy"
+  },
+  {
+    "id": "sange-loever-aladdin",
+    "theme": "sange",
+    "group": "lions-aladdin",
+    "question": "Nævn en dansk sang på soundtrackene til de animerede Aladdin og Løvernes konge.",
+    "scope": "Walt Disney Records’ danske Aladdin-album fra 1992 og Løvernes konge-specialudgaven fra 2011. Dansk-sungne sange, også Dagens rapport; instrumentalmusik, tale og engelske bonusversioner tæller ikke. Repriser tæller som samme sang.",
+    "sourceUrls": [
+      "https://music.apple.com/us/album/aladdin-originalt-dansk-soundtrack/1369302916",
+      "https://bibliotek.dk/materiale/loevernes-konge/work-of:870970-basis:20746300"
+    ],
+    "answers": "Arabiens nat~Arabian Nights;Et skridt foran~One Jump Ahead~Et skridt foran (Reprise)~One Jump Ahead (Reprise);En ven som mig~Friend Like Me;Prins Ali~Prince Ali~Prins Ali (Reprise)~Prince Ali (Reprise);Et helt nyt liv~A Whole New World;En verden af liv~Circle of Life;Jeg bli'r meget snart majestæt~Jeg blir meget snart majestæt~I Just Can't Wait to Be King;Gør jer klar~Be Prepared;Hakuna Matata;Føl hvordan dit liv bli'r fyldt~Can You Feel the Love Tonight;Dagens rapport~The Morning Report"
+  },
+  {
+    "id": "sange-vaiana-2",
+    "theme": "sange",
+    "group": "vaiana",
+    "question": "Nævn et nummer på det almindelige danske soundtrackalbum til Vaiana 2.",
+    "scope": "De 16 numre på Walt Disney Records’ almindelige album ender som 12 forskellige titler: repriser, rulletekster og alternative indspilninger tæller som samme sang. Ekstra musik på deluxeudgaven tæller ikke.",
+    "sourceUrls": [
+      "https://music.apple.com/us/album/vaiana-2-originalt-dansk-soundtrack/1781747132",
+      "https://music.apple.com/us/album/vaiana-2-original-motion-picture-soundtrack/1780887490"
+    ],
+    "answers": "Tulou Tagaloa~Tulou Tagaloa (Sei e Va'ai Mai);Mit hjem~We're Back~We're Back (Te Vaka Version);Tuputupu~Tuputupu (The Feast);Det fjerne sted~Det fjerne sted (feat. Pia Rosenbaum)~Det fjerne sted (reprise)~Beyond~Beyond (feat. Rachel House)~Beyond (Reprise)~Beyond (End Credit Version) [feat. Te Vaka];My Wish For You (Innocent Warrior)~My Wish For You~Innocent Warrior;Finding The Way~Finding The Way (Reprise);Bedre end her~What Could Be Better Than This?;Giv los~Get Lost;Kan jeg få et chee huuh~Can I Get A Chee Hoo?;Mana Vavau;Nuku O Kaiga;Vi kender vejen (Te Fenua te Malie)~Vi kender vejen~We Know The Way (Te Fenua te Malie)~We Know The Way"
   }
 ]

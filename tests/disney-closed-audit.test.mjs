@@ -48,7 +48,7 @@ function solve(prompt,film){
  throw new Error('Rule not audited: '+prompt);
 }
 test('Every published answer set equals the independent reading of its visible question and official lists',()=>{
- assert(bank.length>=200);
+ assert(bank.length>=50);
  assert(!bank.some(q=>['ord og år','årstal'].includes(q.theme)));
  for(const q of bank){
   assert.equal(q.closedSet,true);

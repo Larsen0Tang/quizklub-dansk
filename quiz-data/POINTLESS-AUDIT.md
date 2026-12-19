@@ -8,6 +8,10 @@ The independent audit derives the facit from the visible prompts over the catalo
 
 Numbered animated video features use the 15 qualifying releases on [Disney D23’s Video list](https://d23.com/a-to-z/video/); this does not represent every DisneyToon production, nor every unnumbered sequel. In the Disney-or-Pixar bank these are explicitly included; studio-only questions remain restricted. Song and character questions are independently bounded by their stated soundtrack or official character roster, with Danish display names where the localized release uses one. Run `python3 quiz-data/build-numbered-videos.py` before rebuilding the bank when the supplemental video list changes.
 
+## Spilleklar kuratering
+
+Vi udgiver et lille katalog-reservelager, ikke alle automatisk mulige dato-, bogstav- og titelkombinationer. De faste, verificerede figurer og sange udgør et flertal. Nye afgrænsninger følger Pixars navngivne figurprofiler, komplette D23-gallerier eller Walt Disney Records' officielle albumudgaver. Ved medley, reprise eller alternative indspilninger forklarer spørgsmålet eller ledetråden, hvad der regnes som ét svar. D23- og Pixar-siderne definerer facit; almindelige danske og engelske navne kvalificerer den samme figur.
+
 ## Svarvarianter og point
 
 Kortformen *Kvik på eventyr i London* følger [Disney+](https://www.disneyplus.com/da-fo/browse/entity-6d030186-6960-4cdf-8fe1-a4f04685fc7f). *Cinderella III* er kortformen af den [officielle engelske titel](https://www.disneyplus.com/en-dk/browse/entity-ff10f40d-f3c1-46eb-830d-4db03b336f30). Reprisen *Rensdyr er bedre end mennesker (forts.)* fremgår af [Walt Disney Records’ danske udgivelse](https://bibliotek.dk/materiale/frost-ii-originalt-dansk-soundtrack/work-of%3A870970-basis%3A47409322) og tæller som samme svar i Frost-spørgsmålet.

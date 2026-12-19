@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "language": "da",
-  "total": 79399,
-  "defaultTotal": 76154,
+  "total": 79242,
+  "defaultTotal": 75997,
   "packs": [
     {
       "id": "general",
@@ -610,18 +610,18 @@
       "title": "Disney & tegnefilm",
       "kind": "rarity",
       "file": "birthday-pointless.json",
-      "count": 217,
-      "defaultCount": 217,
-      "friendlyCount": 217,
+      "count": 58,
+      "defaultCount": 58,
+      "friendlyCount": 58,
       "reviewCount": 0,
       "categories": [
         {
           "name": "Disney",
-          "count": 215
+          "count": 56
         },
         {
           "name": "Pixar",
-          "count": 28
+          "count": 2
         }
       ]
     },
@@ -630,8 +630,8 @@
       "title": "Alle emner inkl. Disney",
       "kind": "rarity",
       "file": "pointless-sand.json",
-      "count": 9717,
-      "defaultCount": 9717,
+      "count": 9558,
+      "defaultCount": 9558,
       "reviewCount": 0,
       "categories": [
         {
@@ -726,14 +726,14 @@
         },
         {
           "name": "Disney",
-          "count": 215
+          "count": 56
         },
         {
           "name": "Pixar",
-          "count": 28
+          "count": 2
         }
       ],
-      "friendlyCount": 9717,
+      "friendlyCount": 9558,
       "files": [
         "pointless-sand.json",
         "birthday-pointless.json"
@@ -755,14 +755,14 @@
       "files": [
         "dreamworks-pointless.json"
       ],
-      "count": 23,
-      "defaultCount": 23,
-      "friendlyCount": 23,
+      "count": 25,
+      "defaultCount": 25,
+      "friendlyCount": 25,
       "reviewCount": 0,
       "categories": [
         {
           "name": "DreamWorks",
-          "count": 23
+          "count": 25
         }
       ],
       "kind": "rarity"
@@ -774,22 +774,22 @@
         "birthday-pointless.json",
         "dreamworks-pointless.json"
       ],
-      "count": 240,
-      "defaultCount": 240,
-      "friendlyCount": 240,
+      "count": 83,
+      "defaultCount": 83,
+      "friendlyCount": 83,
       "reviewCount": 0,
       "categories": [
         {
           "name": "Disney",
-          "count": 215
+          "count": 56
         },
         {
           "name": "Pixar",
-          "count": 28
+          "count": 2
         },
         {
           "name": "DreamWorks",
-          "count": 23
+          "count": 25
         }
       ],
       "kind": "rarity"
