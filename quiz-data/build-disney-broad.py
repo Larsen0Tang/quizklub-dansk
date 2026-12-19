@@ -64,7 +64,7 @@ for q in out:
   q['studioLabel']='DISNEY ANIMATION ELLER PIXAR'
  if slug in {'pre2000','new2000','golden','eighties90','renewal','after2010','two-periods','letters-A','letters-G','letters-Q'}:
   q['sourceUrls']=[furl,pixar_url,video_url]
-  q['question']=q['question'].replace('fra Disney Animation eller Pixar','fra Disney eller Pixar')
+  q['question']+=' Nummererede Disney-videofilm på D23’s liste tæller også.'
   q['studioLabel']='DISNEY · PIXAR · NUMMEREREDE DISNEY-VIDEOFILM'
   q['scope']+=' Nummererede animerede Disney-videofilm på Disneys D23-liste tæller også med.'
   q['includesNumberedVideos']=True

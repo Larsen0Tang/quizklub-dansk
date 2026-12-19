@@ -55,3 +55,11 @@ test('Printed reprise and album-version titles count as the same song, not new a
  }
  assert.notEqual(resolvePointlessAnswer(dreamworks.find(q=>q.id==='dreamworks:shrek-songs'),"True Love's First Kiss").status,'matched');
 });
+
+test('The Danish distributor title for Bad Guys 2 and its short form identify one film',()=>{
+ const q=dreamworks.find(x=>x.id==='dreamworks:family-duologies');
+ const a=resolvePointlessAnswer(q,'Bad Guys 2: De er super barske').answer;
+ assert.equal(a?.text,'Bad Guys 2: De er super barske');
+ assert.equal(resolvePointlessAnswer(q,'Bad Guys 2').answer?.id,a.id);
+ assert.notEqual(resolvePointlessAnswer(q,'Bad Guys').answer?.id,a.id);
+});

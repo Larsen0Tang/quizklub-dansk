@@ -79,11 +79,11 @@ while len(expanded)<208 and any(buckets.values()):
   for j,r in enumerate(records):
    est=rarity_score(r['name'])
    ans.append(dict(id=slug+':'+str(j),text=r['name'],aliases=list(dict.fromkeys(r['aliases'])),score=est,estimated_score=est,zero_reviewed=True))
-  if st=='both':lead='Nævn en spillefilm fra Disney eller Pixar'
+  if st=='both':lead='Nævn en spillefilm fra Disney Animation eller Pixar'
   elif st=='disney':lead='Nævn en spillefilm fra Disney Animation'
   else:lead='Nævn en spillefilm fra Pixar'
   punctuation=', ' if clue.startswith('hvis') else ' '
-  q=lead+punctuation+clue+'.'+(' Kun Disney Animation, ikke Pixar eller Disney-videofilm.' if st=='disney' else ' Kun Pixar, ikke Disney Animation.' if st=='pixar' else '')
+  q=lead+punctuation+clue+'.'+(' Kun Disney Animation, ikke Pixar eller Disney-videofilm.' if st=='disney' else ' Kun Pixar, ikke Disney Animation.' if st=='pixar' else ' Nummererede Disney-videofilm på D23’s liste tæller også.')
   note='Kun spillefilm i studiernes kataloger til og med 2023.'
   if extra==date_rules:note='Studiernes katalogår gælder. Kun film til og med 2023.'
   if title_rules in extra:
