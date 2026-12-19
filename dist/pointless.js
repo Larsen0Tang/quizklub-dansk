@@ -18,7 +18,7 @@ export function pointlessLevels(level){return !level?['let','normal']:level==='a
 export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='friendly',pointlessLevel='',pack,category,pointlessHistory=[]}={},rng=Math.random){
  const count=Number(pointlessRounds??rounds);if(!Number.isInteger(count)||count<1||count>12)throw Error('Vælg 1–12 runder.');
  const levels=pointlessLevels(pointlessLevel);
- const eligible=q=>q.answer_set_complete===true&&(!levels||!q.difficulty||levels.includes(q.difficulty));
+ const eligible=q=>!q.needsReview&&q.answer_set_complete===true&&(!levels||!q.difficulty||levels.includes(q.difficulty));
  if(pack==='pointless-animation'&&!category&&count>=2){
   const dreamBank=bank.filter(q=>q.category==='DreamWorks'),disneyBank=bank.filter(q=>q.category!=='DreamWorks');
   const dreamAvailable=dreamBank.filter(eligible).length,disneyAvailable=disneyBank.filter(eligible).length;
@@ -43,9 +43,9 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
   const sets=new Map(all.map(q=>[q.id,normalized(q)]));
   const overlap=(a,b)=>{const aSet=sets.get(a.id),bSet=sets.get(b.id),n=[...aSet].filter(x=>bSet.has(x)).length;return n/(aSet.size+bSet.size-n);};
   const pool=all.slice();const countTheme=q=>deck.filter(p=>p.theme===q.theme).length;
-  const story=q=>['figurer','sange','filmpriser','filmserier','stemmer','filmmusik','instruktører'].includes(q.theme);
-  const title=q=>/bogstav|titel|titlen|ord og år/.test(q.theme);
-  const subject=q=>q.subjectGroup||q.theme;
+  const story=q=>['figurer','sange','handling','steder','filmpriser','filmserier','stemmer','filmmusik','instruktører'].includes(q.theme);
+  const formula=q=>/bogstav|titel|årtier|årstal|udgivelsesår|filmår|klassikere|nyere film/.test(q.theme);
+  const subject=q=>q.subjectGroup||q.factKey||q.id;
   const lastSeen=new Map(pointlessHistory.map((id,i)=>[id,i]));
   const recency=q=>lastSeen.get(q.id)??-1;
   function choose(test){
@@ -54,22 +54,32 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
    if(!pick)return false;deck.push(pick);pool.splice(pool.indexOf(pick),1);return true;
   }
   const unseenGroup=q=>!deck.some(p=>subject(p)===subject(q));
-  // One music and one character round when both exist, then other film knowledge.
+  // A normal animation game is about the films, not spelling or calendar arithmetic.
   const keyThemes=rng()<0.5?['sange','figurer']:['figurer','sange'];
   for(const kind of keyThemes)if(deck.length<count){if(!choose(q=>q.theme===kind&&!q.id.endsWith('sange-skurke')&&!q.id.endsWith('sange-prinsesser')))choose(q=>q.theme===kind);}
-  const factTarget=Math.min(count,Math.max(3,Math.floor(count*0.68)));
-  while(deck.length<factTarget&&choose(q=>story(q)&&unseenGroup(q))) {}
-  const atMostTitles=count>=10?2:1, atMostYears=count>=10?3:2;
-  while(deck.length<count&&choose(q=>!story(q)&&!title(q)&&deck.filter(p=>!story(p)&&!title(p)).length<atMostYears&&unseenGroup(q))) {}
-  while(deck.length<count&&choose(q=>title(q)&&deck.filter(title).length<atMostTitles&&unseenGroup(q))) {}
   while(deck.length<count&&choose(q=>story(q)&&unseenGroup(q))) {}
-  while(deck.length<count&&choose(q=>!title(q)&&unseenGroup(q))) {}
-  while(deck.length<count&&choose(q=>!title(q))) {}
-  while(deck.length<count&&choose(q=>unseenGroup(q))) {}
+  while(deck.length<count&&choose(q=>story(q))) {}
+  while(deck.length<count&&choose(q=>!formula(q)&&unseenGroup(q))) {}
+  while(deck.length<count&&choose(q=>!formula(q))) {}
+  while(deck.length<count&&choose(q=>formula(q)&&unseenGroup(q))) {}
   while(deck.length<count&&choose(()=>true)) {}
   for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
  }else{
-  while(deck.length<count&&groups.size){for(const [id,items] of groups){deck.push(items.shift());if(!items.length)groups.delete(id);if(deck.length===count)break;}}
+  // The standard bank has many more generated spelling clues than fact cards.
+  // Don't sample by raw card count: balance subjects and take fact cards first.
+  const formula=q=>q.name_based===true||/bogstav|titel|årtier|årstal|udgivelsesår|filmår|klassikere|nyere film/.test(q.theme||'');
+  const seenCategories=new Map(),seenLevels=new Map();
+  const candidates=[...groups].flatMap(([group,items])=>items.map(q=>({group,q})));
+  while(deck.length<count&&candidates.length){
+   candidates.sort((a,b)=>Number(formula(a.q))-Number(formula(b.q)) ||
+    (seenCategories.get(a.group)||0)-(seenCategories.get(b.group)||0) ||
+    (seenLevels.get(a.q.difficulty)||0)-(seenLevels.get(b.q.difficulty)||0));
+   const {group,q}=candidates.shift();
+   deck.push(q);
+   seenCategories.set(group,(seenCategories.get(group)||0)+1);
+   seenLevels.set(q.difficulty,(seenLevels.get(q.difficulty)||0)+1);
+  }
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
  }
  if(deck.length<count)throw Error('Der er ikke nok Pointless-spørgsmål med de valgte emner. Vælg færre runder, en anden sværhedsgrad eller flere emner.');return deck;
 }
