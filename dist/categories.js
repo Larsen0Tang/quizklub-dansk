@@ -4,6 +4,7 @@ export const CATEGORY_GROUPS=[
  {id:'sport',name:'Sport',icon:'★',detail:'Fodbold, Formel 1 og andre sportsgrene'},
  {id:'geography',name:'Geografi & flag',icon:'◎',detail:'Lande, byer, flag og verdensarv'},
  {id:'disney',name:'Disney & Pixar',icon:'✦',detail:'Figurer, film, sange, parker og tv'},
+ {id:'dreamworks',name:'DreamWorks',icon:'◈',detail:'Shrek, Kung Fu Panda og Sådan træner du din drage'},
  {id:'popculture',name:'Popkultur',icon:'▣',detail:'Samlet valg: film, tv, musik, gaming og Disney'},
  {id:'film',name:'Film & tv',icon:'▤',detail:'Film, serier, skuespillere og Oscar'},
  {id:'music',name:'Musik & optræden',icon:'♫',detail:'Sange, musikere, instrumenter og scene'},
@@ -38,8 +39,9 @@ export function questionCategories(q){
  add('sport',/\bsport|fodbold|formel 1/.test(cat)||/\b(fodbold|football|soccer|olympiske|olympic|basketball|handball|handbold|tennis|cricket|premier league|super bowl|fifa|formula one|formel 1)\b/.test(text));
  add('geography',q.source_module==='geography'||/geografi|geography|^verden$|byomrader|kommuner|regioner|verdensarv|^flag$|landegrænser|lande og|byer i|hovedstæder|^danmark$/.test(cat)||/\b(fødested|fødeland|hovedstad|verdensdel|kontinent)\b|hvilke?[nt]? (land|lande|by|byer)\b/.test(text)||Object.keys(q.predicate||{}).some(k=>/country|countries|continent|nationality/.test(k)));
  add('disney',q.source==='disney'||/disney|pixar|muppets|andeby/.test(cat)||/\b(disney|pixar|mickey|minnie|donald duck|anders and|andeby|muppets|toy story|løvernes konge|lion king|aladdin|pocahontas|elsa og anna|frozen|snehvide|snow white|askepot|cinderella|skønheden og udyret|beauty and the beast|finding nemo|find nemo|bambi|dumbo|moana|vaiana|encanto|zootopia|zootropolis)\b/.test(text));
+ add('dreamworks',cat==='dreamworks'||clean(q.studioLabel)==='dreamworks'||q.source==='dreamworks-pointless'||/\bdreamworks\b/.test(text));
  add('film',/film|animation|^tv$|disney-tv|disney junior|disney-klassikere|^pixar$/.test(cat)||/\b(film|filmen|movie|movies|tv-serie|skuespiller|skuespillerinde|oscar)\b/.test(text));
- add('music',/musik|sange/.test(cat)||/\b(sangeren|sangerinden|musiker|music|album|bandet|sangen|popstjerne)\b/.test(text));
+ add('music',['sange','filmmusik','stemmer'].includes(q.theme)||/musik|sange/.test(cat)||/\b(sangeren|sangerinden|musiker|music|album|bandet|sangen|popstjerne)\b/.test(text));
  add('gaming',/computerspil|pokemon|spil og leg|leg og fritid/.test(cat)||/\b(pokemon|playstation|nintendo|xbox|minecraft|computerspil|video game)\b/.test(text));
  add('history',/historie/.test(cat));
  add('nature',/dyr|natur/.test(cat));
@@ -54,7 +56,7 @@ export function questionCategories(q){
  add('observation',/observation|visuel|visuelle/.test(cat));
  add('memory',/hukommelse/.test(cat));add('estimation',/estimation/.test(cat));
  add('general',/almen viden|bedømte|nyeste|for børn|personer|underholdning/.test(cat));
- add('popculture',tags.has('disney')||tags.has('film')||tags.has('music')||tags.has('gaming')||/underholdning|kendte personer/.test(cat));
+ add('popculture',tags.has('disney')||tags.has('dreamworks')||tags.has('film')||tags.has('music')||tags.has('gaming')||/underholdning|kendte personer/.test(cat));
  if(!tags.size)tags.add('general');tags.add(rawKey(q.category));
  const result=[...tags];cache.set(q,result);return result;
 }

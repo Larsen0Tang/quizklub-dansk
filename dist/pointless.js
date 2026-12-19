@@ -17,16 +17,23 @@ export function matchPointlessAnswer(q,text){const found=resolvePointlessAnswer(
 export function pointlessLevels(level){return !level?['let','normal']:level==='alle'?null:[level];}
 export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='friendly',pointlessLevel='',pack,category,pointlessHistory=[]}={},rng=Math.random){
  const count=Number(pointlessRounds??rounds);if(!Number.isInteger(count)||count<1||count>12)throw Error('Vælg 1–12 runder.');
- if(pack==='pointless-animation'&&!category&&count>=2){
-  const firstDreamWorks=rng()<0.5;
-  const half=Math.floor(count/2),dreamCount=half+(firstDreamWorks?count%2:0);
-  const dw=pointlessDeck(bank.filter(q=>q.category==='DreamWorks'),{pointlessRounds:dreamCount,pointlessLevel,pointlessPool,pointlessHistory},rng);
-  const disney=pointlessDeck(bank.filter(q=>q.category!=='DreamWorks'),{pointlessRounds:count-dreamCount,pointlessLevel,pointlessPool,pointlessHistory},rng);
-  const a=firstDreamWorks?dw:disney,b=firstDreamWorks?disney:dw;
-  return a.flatMap((q,i)=>b[i]?[q,b[i]]:[q]);
- }
  const levels=pointlessLevels(pointlessLevel);
- const pool=bank.filter(q=>q.answer_set_complete===true&&(!levels||!q.difficulty||levels.includes(q.difficulty)));for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const eligible=q=>q.answer_set_complete===true&&(!levels||!q.difficulty||levels.includes(q.difficulty));
+ if(pack==='pointless-animation'&&!category&&count>=2){
+  const dreamBank=bank.filter(q=>q.category==='DreamWorks'),disneyBank=bank.filter(q=>q.category!=='DreamWorks');
+  const dreamAvailable=dreamBank.filter(eligible).length,disneyAvailable=disneyBank.filter(eligible).length;
+  if(dreamAvailable&&disneyAvailable){
+   const firstDreamWorks=rng()<0.5;
+   const half=Math.floor(count/2),preferredDream=half+(firstDreamWorks?count%2:0);
+   const dreamCount=Math.min(dreamAvailable,Math.max(preferredDream,count-disneyAvailable));
+   const dw=pointlessDeck(dreamBank,{pointlessRounds:dreamCount,pointlessLevel,pointlessPool,pointlessHistory},rng);
+   const disney=pointlessDeck(disneyBank,{pointlessRounds:count-dreamCount,pointlessLevel,pointlessPool,pointlessHistory},rng);
+   const a=firstDreamWorks?dw:disney,b=firstDreamWorks?disney:dw;
+   const paired=Math.min(a.length,b.length);
+   return a.slice(0,paired).flatMap((q,i)=>[q,b[i]]).concat(a.slice(paired),b.slice(paired));
+  }
+ }
+ const pool=bank.filter(eligible);for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
  const seen=new Set(),groups=new Map();
  for(const q of pool){const key=q.family||normalizePointlessAnswer(q.question);if(seen.has(key)||q.answer_set_complete!==true||q.answers?.length<5||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}seen.add(key);const family=q.closedSet?(q.theme||q.category):q.category;if(!groups.has(family))groups.set(family,[]);groups.get(family).push(q);}
  const deck=[];
