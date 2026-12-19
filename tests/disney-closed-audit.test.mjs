@@ -48,7 +48,8 @@ function solve(prompt,film){
  throw new Error('Rule not audited: '+prompt);
 }
 test('Every published answer set equals the independent reading of its visible question and official lists',()=>{
- assert(bank.length>=222);
+ assert(bank.length>=200);
+ assert(!bank.some(q=>['ord og år','årstal'].includes(q.theme)));
  for(const q of bank){
   assert.equal(q.closedSet,true);
   const expected=q.factKey?factAnswers(q):slug(q)==='princess'?princessNames:slug(q)==='princess-film'?princessMovies:slug(q)==='videofilm'?videos.map(f=>f.title):[...catalog,...(q.includesNumberedVideos?videos:[])].filter(f=>solve(q.question,f)).map(f=>f.title);

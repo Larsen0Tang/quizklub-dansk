@@ -95,7 +95,9 @@ while len(expanded)<208 and any(buckets.values()):
   sources=urls+['https://d23.com/a-to-z/video/'] if st=='both' else urls[:1] if st=='disney' else urls[1:]
   expanded.append(dict(id=slug,category='Disney',theme=theme,question=q,catalogUniverse='film',clueNote=note,includesNumberedVideos=st=='both',scope=extra+' Kun spillefilm fra studiernes officielle animationskataloger til og med 2023.'+(' Også nummererede animerede Disney-videofilm på D23’s liste.' if st=='both' else '')+' Sjældenhedspoint er skøn.',sourceUrl=sources[0],sourceUrls=sources,studioLabel=labels[st],closedSet=True,broad=True,answer_count=len(ans),answer_set_complete=True,party_friendly=True,scoring_mode='simulation',answers=ans,others=[]))
   if len(expanded)>=208:break
-allq=initial+expanded
+# Skip formulaic prompts after assigning ids so the remaining questions keep stable IDs.
+retired_themes={'ord og år','årstal'}
+allq=initial+[q for q in expanded if q['theme'] not in retired_themes]
 assert len([q for q in allq if q['category']=='Disney'])>=200,(len(expanded),{k:len(v) for k,v in buckets.items()})
 assert len({q['question'] for q in allq})==len(allq)
 assert len({frozenset(a['text'] for a in q['answers']) for q in allq})==len(allq)
@@ -104,5 +106,5 @@ print(collections.Counter(q['theme'] for q in allq))
 m=data/'manifest.json';o=json.loads(m.read_text());full=next(x for x in o['packs'] if x['id']=='birthday-pointless');o['total']+=len(allq)-full['count']
 cats=[dict(name='Disney',count=sum(q['category']=='Disney' for q in allq)),dict(name='Pixar',count=sum(q['category']=='Pixar' or (q['category']=='Disney' and q.get('studioLabel')=='KUN PIXAR') for q in allq))]
 full.update(count=len(allq),defaultCount=len(allq),friendlyCount=len(allq),categories=cats)
-mix=next(x for x in o['packs'] if x['id']=='pointless-mixed');orig=next(x for x in o['packs'] if x['id']=='pointless');mix.update(count=orig['count']+len(allq),categories=orig['categories']+cats);m.write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n')
+mix=next(x for x in o['packs'] if x['id']=='pointless-mixed');orig=next(x for x in o['packs'] if x['id']=='pointless');mix.update(count=orig['count']+len(allq),defaultCount=orig['defaultCount']+len(allq),friendlyCount=orig['friendlyCount']+len(allq),categories=orig['categories']+cats);m.write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n')
 print(cats)

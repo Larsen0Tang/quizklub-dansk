@@ -1,4 +1,3 @@
-from collections import Counter
 import json,pathlib,sys
 root=pathlib.Path(__file__).resolve().parent.parent
 d=root/'dist/data'
@@ -15,12 +14,13 @@ for q in questions:
  assert len(set(terms))==len(set(ids))==len(terms)>=5
  assert q['sourceUrls'] and q['sourceUrl'].startswith('https://')
 (d/'dreamworks-pointless.json').write_text(json.dumps(questions,ensure_ascii=False,separators=(',',':'))+'\n')
-previous=next((x for x in manifest['packs'] if x['id']=='dreamworks-pointless'),{})
 count=len(questions)
 cats=[dict(name='DreamWorks',count=count)]
 p1=dict(id='dreamworks-pointless',title='DreamWorks',files=['dreamworks-pointless.json'],count=count,defaultCount=count,friendlyCount=count,reviewCount=0,categories=cats,kind='rarity')
 both=disney['count']+count
 p2=dict(id='pointless-animation',title='Disney/Pixar + DreamWorks',files=['birthday-pointless.json','dreamworks-pointless.json'],count=both,defaultCount=both,friendlyCount=both,reviewCount=0,categories=disney['categories']+cats,kind='rarity')
 manifest['packs']=[x for x in manifest['packs'] if x['id'] not in {p1['id'],p2['id']}]+[p1,p2]
-manifest['total']+=count-previous.get('count',0)
+physical=[x for x in manifest['packs'] if x['id'] not in {'pointless-animation','pointless-mixed'}]
+manifest['total']=sum(x['count'] for x in physical)
+manifest['defaultTotal']=sum(x['defaultCount'] for x in physical)
 p.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

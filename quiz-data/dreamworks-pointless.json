@@ -4,9 +4,9 @@
     "category": "DreamWorks",
     "theme": "sange",
     "subjectGroup": "Shrek: musik",
-    "question": "Nævn en sang på det originale soundtrackalbum til den første Shrek (2001).",
-    "clueNote": "Baggrundsmusik uden sang tæller ikke. Samme sang i forskellige versioner tæller én gang.",
-    "scope": "DreamWorks Records / Interscopes originale soundtrackudgave.",
+    "question": "Nævn en sang med vokal på det originale soundtrackalbum til den første Shrek (2001).",
+    "clueNote": "Repriser tæller som samme sang. Instrumentalnumre tæller ikke.",
+    "scope": "DreamWorks Records / Interscopes originale soundtrackudgave. Forskellige udgaver af samme sang tæller som ét svar.",
     "sourceUrl": "https://interscope.com/collections/soundtrack-vinyl/products/shrek-soundtrack-lp",
     "sourceUrls": [
       "https://interscope.com/collections/soundtrack-vinyl/products/shrek-soundtrack-lp"
@@ -31,7 +31,8 @@
         "id": "dreamworks:shrek-songs:2",
         "text": "I'm a Believer",
         "aliases": [
-          "Im a Believer"
+          "Im a Believer",
+          "I'm a Believer (Reprise)"
         ],
         "score": 52,
         "estimated_score": 52,
@@ -414,8 +415,8 @@
     "theme": "sange",
     "subjectGroup": "Trolls World Tour: musik",
     "question": "Nævn et nummer på soundtrackalbummet til Trolls på verdensturné (Trolls World Tour).",
-    "clueNote": "Både sange og musiknumre på albummet tæller. Du kan svare med medleyets albumtitel. Versioner af samme titel tæller én gang.",
-    "scope": "RCA’s officielle udgave med 20 tracks, samlet til 18 titler.",
+    "clueNote": "Forskellige udgaver af samme sang tæller som ét svar.",
+    "scope": "RCA’s officielle udgave med 20 tracks, samlet til 18 titler. Forskellige udgaver af samme sang tæller som ét svar.",
     "sourceUrl": "https://www.sonymusic.ca/press_release/trolls-world-tour-original-motion-picture-soundtrack-out-now",
     "sourceUrls": [
       "https://www.sonymusic.ca/press_release/trolls-world-tour-original-motion-picture-soundtrack-out-now"
@@ -439,7 +440,9 @@
       {
         "id": "dreamworks:trolls-world-tour-songs:2",
         "text": "Just Sing",
-        "aliases": [],
+        "aliases": [
+          "Just Sing (Trolls World Tour)"
+        ],
         "score": 52,
         "estimated_score": 52,
         "zero_reviewed": true
@@ -592,8 +595,8 @@
     "theme": "sange",
     "subjectGroup": "Trolls sammen igen: musik",
     "question": "Nævn et nummer på det almindelige soundtrackalbum til Trolls: Sammen igen.",
-    "clueNote": "Numrene på deluxeudgaven tæller ikke ekstra. Better Place-versioner tæller som én sang.",
-    "scope": "RCA’s almindelige udgave med 14 tracks, samlet til 12 titler.",
+    "clueNote": "Forskellige udgaver af samme sang tæller som ét svar.",
+    "scope": "RCA’s almindelige udgave med 14 tracks, samlet til 12 titler. Forskellige udgaver af samme sang tæller som ét svar.",
     "sourceUrl": "https://cdn-p.smehost.net/sites/8e1f40b762984a27a20f577d99b7ac97/wp-content/uploads/2023/10/TROLLS-BAND-TOGETHER-ORIGINAL-MOTION-PICTURE-SOUNDTRACK-10.20.pdf#page=2",
     "sourceUrls": [
       "https://cdn-p.smehost.net/sites/8e1f40b762984a27a20f577d99b7ac97/wp-content/uploads/2023/10/TROLLS-BAND-TOGETHER-ORIGINAL-MOTION-PICTURE-SOUNDTRACK-10.20.pdf#page=2",
@@ -610,7 +613,11 @@
       {
         "id": "dreamworks:trolls-band-songs:1",
         "text": "Better Place",
-        "aliases": [],
+        "aliases": [
+          "Better Place (from Trolls Band Together)",
+          "Better Place (Family Harmony)",
+          "Better Place (Reunion)"
+        ],
         "score": 78,
         "estimated_score": 78,
         "zero_reviewed": true
@@ -1933,8 +1940,8 @@
     "theme": "sange",
     "subjectGroup": "Prinsen af Egypten: musik",
     "question": "Nævn et nummer fra det originale soundtrackalbum til Prinsen af Egypten (1998).",
-    "clueNote": "Både sange og musikstykker tæller; to albumversioner af samme sang tæller én gang. Brug gerne den engelske tracktitel.",
-    "scope": "UMG’s soundtrack med 19 tracks samlet til 17 forskellige titler.",
+    "clueNote": "Forskellige udgaver af samme sang tæller som ét svar.",
+    "scope": "UMG’s soundtrack med 19 tracks samlet til 17 forskellige titler. Forskellige udgaver af samme sang tæller som ét svar.",
     "sourceUrl": "https://open.spotify.com/intl-de/album/5l7lj9nJbbTs0vCHhV0hVA",
     "sourceUrls": [
       "https://open.spotify.com/intl-de/album/5l7lj9nJbbTs0vCHhV0hVA",
@@ -2013,7 +2020,9 @@
       {
         "id": "dreamworks:egypt-album:8",
         "text": "I Will Get There",
-        "aliases": [],
+        "aliases": [
+          "I Will Get There (A Cappella)"
+        ],
         "score": 3,
         "estimated_score": 3,
         "zero_reviewed": true

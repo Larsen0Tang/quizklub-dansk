@@ -27,7 +27,7 @@
     "id": "figurer-woody-riley",
     "theme": "figurer",
     "group": "figurer-pixar",
-    "question": "Nævn en figur fra Pixars persongalleri for den første Toy Story eller den første Inderst inde.",
+    "question": "Nævn en figur med sin egen profil i Pixars persongalleri for den første Toy Story eller den første Inderst inde.",
     "scope": "Figurer med egen, individuel profil i Pixars persongallerier. Grupperne af legetøj hos Sid samt Rileys forældre, der har en fælles profil, tæller ikke.",
     "sourceUrls": [
       "https://www.pixar.com/toy-story",
@@ -111,7 +111,7 @@
     "id": "figurer-nemo",
     "theme": "figurer",
     "group": "figurer-nemo",
-    "question": "Nævn en fra akvariebanden, hajtrioen eller havskildpadderne i Find Nemo.",
+    "question": "Nævn en figur, Pixar navngiver i akvariebanden, hajtrioen eller blandt havskildpadderne i Find Nemo. Nemo tæller ikke.",
     "scope": "De 12 figurer, Pixar navngiver i de tre grupper på filmens officielle side. Nemo selv tæller ikke som del af den navngivne akvariebande.",
     "sourceUrls": [
       "https://www.pixar.com/finding-nemo"
