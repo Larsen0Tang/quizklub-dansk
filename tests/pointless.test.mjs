@@ -175,3 +175,19 @@ test('Every screen escapes user text; setup explains the rules and the library l
  const setup=pointlessSetup({count:2,names:['A','B'],form:{pointlessRounds:6,questionSeconds:0},pack,category:''});assert.match(setup,/100 point/);assert.match(setup,/sand/i);assert(!setup.includes('pointless-pool'));
  assert.match(pointlessLibraryQuestion(nato,false),/Montenegro/);assert.equal(normalizePointlessAnswer('  Det Forenede Kongerige! '),'det forenede kongerige');
 });
+
+test('Pointless starts on all topics with Let + Normal; Disney packs are a choice and keep every question', () => {
+ const app=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+ assert.match(app,/id==='pointless'\?'pointless':/,'the Pointless card opens the general pack');
+ assert.doesNotMatch(app,/id==='pointless'\?'alle'/,'no forced "all levels" default');
+ assert.doesNotMatch(app,/id==='pointless'\?'Disney'/,'no hidden Disney topic on the general pack');
+ const manifest=JSON.parse(fs.readFileSync(new URL('../dist/data/manifest.json',import.meta.url),'utf8'));
+ const pack=manifest.packs.find(p=>p.id==='pointless');
+ const view=pointlessSetup({count:2,names:['A','B'],form:{pointlessRounds:6,questionSeconds:0},selectedPack:'pointless',pack});
+ assert.match(view,/<select id="pointless-bank"><option value="pointless" selected>Alle emner \(standard\)/);
+ assert.match(view,/<option value="" selected>Let \+ Normal \(standard\)/);
+ for(const id of ['birthday-pointless','dreamworks-pointless','pointless-animation'])assert.match(view,new RegExp('<option value="'+id+'"'));
+ const disney=expandPointlessPack(JSON.parse(fs.readFileSync(new URL('../dist/data/birthday-pointless.json',import.meta.url),'utf8')));
+ assert(disney.every(q=>!q.difficulty||['let','normal'].includes(q.difficulty)),'the default level drops no Disney questions');
+ assert.equal(pointlessDeck(disney,{pointlessRounds:12,pointlessLevel:''},()=>0.5).length,12);
+});
