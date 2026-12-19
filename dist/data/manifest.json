@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "language": "da",
- "total": 70657,
- "defaultTotal": 67422,
+ "total": 79099,
+ "defaultTotal": 75854,
  "packs": [
   {
    "id": "general",
@@ -10,8 +10,8 @@
    "kind": "trivia",
    "file": "general.json",
    "count": 49599,
-   "defaultCount": 46364,
-   "reviewCount": 3235,
+   "defaultCount": 46354,
+   "reviewCount": 3245,
    "categories": [
     {
      "name": "Almen viden",

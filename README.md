@@ -159,3 +159,11 @@ DEN VARME KARTOFFEL
 Standardlunten er 15 sekunder (valg: 10, 15, 20 eller 30). Hver rigtig aflevering giver fuld tid til den næste holder.
 Forkert svar trækker 3 sekunder uden nulstilling. Spillet bruger korte, lette hverdagsspørgsmål med egne kategorier.
 
+
+## Eksport og kvalitetstjek
+
+- `npm test`: tester spilregler, tastatur, pause, facit og standalone-eksport.
+- `npm run audit:data`: kontrollerer id'er, svarfelter, alternativer og pakkernes antal. Det er ikke et faktatjek af alle spørgsmål.
+- `node export-local.mjs ./outputs`: bygger den selvstændige HTML-fil. Alle pakker er indlejret, og spillet anvender samme indlæsning og facitlogik som webudgaven.
+
+En lille rettelsesliste i `dist/question-review.js` bevarer de importerede originaler og holder ubesvarlige spørgsmål ude af spillet uden at slette dem. Kilder står ved de verificerede rettelser. Pointless bruger danske standardnavne som grundlag for bogstavkrav, mens kendte aliaser fortsat identificerer samme land. Frankrigs grænsespørgsmål inkluderer Nederlandene, fordi spørgsmålet medregner oversøiske områder og [Frankrig og Kongeriget Nederlandene deler grænse på Saint-Martin/Sint Maarten](https://www.interieur.gouv.fr/actualites/communiques-de-presse/signature-dun-accord-entre-france-et-pays-bas-relatif-a-frontiere-commune-a-saint-martin).

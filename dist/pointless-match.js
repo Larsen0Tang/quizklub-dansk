@@ -22,7 +22,17 @@ function decide(r,found,matchMethod){
  return {status:'ambiguous',candidates:list.slice(0,8).map(candidate)};
 }
 export function resolvePointlessAnswer(q,text){
- const variants=keys(text),r=resolver(q);if(!variants.length)return {status:'unknown',candidates:[]};
+ const raw=String(text??'').normalize('NFKC').trim();
+ const numericCard = typeof q.id==='string' && /^(?:sand:)?number_/.test(q.id);
+ let answerText=text;
+ if(numericCard && /[0-9]/.test(raw)){
+  // Do not turn a decimal, fraction, negative number or list of digits into a
+  // different positive integer by deleting punctuation. Permit Danish grouping.
+  if(!/^\+?(?:[0-9]+|[1-9][0-9]{0,2}(?:\.[0-9]{3})+|[1-9][0-9]{0,2}(?: [0-9]{3})+)$/.test(raw))return {status:'unknown',candidates:[]};
+  const clean=raw.replace(/[+. ]/g,'').replace(/^0+(?=[0-9])/,'');
+  answerText=clean;
+ }
+ const variants=keys(answerText),r=resolver(q);if(!variants.length)return {status:'unknown',candidates:[]};
  const exact=lookup(r.all,variants);if(exact.size)return decide(r,exact,'alias');
  if(/\b(ikke|eller|not|or)\b/i.test(normalizePointlessAnswer(text)))return {status:'unknown',candidates:[]};
  let best=Infinity;const close=new Map();

@@ -17,6 +17,40 @@ function lazyOthers(q, items, ids){
  return q;
 }
 
+// Country name constraints use the current Danish display name. Legacy and
+// translated spellings remain available as identity aliases, not as predicates.
+function countryDisplayMeetsClue(id,value){
+ const clue=id.replace(/^country_(?:(?:africa|asia|europe|americas)_)?/,'');
+ if(clue==='words')return /\s/.test(value);
+ const w=value.normalize('NFKC').toLocaleLowerCase('da').replace(/[^\p{L}]/gu,'');
+ const [kind,a,op,b]=clue.split('_');
+ switch(kind){
+  case 'start':
+   if(!w.startsWith(a) && op!=='or')return false;
+   if(op==='or')return w.startsWith(a)||w.startsWith(b);
+   if(op==='end')return w.endsWith(b);
+   if(op==='has')return w.slice(1).includes(b);
+   if(op==='max')return w.length<=Number(b);
+   if(op==='min')return w.length>=Number(b);
+   return true;
+  case 'pre':return w.startsWith(a)&&w!==a;
+  case 'end':return a==='vowel'?/[aeiouyæøå]$/.test(w):w.endsWith(a)&&(op!=='has'||w.slice(0,-1).includes(b));
+  case 'suffix':return w.endsWith(a)&&w!==a;
+  case 'contains':return w.includes(a);
+  case 'lacks':return !w.includes(a);
+  case 'both':return w.includes(a)&&w.includes(op);
+  case 'len':return w.length===Number(a);
+  case 'min':return w.length>=Number(a);
+  case 'max':return w.length<=Number(a);
+  case 'second':return w[1]===a;
+  case 'third':return w[2]===a;
+  case 'penult':return w.length>2&&w.at(-2)===a;
+  case 'double':return /(.)\1/.test(w);
+  case 'samestartend':return w.length>1&&w[0]===w.at(-1);
+  default:return true;
+ }
+}
+
 export function expandPointlessPack(pack){
  if(Array.isArray(pack))return pack;
  const universes={};
@@ -27,9 +61,40 @@ export function expandPointlessPack(pack){
  };
  if(pack?.format==='pointless-sand-2')return pack.questions.map(q=>{const u=universes[q.universe];return finish({id:q.id,family:q.family,category:q.category,question:q.question,scope:q.scope,name_based:q.name_based},u,q.answers.map(([id,s])=>[u.byId.get(id),s]));});
  if(pack?.format!=='pointless-sand-3')throw new Error('Ukendt Pointless-format.');
+ const strictCountryUniverses={};
  return pack.questions.map(q=>{
-  const u=universes[q.u],pairs=[];
-  for(let i=0;i<q.a.length;i+=2)pairs.push([u.items[q.a[i]],q.a[i+1]]);
-  return finish({id:'sand:'+q.i,family:q.f,category:pack.categories[q.c],question:q.q,scope:pack.scopes[q.s],name_based:!!q.n,difficulty:LEVEL_BY_NUMBER[q.d]||'normal'},u,pairs);
+  let u=universes[q.u],scope=pack.scopes[q.s];
+  const pairs=[];
+  if((q.u==='country'||q.u==='countryplus') && !scope.includes('England som Storbritannien')){
+   if(!strictCountryUniverses[q.u]){
+    const items=u.items.map(e=>{
+     if(e.id==='country:GBR')return {...e,aliases:e.aliases.filter(a=>a.toLowerCase()!=='england')};
+     if(e.id==='country:MMR'&&e.text==='Myanmar (Burma)')return {...e,text:'Myanmar',aliases:[...new Set([e.text,'Burma',...e.aliases])]};
+     return e;
+    });
+    items.push({id:'country:constituent:england',text:'England',aliases:[]});
+    strictCountryUniverses[q.u]={items};
+   }
+   u=strictCountryUniverses[q.u];
+  }
+  for(let i=0;i<q.a.length;i+=2){
+   const e=u.items[q.a[i]];
+   if(q.u==='country'&&q.n&&!countryDisplayMeetsClue(q.i,e.text))continue;
+   // Preserve a recognisable answer after removing alias-only matches on this card.
+   const score=q.i==='country_end_e_has_m'&&e.id==='country:MOZ'?Math.max(15,q.a[i+1]):q.a[i+1];
+   pairs.push([e,score]);
+  }
+  if(q.i==='country_border_fra'&&!pairs.some(([e])=>e.id==='country:NLD')){
+   // France and the Kingdom of the Netherlands also share a land border
+   // on Saint-Martin/Sint Maarten. The question counts overseas territories.
+   const netherlands=u.items.find(e=>e.id==='country:NLD');
+   if(netherlands)pairs.push([netherlands,3]);
+  }
+  if(q.u==='country'&&q.n){
+   scope=scope.replace('Det er stavningen af det danske navn, der tæller.','')
+    .trim()+' Bogstavkravet gælder landets danske navn i facit; almindelige aliaser identificerer landet, men ændrer ikke dets bogstaver.';
+  }
+  const question=q.u==='country'&&q.n?q.q+' Brug landets danske standardnavn.':q.q;
+  return finish({id:'sand:'+q.i,family:q.f,category:pack.categories[q.c],question,scope,name_based:!!q.n,difficulty:LEVEL_BY_NUMBER[q.d]||'normal'},u,pairs);
  });
 }

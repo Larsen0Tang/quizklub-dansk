@@ -19,7 +19,7 @@ const manifest=JSON.parse(fs.readFileSync(new URL('../dist/data/manifest.json',i
 const pack=manifest.packs.find(p=>p.id==='pointless');
 const bank=pack.files.flatMap(f=>expandPointlessPack(JSON.parse(fs.readFileSync(new URL('../dist/data/'+f,import.meta.url),'utf8'))));
 const byId=id=>bank.find(q=>q.id==='sand:'+id);
-const nato=byId('country_nato'),africa=byId('country_africa'),fish=byId('fish_max4'),startsC=byId('country_start_c'),countryWords=byId('country_words');
+const nato=byId('country_nato'),africa=byId('country_africa'),fish=byId('fish_max4'),countryWords=byId('country_words');
 const questions=Array.from({length:12},(_,i)=>({...nato,id:'test:'+i,family:'family:'+i}));
 const fishQs=Array.from({length:12},(_,i)=>({...fish,id:'fish:'+i,family:'fishfam:'+i}));
 const make=(extra={})=>makePointless({players:['Anna','Bo'],questions,pointlessRounds:4,clock:0,...extra});
@@ -93,10 +93,10 @@ test('Answers not on the list cost 100 straight away; no review step, no invente
 });
 
 test('A genuinely ambiguous answer asks which meaning was intended, and the choice is enforced',()=>{
- const s=make({questions:[startsC]});pointlessStartTurn(s,0);assert(submitRaw(s,'Congo',1));assert.equal(s.phase,'pointless-review');
+ const s=make({questions:[africa]});pointlessStartTurn(s,0);assert(submitRaw(s,'Congo',1));assert.equal(s.phase,'pointless-review');
  assert.deepEqual(s.review.candidates.map(c=>c.id).sort(),['country:COD','country:COG']);
  assert(!pointlessResolve(s,'country:SWE',2));assert(pointlessResolve(s,'country:COG',2));assert.equal(s.answers[0].matchedId,'country:COG');
- const t=make({questions:[startsC]});pointlessStartTurn(t,0);submitRaw(t,'Congo',1);assert(pointlessResolve(t,'edit',2));assert.equal(t.phase,'pointless-write');
+ const t=make({questions:[africa]});pointlessStartTurn(t,0);submitRaw(t,'Congo',1);assert(pointlessResolve(t,'edit',2));assert.equal(t.phase,'pointless-write');
 });
 
 test('Name questions use the Danish name; an English name for a country does not satisfy a letter rule',()=>{
