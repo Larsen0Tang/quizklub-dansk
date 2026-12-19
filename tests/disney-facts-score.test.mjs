@@ -30,3 +30,12 @@ test('Disney/Pixar editor tiers are stable across questions and are not release-
   assert.equal(points.get('Elementært'),points.get('Sjæl'));
   assert.ok(points.get('Toy Story')>points.get('Elementært'));
 });
+
+test('New film-knowledge cards offer several scarcity tiers',()=>{
+ const ids=['figurer-nemo','figurer-ratatouille','sange-fire-klassikere','stemmer-fire-klassikere'];
+ for(const id of ids){
+  const q=bank.find(q=>q.factKey===id);
+  assert(q, id);
+  assert(new Set(q.answers.map(a=>a.score)).size>=3,id);
+ }
+});

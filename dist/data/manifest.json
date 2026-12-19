@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "language": "da",
-  "total": 70972,
+  "total": 70982,
   "defaultTotal": 67422,
   "packs": [
     {
@@ -610,14 +610,14 @@
       "title": "Disney & tegnefilm",
       "kind": "rarity",
       "file": "birthday-pointless.json",
-      "count": 232,
-      "defaultCount": 232,
-      "friendlyCount": 232,
+      "count": 242,
+      "defaultCount": 242,
+      "friendlyCount": 242,
       "reviewCount": 0,
       "categories": [
         {
           "name": "Disney",
-          "count": 230
+          "count": 240
         },
         {
           "name": "Pixar",
@@ -630,7 +630,7 @@
       "title": "Alle emner inkl. Disney",
       "kind": "rarity",
       "file": "pointless-sand.json",
-      "count": 9732,
+      "count": 9742,
       "defaultCount": 9500,
       "reviewCount": 0,
       "categories": [
@@ -726,7 +726,7 @@
         },
         {
           "name": "Disney",
-          "count": 230
+          "count": 240
         },
         {
           "name": "Pixar",
@@ -774,14 +774,14 @@
         "birthday-pointless.json",
         "dreamworks-pointless.json"
       ],
-      "count": 255,
-      "defaultCount": 255,
-      "friendlyCount": 255,
+      "count": 265,
+      "defaultCount": 265,
+      "friendlyCount": 265,
       "reviewCount": 0,
       "categories": [
         {
           "name": "Disney",
-          "count": 230
+          "count": 240
         },
         {
           "name": "Pixar",

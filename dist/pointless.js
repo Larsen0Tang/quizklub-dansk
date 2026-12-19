@@ -36,7 +36,7 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
   const sets=new Map(all.map(q=>[q.id,normalized(q)]));
   const overlap=(a,b)=>{const aSet=sets.get(a.id),bSet=sets.get(b.id),n=[...aSet].filter(x=>bSet.has(x)).length;return n/(aSet.size+bSet.size-n);};
   const pool=all.slice();const countTheme=q=>deck.filter(p=>p.theme===q.theme).length;
-  const story=q=>['figurer','sange','filmpriser','filmserier'].includes(q.theme);
+  const story=q=>['figurer','sange','filmpriser','filmserier','stemmer','filmmusik','instruktører'].includes(q.theme);
   const title=q=>/bogstav|titel|titlen|ord og år/.test(q.theme);
   const subject=q=>q.subjectGroup||q.theme;
   const lastSeen=new Map(pointlessHistory.map((id,i)=>[id,i]));

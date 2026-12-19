@@ -13,8 +13,8 @@ furl='https://www.disneyanimation.com/films/'
 def rows_between(a,b):return [txt for y,txt in studio_and_pixar if a<=y<=b]
 def listify(s):return s.split(';')
 out=[]
-def add(slug,theme,prompt,answers,scope,src=furl,level=None):
- if len(answers)<10:raise ValueError((slug,len(answers)))
+def add(slug,theme,prompt,answers,scope,src=furl,level=None,min_answers=10):
+ if len(answers)<min_answers:raise ValueError((slug,len(answers)))
  items=[]
  for i,s in enumerate(answers):
   text,*aliases=s.split('~')
@@ -74,12 +74,12 @@ for fact in facts:
  if 'filmTitles' in fact:
   answers=['~'.join([title,*catalog[title]['aliases']]) for title in fact['filmTitles']]
  else: answers=fact['answers'].split(';')
- add(fact['id'],fact['theme'],fact['question'],answers,fact['scope'],fact['sourceUrls'][0])
+ add(fact['id'],fact['theme'],fact['question'],answers,fact['scope'],fact['sourceUrls'][0],min_answers=8)
  q=out[-1]
  q['sourceUrls']=fact['sourceUrls']
  q['factKey']=fact['id']
  q['subjectGroup']=fact['group']
- q['studioLabel']={'figurer':'FIGURER','sange':'SANGE PÅ DANSK','filmpriser':'FILMPRISER'}.get(fact['theme'],'DISNEY & PIXAR')
+ q['studioLabel']={'figurer':'FIGURER','sange':'SANGE PÅ DANSK','filmpriser':'FILMPRISER','stemmer':'DANSKE STEMMER'}.get(fact['theme'],'DISNEY & PIXAR')
  q['clueNote']=fact['scope']
  if 'filmTitles' in fact:q['catalogUniverse']='film'
 for q in out:

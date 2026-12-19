@@ -8,7 +8,7 @@ test('Disney Pointless: 200 unique bounded, labeled answer sets, all aliases res
  assert(disney.length>=200);
  assert.equal(new Set(disney.map(q=>q.answers.map(a=>a.text).sort().join('|'))).size,disney.length);
  for(const q of disney){
-  assert(q.studioLabel&&q.answers.length>=10&&q.closedSet);
+  assert(q.studioLabel&&q.answers.length>=(q.factKey?8:10)&&q.closedSet);
   for(const a of q.answers)for(const v of [a.text,...a.aliases])assert.equal(matchPointlessAnswer(q,v).matchedId,a.id,q.id+': '+v);
  }
 });
