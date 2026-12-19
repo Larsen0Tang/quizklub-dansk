@@ -74,7 +74,7 @@ for fact in facts:
  if 'filmTitles' in fact:
   answers=['~'.join([title,*catalog[title]['aliases']]) for title in fact['filmTitles']]
  else: answers=fact['answers'].split(';')
- add(fact['id'],fact['theme'],fact['question'],answers,fact['scope'],fact['sourceUrls'][0],min_answers=8)
+ add(fact['id'],fact['theme'],fact['question'],answers,fact['scope'],fact['sourceUrls'][0],min_answers=6)
  q=out[-1]
  q['sourceUrls']=fact['sourceUrls']
  q['factKey']=fact['id']

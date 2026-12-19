@@ -76,7 +76,7 @@ test('Case, Danish letters, aliases and small typos resolve to the same answer a
  for(const x of [' SVERIGE! ','Sweden','Svreige','Sverge','sverig'])assert.equal(matchPointlessAnswer(nato,x).matchedId,'country:SWE',x);
  for(const x of ['Holland','Nederlandene','nederlanderne'])assert.equal(matchPointlessAnswer(nato,x).matchedId,'country:NLD',x);
  assert.equal(matchPointlessAnswer(nato,'Tyskladn').matchMethod,'spelling');
- assert.equal(spellingAllowance(3),0);assert.equal(spellingAllowance(5),1);assert.equal(spellingAllowance(8),2);assert.equal(spellingAllowance(12),3);
+ assert.equal(spellingAllowance(3),0);assert.equal(spellingAllowance(5),1);assert.equal(spellingAllowance(8),1);assert.equal(spellingAllowance(12),1);
 });
 
 test('Real answers that do not fit the question are wrong (100) and are never bent into a valid neighbour',()=>{

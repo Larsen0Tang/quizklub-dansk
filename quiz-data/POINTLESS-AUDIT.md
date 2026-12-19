@@ -8,6 +8,10 @@ The independent audit derives the facit from the visible prompts over the catalo
 
 Numbered animated video features use the 15 qualifying releases on [Disney D23’s Video list](https://d23.com/a-to-z/video/); this does not represent every DisneyToon production, nor every unnumbered sequel. In the Disney-or-Pixar bank these are explicitly included; studio-only questions remain restricted. Song and character questions are independently bounded by their stated soundtrack or official character roster, with Danish display names where the localized release uses one. Run `python3 quiz-data/build-numbered-videos.py` before rebuilding the bank when the supplemental video list changes.
 
+## Spilleklar kuratering
+
+Vi udgiver et lille katalog-reservelager, ikke alle automatisk mulige dato-, bogstav- og titelkombinationer. De faste, verificerede figurer og sange udgør et flertal. Nye afgrænsninger følger Pixars navngivne figurprofiler, komplette D23-gallerier eller Walt Disney Records' officielle albumudgaver. Ved medley, reprise eller alternative indspilninger forklarer spørgsmålet eller ledetråden, hvad der regnes som ét svar. D23- og Pixar-siderne definerer facit; almindelige danske og engelske navne kvalificerer den samme figur.
+
 ## Svarvarianter og point
 
 Kortformen *Kvik på eventyr i London* følger [Disney+](https://www.disneyplus.com/da-fo/browse/entity-6d030186-6960-4cdf-8fe1-a4f04685fc7f). *Cinderella III* er kortformen af den [officielle engelske titel](https://www.disneyplus.com/en-dk/browse/entity-ff10f40d-f3c1-46eb-830d-4db03b336f30). Reprisen *Rensdyr er bedre end mennesker (forts.)* fremgår af [Walt Disney Records’ danske udgivelse](https://bibliotek.dk/materiale/frost-ii-originalt-dansk-soundtrack/work-of%3A870970-basis%3A47409322) og tæller som samme svar i Frost-spørgsmålet.
@@ -21,3 +25,9 @@ Pointene for Disney/Pixar er redaktionelle spilpoint, ikke målte procentandele.
 - [*Bad Guys 2: De er super barske*](https://www.nfbio.dk/film/bad-guys-2-de-er-super-barske) is accepted alongside its short title, separately from the original film.
 - For broad Disney/Pixar film clues, the visible question names Walt Disney Animation and Pixar; the one exception is explicitly numbered animation on [D23’s video list](https://d23.com/a-to-z/video/). Unnumbered video sequels and Disney live-action productions are not part of that universe.
 - Source checks also compared the [official Disney Princess roster](https://princess.disney.com/), the [Disney Academy Award archive](https://d23.com/a-to-z/academy-awards/), the [DreamWorks dragon roster](https://www.dreamworks.com/how-to-train-your-dragon/explore) and selected [Danish song and performer credits](https://bibliotek.dk/materiale/danske-disney-hits/work-of:870970-basis:25766105) with the actual answer lists. This was a targeted source audit, not a row-by-row check of the general library.
+
+### Spiltest: variation, accept og point
+
+Standardpakken holder 98 tvetydige Disney-stavekort ude af spillet; spørgsmålene er bevaret i kildedata til gennemgang. Standardspillet tager faktaspørgsmål før stavekort. Tegnefilmpakkerne tager figurer, sange og filmviden først, og en almindelig blandet runde trækker fra begge studier.
+
+Vaiana/Moana og Encanto får samme point, når begge er i facit på det samme filmspørgsmål. Det er en redaktionel kalibrering, ikke kendskab målt ved en afstemning. Engelske og danske aliaser henviser til samme svar, når titlen er knyttet entydigt til den samme film; en efterfølger bliver ikke automatisk til originalen. På de få bevarede bogstavspørgsmål afgør den angivne danske titel bogstavet.
