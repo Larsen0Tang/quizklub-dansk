@@ -9,6 +9,7 @@ import {tourArt} from './tour-art.js';
 import {pointlessView,pointlessSetup,pointlessLibraryQuestion,updatePointlessReveal} from './pointless-view.js';
 import {pointlessArt} from './pointless-art.js';
 import {pointlessStartTurn,pointlessSubmit,pointlessPass,pointlessCorrect,pointlessVoidRound,pointlessResolve,pointlessReviewSearch} from './pointless.js';
+import {pointlessIssueReport} from './pointless-issue-report.js';
 import {classicGameView} from './classic-view.js';
 import {partyArt} from './party-art.js';
 import {avatarMood} from './highlights.js';
@@ -109,7 +110,7 @@ async function startGame(replaySetup=null){
   }else{
    try{deck=buildDeck(fresh,{...setup,players:setup.players.length});}catch{deck=buildDeck(bank,{...setup,players:setup.players.length});}
   }
-  if(setup.game==='birthday')setup.rounds=Math.min(setup.rounds,deck.length);game=newSession(setup,deck,performance.now());markUsed(deck[0]);screen='game';modal=null;clickPlayer=0;lastPotatoInput=0;sound('start');render();window.scrollTo(0,0);
+  if(setup.game==='birthday')setup.rounds=Math.min(setup.rounds,deck.length);game=newSession(setup,deck,performance.now());if(game.game==='pointless'){const entry=manifest?.packs?.find(p=>p.id===game.pack);game.dataRevision=entry?.dataRevision??entry?.revision??manifest?.dataRevision;}markUsed(deck[0]);screen='game';modal=null;clickPlayer=0;lastPotatoInput=0;sound('start');render();window.scrollTo(0,0);
  }catch(e){if($('#start-error'))$('#start-error').textContent=e.message+' Åbn Kategorier for at vælge flere emner.';toast(e.message);}
  finally{loading=false;if(game?.restarting){delete game.restarting;render();}if($('[data-action="start"]')){$('[data-action="start"]').disabled=false;$('[data-action="start"]').textContent='Start spillet →';}}
 }
@@ -178,6 +179,27 @@ function categoryConflict(){return categoryReturn?.screen==='game'&&game&&game.p
 function openCategories(){if(screen==='categories')return;categoryReturn={screen,modal,paused:game?.paused};if(screen==='game'&&game&&game.phase!=='finished'){pause(game,performance.now());saveSession();}screen='categories';modal=null;render();window.scrollTo(0,0);}
 function changeCategories(next){try{disabledCategories=saveCategories(localStorage,next);}catch{disabledCategories=next;toast('Valget virker nu, men browseren kunne ikke gemme det.');}render();}
 function returnFromCategories(){if(categoryConflict()){toast('Start et nyt spil med de valgte kategorier, eller slå de tidligere emner til igen.');return;}const back=categoryReturn||{screen:'home',modal:null};screen=back.screen;modal=back.modal;categoryReturn=null;if(screen==='game'&&!back.paused&&game)resume(game,performance.now());if(selectedPack==='disney'&&(disabledCategories.includes('disney')||disabledCategories.includes('popculture')))selectedPack='mixed';if(selectedCategory&&!categoryAllowed(selectedCategory,selectedPack))selectedCategory='';render();window.scrollTo(0,0);}
+async function copyPointlessReport(el){
+ const text=pointlessIssueReport(game);
+ if(!text)return;
+ const panel=el.closest('.pointless-report'),status=panel?.querySelector('[data-pointless-report-status]');
+ try{
+  if(!navigator.clipboard?.writeText)throw Error('Udklipsholder ikke tilgængelig');
+  await navigator.clipboard.writeText(text);
+  if(!panel?.isConnected)return;
+  status.textContent='Fejlrapport kopieret. Intet er sendt.';
+  panel.querySelector('[data-pointless-report-manual]').hidden=true;
+ }catch{
+  if(!panel?.isConnected)return;
+  const manual=panel.querySelector('[data-pointless-report-manual]'),field=manual.querySelector('textarea');
+  status.textContent='Kopiér selv teksten herunder. Intet er sendt.';
+  manual.hidden=false;
+  field.value=text;
+  field.focus();
+  field.select();
+  field.setSelectionRange(0,field.value.length);
+ }
+}
 async function action(name,el){
  switch(name){
   case 'categories':openCategories();break;
@@ -195,6 +217,7 @@ async function action(name,el){
   case 'pointless-resolve':if(game?.game==='pointless'&&pointlessResolve(game,el.dataset.answer,performance.now())){pointlessFeedbackSound();render();$('#pointless-answer')?.focus();}break;
   case 'pointless-pass':if(game?.game==='pointless'){pointlessPass(game,performance.now());pointlessFeedbackSound();render();}break;
   case 'pointless-correct':if(game?.game==='pointless'){if(pointlessCorrect(game,Number(el.dataset.player),$('#pointless-match-'+el.dataset.player).value))sound('lock');render();}break;
+  case 'pointless-copy-report':await copyPointlessReport(el);break;
   case 'pointless-void':if(game?.game==='pointless'&&pointlessVoidRound(game)){toast('Alle point fra denne runde er fjernet.');render();}break;
   case 'join-touch':if(roster){roster=newRoster(roster.count,'keyboard');for(let i=0;i<roster.count;i++)claimController(roster,{player:i,type:'buzz',source:'keyboard'});config.keyboard=true;render();}break;
   case 'join-count':{const count=Number(el.dataset.count);if(selectedGame==='guru'&&count<2){toast('Vennekender kræver mindst to spillere eller hold, så nogen kan gætte.');break;}if(pendingResume&&count!==pendingResume.players.length){toast('Det gemte spil har '+pendingResume.players.length+' spillere. Vælg samme antal for at fortsætte.');break;}roster=newRoster(count,roster?.inputMode||'hardware');config.count=count;write('quizklub-config',config);render();break;}

@@ -78,3 +78,9 @@
 .sand-delta.up{background:#2f7a4b}
 @keyframes delta-pop{0%{opacity:0;transform:translateY(10px) scale(.5)}14%{opacity:1;transform:translateY(0) scale(1.15)}24%{transform:scale(1)}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.sand-buddy svg,.buddy-sweat,.sand-buddy.sinking,.sand-buddy.rising,.sand-delta{animation:none!important}}
+/* The optional round report stays beside the normal next-round controls. */
+.pointless-report{margin:0 0 16px}
+.pointless-report>[role="status"]{margin-inline-start:.55rem}
+.pointless-report-manual{margin-top:.65rem}
+.pointless-report-manual label{display:block;margin-bottom:.3rem}
+.pointless-report-manual textarea{box-sizing:border-box;width:100%;min-height:8rem;font-size:16px;font-family:inherit;resize:vertical}
