@@ -25,6 +25,9 @@ test('Official alternate soundtrack, character and remake boundaries survive the
  const pref='disney-broad:';
  assert.deepEqual(play(disney,pref+'sange-vaiana-2','Beyond (Reprise)'),play(disney,pref+'sange-vaiana-2','Det fjerne sted'));
  assert.equal(play(disney,pref+'sange-vaiana-2','How Far I’ll Go')[1],100);
+ assert.match(disney.find(q=>q.id===pref+'sange-loever-aladdin').question,/enten .*Aladdin eller .*Løvernes konge/);
+ assert.equal(play(disney,pref+'sange-loever-aladdin','Arabiens Nat')[0],'Arabiens nat');
+ assert.equal(play(disney,pref+'sange-loever-aladdin','En verden af liv')[0],'En verden af liv');
  assert.equal(play(disney,pref+'sange-loever-aladdin','The Morning Report')[0],'Dagens rapport');
  assert.equal(play(disney,pref+'sange-loever-aladdin','Speechless')[1],100);
  assert.equal(play(disney,pref+'figurer-foelelser-inderst-inde-2','Embarrassment')[0],'Flove');

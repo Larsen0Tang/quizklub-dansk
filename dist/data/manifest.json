@@ -626,7 +626,7 @@
           "count": 2
         }
       ],
-      "dataRevision": "pointless-spiltest-1"
+      "dataRevision": "pointless-spiltest-2"
     },
     {
       "id": "pointless-mixed",
@@ -752,7 +752,7 @@
         "Svær": 1000,
         "Ekspert": 500
       },
-      "dataRevision": "pointless-spiltest-1"
+      "dataRevision": "pointless-spiltest-2"
     },
     {
       "id": "dreamworks-pointless",
@@ -771,7 +771,7 @@
         }
       ],
       "kind": "rarity",
-      "dataRevision": "pointless-spiltest-1"
+      "dataRevision": "pointless-spiltest-2"
     },
     {
       "id": "pointless-animation",
@@ -799,7 +799,7 @@
         }
       ],
       "kind": "rarity",
-      "dataRevision": "pointless-spiltest-1"
+      "dataRevision": "pointless-spiltest-2"
     }
   ]
 }

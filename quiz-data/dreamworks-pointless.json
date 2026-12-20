@@ -813,7 +813,8 @@
     "sourceUrl": "https://www.dreamworks.com/movies/madagascar-escape-2-africa",
     "sourceUrls": [
       "https://www.dreamworks.com/movies/madagascar-escape-2-africa",
-      "https://www.dreamworks.com/movies/penguins-of-madagascar"
+      "https://www.dreamworks.com/movies/penguins-of-madagascar",
+      "https://www.nfbio.dk/film/pingvinerne-fra-madagascar"
     ],
     "studioLabel": "DREAMWORKS",
     "closedSet": true,
@@ -883,7 +884,8 @@
         "id": "dreamworks:madagascar-animals:8",
         "text": "Menig",
         "aliases": [
-          "Private"
+          "Private",
+          "Rekrut"
         ],
         "score": 3,
         "estimated_score": 3,
