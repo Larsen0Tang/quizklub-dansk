@@ -68,13 +68,15 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
   // The standard bank has many more generated spelling clues than fact cards.
   // Don't sample by raw card count: balance subjects and take fact cards first.
   const formula=q=>q.name_based===true||/bogstav|titel|årtier|årstal|udgivelsesår|filmår|klassikere|nyere film/.test(q.theme||'');
-  // Hand-made party questions (family without ":") are the most fun: about 40 % of a game.
-  const hand=q=>!!q.family&&!String(q.family).includes(":"),handTarget=Math.ceil(count*0.4);let handTaken=0;
+  // Hand-made category questions (family without ":") are the most fun: about 70 % of a game.
+  // Of the letter puzzles, position and letter-combination ones ("S som næstsidste bogstav") come last.
+  const hand=q=>!!q.family&&!String(q.family).includes(":"),handTarget=Math.ceil(count*0.7);let handTaken=0;
+  const fiddly=q=>/:(pos|double|same|startend|lacks|both|endhas|startlen|pre)$/.test(String(q.family||''));
   const seenCategories=new Map(),seenLevels=new Map();
   const candidates=[...groups].flatMap(([group,items])=>items.map(q=>({group,q})));
   while(deck.length<count&&candidates.length){
    const wantHand=handTaken<handTarget;
-   candidates.sort((a,b)=>(wantHand?Number(hand(b.q))-Number(hand(a.q)):0) || Number(formula(a.q))-Number(formula(b.q)) ||
+   candidates.sort((a,b)=>(wantHand?Number(hand(b.q))-Number(hand(a.q)):0) || Number(fiddly(a.q))-Number(fiddly(b.q)) || Number(formula(a.q))-Number(formula(b.q)) ||
     (seenCategories.get(a.group)||0)-(seenCategories.get(b.group)||0) ||
     (seenLevels.get(a.q.difficulty)||0)-(seenLevels.get(b.q.difficulty)||0));
    const {group,q}=candidates.shift();

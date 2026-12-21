@@ -13,6 +13,7 @@ import * as L from './lists.mjs';
 import * as L2 from './lists2.mjs';
 import * as L3 from './lists3.mjs';
 import * as L4 from './lists4.mjs';
+import * as L5 from './lists5.mjs';
 import { expandPointlessPack } from '../../dist/pointless-bank.js';
 import { reviewedQuestion } from '../../dist/question-review.js';
 import * as F from './fame.mjs';
@@ -195,8 +196,28 @@ const U = {
   dkisland: { items: fromList(L3.DK_ISLANDS), noun: 'en dansk ø med fastboende', category: 'Danmark', scope: 'Danske øer, hvor der bor folk i dag (inkl. Sjælland, Fyn og Vendsyssel-Thy). Grønland og Færøerne tæller ikke; ubeboede øer som Saltholm og Sprogø heller ikke.', slices: true, min: 5, level: 3 },
   andersen: { items: fromList(L3.ANDERSEN), noun: 'et eventyr af H.C. Andersen', category: 'Kultur og litteratur', scope: 'Eventyr og historier skrevet af H.C. Andersen. Brødrene Grimms eventyr (fx Rødhætte, Askepot) tæller ikke.', slices: true, min: 5, level: 3 }
 };
-// Fun closed party lists (lists4.mjs).
+// Fun closed party lists (lists4.mjs, lists5.mjs).
 Object.assign(U, {
+  turtle: { items: fromList(L5.TURTLES), noun: "en Ninja Turtle", category: "Film og tv", scope: "De fire Teenage Mutant Ninja Turtles og deres mester, rotten Splinter. April O’Neil tæller ikke.", level: 1, min: 5 },
+  avenger: { items: fromList(L5.AVENGERS), noun: "en af de første Avengers", category: "Film og tv", scope: "De seks Avengers i filmen The Avengers (2012). Heltenavn eller rigtigt navn. Senere medlemmer som Spider-Man tæller ikke.", level: 2, min: 5 },
+  scooby: { items: fromList(L5.SCOOBY), noun: "et medlem af Scooby-Doo-banden", category: "Film og tv", scope: "De fem i Mystery Inc.: Scooby-Doo, Shaggy, Fred, Daphne og Velma. Scrappy-Doo tæller ikke.", level: 1, min: 5 },
+  bondactor: { items: fromList(L5.BOND_ACTORS), noun: "en James Bond-skuespiller", category: "Film og tv", scope: "De seks skuespillere, der har spillet Bond i de officielle Eon-film (1962–2021). Efternavn er nok.", level: 2, min: 5 },
+  reindeer: { items: fromList(L5.REINDEER), noun: "et af julemandens rensdyr", category: "Hverdag og leg", scope: "Julemandens ni rensdyr fra digtet og sangen: Rudolf og de otte andre (engelske navne).", level: 2, min: 5 },
+  bigfive: { items: fromList(L5.BIG_FIVE), noun: "et af »The Big Five«", category: "Dyr", scope: "Safariens »Big Five«: løve, leopard, elefant, næsehorn og bøffel.", level: 2, min: 5 },
+  platonic: { items: fromList(L5.PLATONIC), noun: "et platonisk legeme", category: "Tal og matematik", scope: "De fem regulære polyedre (platoniske legemer).", level: 4, min: 5 },
+  sin: { items: fromList(L5.SINS), noun: "en af de syv dødssynder", category: "Kultur og litteratur", scope: "De syv dødssynder: hovmod, grådighed, misundelse, vrede, utugt, frådseri og dovenskab. Almindelige danske synonymer tæller.", level: 2, min: 5 },
+  apostle: { items: fromList(L5.APOSTLES), noun: "en af Jesu tolv apostle", category: "Kultur og litteratur", scope: "De tolv apostle i Det Nye Testamente. Jakob og Simon dækker begge apostle med det navn. Paulus var ikke en af de tolv.", level: 3, min: 5 },
+  ausstate: { items: fromList(L5.AUS_STATES), noun: "en australsk delstat eller et territorium", category: "Lande og flag", scope: "Australiens seks delstater og to fastlandsterritorier. Dansk eller engelsk navn.", level: 3, min: 5 },
+  coin: { items: fromList(L5.DK_COINS), noun: "en dansk mønt", category: "Danmark", scope: "De seks danske mønter i omløb: 50 øre, 1, 2, 5, 10 og 20 kroner. Tallet er nok.", level: 1, min: 5 },
+  note: { items: fromList(L5.DK_NOTES), noun: "en dansk pengeseddel", category: "Danmark", scope: "De fem danske pengesedler: 50, 100, 200, 500 og 1000 kroner. Tallet er nok.", level: 1, min: 5 },
+  ptype: { items: fromList(L5.POKE_TYPES), noun: "en Pokémon-type", category: "Spil og popkultur", scope: "De 18 typer i Pokémon-spillene. Engelsk eller dansk navn.", level: 3, min: 5 },
+  pawpatrol: { items: fromList(L5.PAW_PATROL), noun: "en Paw Patrol-figur fra første sæson", category: "Film og tv", scope: "Ryder og de seks oprindelige hvalpe: Chase, Marshall, Skye, Rubble, Rocky og Zuma. Senere hvalpe som Everest tæller ikke.", level: 1, min: 5 },
+  bsb: { items: fromList(L5.BACKSTREET), noun: "et medlem af Backstreet Boys", category: "Musik og underholdning", scope: "De fem medlemmer af Backstreet Boys. Fornavn eller fulde navn.", level: 2, min: 5 },
+  ocean: { items: fromList(L5.OCEANS), noun: "et verdenshav", category: "Lande og flag", scope: "De fem verdenshave. Middelhavet, Nordsøen og andre randhave tæller ikke.", level: 1, min: 5 },
+  fabsix: { items: fromList(L5.FAB_SIX), noun: "en af Disneys »seks store«", category: "Film og tv", scope: "Disneys klassiske seks: Mickey, Minnie, Anders And, Andersine, Fedtmule og Pluto. Rip, Rap, Rup og Joakim tæller ikke.", level: 1, min: 5 },
+  peppa: { items: fromList(L5.PEPPA), noun: "et medlem af familien Gris", category: "Film og tv", scope: "Familien Gris i Gurli Gris (Peppa Pig): Gurli, Gustav, Mor og Far Gris samt Bedstemor og Bedstefar Gris.", level: 1, min: 5 },
+  olsengang: { items: fromList(L5.OLSEN_GANG), noun: "en fra Olsen-Banden eller Kjelds familie", category: "Film og tv", scope: "Banden (Egon, Benny og Kjeld) samt Kjelds kone Yvonne og søn Børge. Dynamit-Harry tæller ikke.", level: 1, min: 5 },
+  royalkid: { items: fromList(L5.ROYAL_KIDS), noun: "et medlem af kongefamilien på Amalienborg", category: "Danmark", scope: "Kong Frederik X, dronning Mary og deres fire børn. Fornavn er nok. Dronning Margrethe og prins Joachims familie tæller ikke.", level: 1, min: 5 },
   olsen: { items: fromList(L4.OLSEN), noun: "en Olsen-Banden-film", category: "Film og tv", scope: "De 14 danske Olsen-Banden-film fra 1968 til 1998. Norske og svenske versioner tæller ikke.", level: 2, min: 5 },
   hpbook: { items: fromList(L4.HP_BOOKS), noun: "en Harry Potter-bog", category: "Film og tv", scope: "De 7 Harry Potter-romaner af J.K. Rowling. Dansk eller engelsk titel; »Harry Potter og« kan udelades.", level: 2, min: 5 },
   weasley: { items: fromList(L4.WEASLEY), noun: "et medlem af familien Weasley", category: "Film og tv", scope: "Molly og Arthur Weasley og deres syv børn. Svigerbørn og børnebørn tæller ikke. Fornavn er nok.", level: 2, min: 5 },
@@ -340,6 +361,44 @@ whole("ring", "Sport", "fun-ring", "fun_ring", "Nævn en af farverne i de olympi
 whole("pooh", "Film og tv", "fun-pooh", "fun_pooh", "Nævn en figur fra Peter Plys og Hundredemeterskoven.", U.pooh.scope);
 whole("starwars", "Film og tv", "fun-starwars", "fun_starwars", "Nævn en af de ni film i Star Wars-hovedsagaen (Episode I–IX).", U.starwars.scope);
 whole("weekday", "Sprog og bogstaver", "fun-weekday", "fun_weekday", "Nævn en af ugens syv dage.", U.weekday.scope);
+whole("turtle", "Film og tv", "fun-turtle", "fun_turtle", "Nævn en af Ninja Turtles eller deres mester.", U.turtle.scope);
+whole("avenger", "Film og tv", "fun-avenger", "fun_avenger", "Nævn en af de seks Avengers fra den første Avengers-film (2012).", U.avenger.scope);
+whole("scooby", "Film og tv", "fun-scooby", "fun_scooby", "Nævn et medlem af Scooby-Doo-banden (Mystery Inc.).", U.scooby.scope);
+whole("bondactor", "Film og tv", "fun-bondactor", "fun_bondactor", "Nævn en skuespiller, der har spillet James Bond i de officielle film.", U.bondactor.scope);
+whole("reindeer", "Hverdag og leg", "fun-reindeer", "fun_reindeer", "Nævn et af julemandens ni rensdyr.", U.reindeer.scope);
+whole("bigfive", "Dyr", "fun-bigfive", "fun_bigfive", "Nævn et af safariens »Big Five«-dyr.", U.bigfive.scope);
+whole("platonic", "Tal og matematik", "fun-platonic", "fun_platonic", "Nævn et af de fem platoniske legemer.", U.platonic.scope);
+whole("sin", "Kultur og litteratur", "fun-sin", "fun_sin", "Nævn en af de syv dødssynder.", U.sin.scope);
+whole("apostle", "Kultur og litteratur", "fun-apostle", "fun_apostle", "Nævn en af Jesu tolv apostle.", U.apostle.scope);
+whole("ausstate", "Lande og flag", "fun-ausstate", "fun_ausstate", "Nævn en australsk delstat eller et af de to fastlandsterritorier.", U.ausstate.scope);
+whole("coin", "Danmark", "fun-coin", "fun_coin", "Nævn en dansk mønt, der er i omløb i dag (værdien).", U.coin.scope);
+whole("note", "Danmark", "fun-note", "fun_note", "Nævn en dansk pengeseddel (værdien).", U.note.scope);
+whole("ptype", "Spil og popkultur", "fun-ptype", "fun_ptype", "Nævn en af de 18 typer i Pokémon.", U.ptype.scope);
+whole("pawpatrol", "Film og tv", "fun-pawpatrol", "fun_pawpatrol", "Nævn Ryder eller en af de seks første hvalpe i Paw Patrol.", U.pawpatrol.scope);
+whole("bsb", "Musik og underholdning", "fun-bsb", "fun_bsb", "Nævn et medlem af Backstreet Boys.", U.bsb.scope);
+whole("ocean", "Lande og flag", "fun-ocean", "fun_ocean", "Nævn et af de fem verdenshave.", U.ocean.scope);
+whole("fabsix", "Film og tv", "fun-fabsix", "fun_fabsix", "Nævn en af Disneys seks klassiske figurer (Mickey og vennerne).", U.fabsix.scope);
+whole("peppa", "Film og tv", "fun-peppa", "fun_peppa", "Nævn et medlem af familien Gris fra Gurli Gris (forældre, børn og bedsteforældre).", U.peppa.scope);
+whole("olsengang", "Film og tv", "fun-olsengang", "fun_olsengang", "Nævn en af de tre i Olsen-Banden eller en fra Kjelds familie.", U.olsengang.scope);
+whole("royalkid", "Danmark", "fun-royalkid", "fun_royalkid", "Nævn kong Frederik, dronning Mary eller et af deres fire børn.", U.royalkid.scope);
+// Closed country groups, checked against the full country list.
+const addCountrySet = (id, codes, question, scope, level) => {
+  const set = new Set(codes.split(' ')), found = countries.filter(c => set.has(c.code)).length;
+  if (found !== set.size) throw new Error(`country set ${id}: ${found}/${set.size} codes found`);
+  add({ ...C, family: 'country-' + id, id: 'country_set_' + id, question, scope, level, min: 5, filter: e => set.has(e.code) });
+};
+addCountrySet("g7", "USA JPN DEU GBR FRA ITA CAN", "Nævn et af G7-landene.", "G7: USA, Japan, Tyskland, Storbritannien, Frankrig, Italien og Canada. EU tæller ikke som land.", 2);
+addCountrySet("unp5", "USA RUS CHN GBR FRA", "Nævn et af de fem permanente medlemmer af FN’s Sikkerhedsråd.", "De fem med vetoret: USA, Rusland, Kina, Storbritannien og Frankrig.", 2);
+addCountrySet("german", "DEU AUT CHE LIE LUX BEL", "Nævn et land, hvor tysk er et officielt sprog på landsplan.", "Tyskland, Østrig, Schweiz, Liechtenstein, Luxembourg og Belgien. Regionale sprog (fx Sydtyrol i Italien) tæller ikke.", 2);
+addCountrySet("nordic", "DNK NOR SWE FIN ISL", "Nævn et af de fem nordiske lande.", "Danmark, Norge, Sverige, Finland og Island. Færøerne, Grønland og Åland er ikke selvstændige lande.", 1);
+addCountrySet("equator", "ECU COL BRA STP GAB COG COD UGA KEN SOM MDV IDN KIR", "Nævn et land, som ækvator går igennem.", "De 13 lande, hvis land eller farvand ækvator krydser: Ecuador, Colombia, Brasilien, São Tomé og Príncipe, Gabon, Republikken Congo, DR Congo, Uganda, Kenya, Somalia, Maldiverne, Indonesien og Kiribati.", 3);
+addCountrySet("danube", "DEU AUT SVK HUN HRV SRB ROU BGR MDA UKR", "Nævn et land, som floden Donau løber igennem eller langs.", "De ti lande ved Donau: Tyskland, Østrig, Slovakiet, Ungarn, Kroatien, Serbien, Rumænien, Bulgarien, Moldova og Ukraine.", 3);
+addCountrySet("baltic", "DNK SWE FIN RUS EST LVA LTU POL DEU", "Nævn et land med kyst til Østersøen.", "De ni lande med kyst til Østersøen (inkl. Den Botniske og Finske Bugt). Kattegat og Øresund regnes med til Østersøen.", 2);
+addCountrySet("med", "ESP FRA MCO ITA SVN HRV BIH MNE ALB GRC TUR SYR LBN ISR PSE EGY LBY TUN DZA MAR MLT CYP", "Nævn et land med kyst til Middelhavet.", "De 22 lande med kyst til Middelhavet, inkl. Adriaterhavet og Det Ægæiske Hav (Palæstina via Gaza). Kyst til Sortehavet eller Atlanterhavet alene tæller ikke.", 2);
+addCountrySet("spanish", "ESP MEX COL ARG PER VEN CHL ECU GTM CUB BOL DOM HND PRY SLV NIC CRI PAN URY GNQ", "Nævn et land, hvor spansk er officielt sprog.", "De 20 lande med spansk som officielt sprog. Puerto Rico er ikke et selvstændigt land; i USA og Andorra er spansk ikke officielt på landsplan.", 2);
+addCountrySet("portuguese", "PRT BRA AGO MOZ CPV GNB STP TLS GNQ", "Nævn et land, hvor portugisisk er officielt sprog.", "De ni lande med portugisisk som officielt sprog: Portugal, Brasilien, Angola, Mozambique, Kap Verde, Guinea-Bissau, São Tomé og Príncipe, Østtimor og Ækvatorialguinea. Macao er ikke et land.", 3);
+addCountrySet("euro", "AUT BEL HRV CYP EST FIN FRA DEU GRC IRL ITA LVA LTU LUX MLT NLD PRT SVK SVN ESP BGR", "Nævn et EU-land, der har euro som valuta.", "Eurozonen i 2026: de 21 EU-lande med euro (Bulgarien fra 2026). Lande uden for EU, der bruger euro (fx Monaco og Montenegro), tæller ikke.", 2);
+addCountrySet("brics", "BRA RUS IND CHN ZAF", "Nævn et af de fem oprindelige BRICS-lande.", "B-R-I-C-S: Brasilien, Rusland, Indien, Kina og Sydafrika. Senere medlemmer tæller ikke.", 2);
 whole("taste", "Mad og drikke", "fun-taste", "fun_taste", "Nævn en af de fem grundsmage.", U.taste.scope);
 whole("solfege", "Musik og underholdning", "fun-solfege", "fun_solfege", "Nævn en af tonerne i do-re-mi-skalaen.", U.solfege.scope);
 whole('matador', 'Hverdag og leg', 'matador', 'matador_streets', 'Nævn en gade eller plads fra brætspillet Matador.', 'De 22 gader og pladser på den klassiske danske Matador-plade. Rederier, bryggerier og felter som »Start« tæller ikke.');

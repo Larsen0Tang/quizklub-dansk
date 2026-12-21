@@ -20,7 +20,7 @@ test('a standard game mixes in hand-made questions instead of only letter puzzle
  for(let seed=1;seed<=8;seed++){
   let x=seed;const rng=()=>(x=(x*16807)%2147483647)/2147483647;
   const deck=pointlessDeck(bank,{pointlessRounds:10},rng);
-  assert(deck.filter(hand).length>=4,'seed '+seed+': only '+deck.filter(hand).length+' hand-made questions');
+  assert(deck.filter(hand).length>=6,'seed '+seed+': only '+deck.filter(hand).length+' hand-made questions');
   assert.equal(new Set(deck.map(q=>q.family)).size,deck.length);
  }
 });
