@@ -17,6 +17,7 @@ En indbygget app-browser kan ikke nødvendigvis åbne lokale HTML-filer. Brug di
 SPIL
 The Questionable World Tour: Rejs mellem 15 emner og evner, saml fire stempler, og vind finalen i centrum.
 Pointless: Skriv sjældne svar på tur. Laveste samlede score vinder; forkert svar koster 100.
+Sandgraven er hele scenen: spørgsmålet svæver ovenpå som et kort, og efter nedtællingen falder figuren den mængde point ned i sandet og reagerer, når den lander. Omkring 40 % af et standardspil er håndlavede festspørgsmål med lukkede facitlister (fx Olsen-Banden-film, Harry Potter-bøger, Friends, verdens syv underværker, regnbuens farver), resten er fakta- og bogstavkort.
 Unqualified Heroes: Samarbejd om tre forgrenede kategoriveje, fælles liv og monsterkampe.
 Sue the Quizmaster: Besvar quizzen, fang værtens synlige snyd med rød buzzer, og saml beviser.
 Milliontrappen: 15 trin. Konkurrence med udgåede spillere eller fælles flertalsvalg.

@@ -12,6 +12,9 @@ import fs from 'node:fs';
 import * as L from './lists.mjs';
 import * as L2 from './lists2.mjs';
 import * as L3 from './lists3.mjs';
+import * as L4 from './lists4.mjs';
+import { expandPointlessPack } from '../../dist/pointless-bank.js';
+import { reviewedQuestion } from '../../dist/question-review.js';
 import * as F from './fame.mjs';
 const H = JSON.parse(fs.readFileSync(new URL('./harvest.json', import.meta.url), 'utf8'));
 
@@ -192,6 +195,31 @@ const U = {
   dkisland: { items: fromList(L3.DK_ISLANDS), noun: 'en dansk ø med fastboende', category: 'Danmark', scope: 'Danske øer, hvor der bor folk i dag (inkl. Sjælland, Fyn og Vendsyssel-Thy). Grønland og Færøerne tæller ikke; ubeboede øer som Saltholm og Sprogø heller ikke.', slices: true, min: 5, level: 3 },
   andersen: { items: fromList(L3.ANDERSEN), noun: 'et eventyr af H.C. Andersen', category: 'Kultur og litteratur', scope: 'Eventyr og historier skrevet af H.C. Andersen. Brødrene Grimms eventyr (fx Rødhætte, Askepot) tæller ikke.', slices: true, min: 5, level: 3 }
 };
+// Fun closed party lists (lists4.mjs).
+Object.assign(U, {
+  olsen: { items: fromList(L4.OLSEN), noun: "en Olsen-Banden-film", category: "Film og tv", scope: "De 14 danske Olsen-Banden-film fra 1968 til 1998. Norske og svenske versioner tæller ikke.", level: 2, min: 5 },
+  hpbook: { items: fromList(L4.HP_BOOKS), noun: "en Harry Potter-bog", category: "Film og tv", scope: "De 7 Harry Potter-romaner af J.K. Rowling. Dansk eller engelsk titel; »Harry Potter og« kan udelades.", level: 2, min: 5 },
+  weasley: { items: fromList(L4.WEASLEY), noun: "et medlem af familien Weasley", category: "Film og tv", scope: "Molly og Arthur Weasley og deres syv børn. Svigerbørn og børnebørn tæller ikke. Fornavn er nok.", level: 2, min: 5 },
+  friends: { items: fromList(L4.FRIENDS), noun: "en af de seks venner i Friends", category: "Film og tv", scope: "De seks hovedpersoner i tv-serien Friends (1994–2004). Fornavn er nok.", level: 2, min: 5 },
+  simpson: { items: fromList(L4.SIMPSONS), noun: "et medlem af familien Simpson", category: "Film og tv", scope: "De fem i kernefamilien Simpson. Bedstefar Abe og tanterne tæller ikke.", level: 1, min: 5 },
+  rainbow: { items: fromList(L4.RAINBOW), noun: "en farve i regnbuen", category: "Hverdag og leg", scope: "De syv klassiske regnbuefarver: rød, orange, gul, grøn, blå, indigo og violet.", level: 1, min: 5 },
+  sense: { items: fromList(L4.SENSES), noun: "en af de fem sanser", category: "Krop og sundhed", scope: "De fem klassiske sanser: syn, hørelse, lugtesans, smagssans og følesans.", level: 1, min: 5 },
+  finger: { items: fromList(L4.FINGERS), noun: "en finger", category: "Krop og sundhed", scope: "Hændernes fem fingre med deres danske navne.", level: 1, min: 5 },
+  wonder: { items: fromList(L4.WONDERS_OLD), noun: "et af den antikke verdens syv underværker", category: "Historie", scope: "Oldtidens syv underværker. Kun Keopspyramiden står endnu.", level: 3, min: 5 },
+  newwonder: { items: fromList(L4.WONDERS_NEW), noun: "et af verdens nye syv underværker", category: "Historie", scope: "De »nye syv underværker« fra afstemningen i 2007.", level: 2, min: 5 },
+  piece: { items: fromList(L4.CHESS_PIECES), noun: "en skakbrik", category: "Hverdag og leg", scope: "De seks slags brikker i skak. Springer kaldes også hest.", level: 1, min: 5 },
+  cz: { items: fromList(L4.CHINESE_ZODIAC), noun: "et dyr i den kinesiske dyrekreds", category: "Hverdag og leg", scope: "De 12 dyr i den kinesiske dyrekreds.", level: 2, min: 5 },
+  continent: { items: fromList(L4.CONTINENTS), noun: "et kontinent", category: "Lande og flag", scope: "De syv kontinenter: Europa, Asien, Afrika, Nordamerika, Sydamerika, Oceanien/Australien og Antarktis.", level: 1, min: 5 },
+  dkregion: { items: fromList(L4.DK_REGIONS), noun: "en dansk region", category: "Danmark", scope: "Danmarks fem regioner siden 2007.", level: 2, min: 5 },
+  onedirection: { items: fromList(L4.ONE_DIRECTION), noun: "et medlem af One Direction", category: "Musik og underholdning", scope: "De fem medlemmer af One Direction (Zayn Malik tæller med). Fornavn eller efternavn.", level: 2, min: 5 },
+  m31: { items: fromList(L4.MONTHS_31), noun: "en måned med 31 dage", category: "Sprog og bogstaver", scope: "De syv måneder med 31 dage.", level: 1, min: 5 },
+  ring: { items: fromList(L4.OLYMPIC_RINGS), noun: "en farve i de olympiske ringe", category: "Sport", scope: "Ringenes fem farver: blå, gul, sort, grøn og rød. Den hvide baggrund tæller ikke.", level: 2, min: 5 },
+  pooh: { items: fromList(L4.POOH), noun: "en figur fra Peter Plys", category: "Film og tv", scope: "Figurerne fra A.A. Milnes bøger om Peter Plys (Hundredemeterskoven). Hvalpen og Lumpy fra senere film tæller ikke.", level: 1, min: 5 },
+  starwars: { items: fromList(L4.STAR_WARS), noun: "en Star Wars-film fra hovedsagaen", category: "Film og tv", scope: "De ni film i Skywalker-sagaen (Episode I–IX). Spin-offs som Rogue One tæller ikke. Dansk eller engelsk titel eller episodenummer.", level: 3, min: 5 },
+  weekday: { items: fromList(L4.WEEKDAYS), noun: "en ugedag", category: "Sprog og bogstaver", scope: "Ugens syv dage på dansk.", level: 1, min: 5 },
+  taste: { items: fromList(L4.TASTES), noun: "en grundsmag", category: "Mad og drikke", scope: "De fem grundsmage: sød, sur, salt, bitter og umami.", level: 2, min: 5 },
+  solfege: { items: fromList(L4.SOLFEGE), noun: "en tone i do-re-mi-skalaen", category: "Musik og underholdning", scope: "Solmisationens syv toner: do, re, mi, fa, sol, la, ti (si).", level: 2, min: 5 },
+});
 // Unions of everyday lists give new, broad letter questions.
 const union = (...keys) => keys.flatMap(k => U[k].items.filter(e => !e.decoy));
 Object.assign(U, {
@@ -287,6 +315,28 @@ add({ u: 'uspres', category: 'Historie', family: 'uspres', id: 'uspres_all', que
 add({ u: 'nobel', category: 'Videnskab og rummet', family: 'nobel', id: 'nobel_dk', question: 'Nævn en dansker, der har fået en Nobelpris.', scope: 'Nobelpristagere til og med 2025, der er født i Kongeriget Danmark (inkl. Sigrid Undset, født i Kalundborg).', filter: () => true });
 // Lists.
 const whole = (u, category, family, id, question, scope, extra = {}) => add({ u, category, family, id, question, scope, filter: e => !e.decoy, ...extra });
+whole("olsen", "Film og tv", "fun-olsen", "fun_olsen", "Nævn en af de danske Olsen-Banden-film.", U.olsen.scope);
+whole("hpbook", "Film og tv", "fun-hpbook", "fun_hpbook", "Nævn en af de syv Harry Potter-bøger.", U.hpbook.scope);
+whole("weasley", "Film og tv", "fun-weasley", "fun_weasley", "Nævn et medlem af familien Weasley i Harry Potter (forældre og børn).", U.weasley.scope);
+whole("friends", "Film og tv", "fun-friends", "fun_friends", "Nævn en af de seks hovedpersoner i Friends.", U.friends.scope);
+whole("simpson", "Film og tv", "fun-simpson", "fun_simpson", "Nævn et medlem af familien Simpson (de fem i huset).", U.simpson.scope);
+whole("rainbow", "Hverdag og leg", "fun-rainbow", "fun_rainbow", "Nævn en af regnbuens syv farver.", U.rainbow.scope);
+whole("sense", "Krop og sundhed", "fun-sense", "fun_sense", "Nævn en af de fem sanser.", U.sense.scope);
+whole("finger", "Krop og sundhed", "fun-finger", "fun_finger", "Nævn en af håndens fem fingre ved navn.", U.finger.scope);
+whole("wonder", "Historie", "fun-wonder", "fun_wonder", "Nævn et af oldtidens syv underværker.", U.wonder.scope);
+whole("newwonder", "Historie", "fun-newwonder", "fun_newwonder", "Nævn et af verdens nye syv underværker (kåret i 2007).", U.newwonder.scope);
+whole("piece", "Hverdag og leg", "fun-piece", "fun_piece", "Nævn en slags brik i skak.", U.piece.scope);
+whole("cz", "Hverdag og leg", "fun-cz", "fun_cz", "Nævn et af de 12 dyr i den kinesiske dyrekreds.", U.cz.scope);
+whole("continent", "Lande og flag", "fun-continent", "fun_continent", "Nævn et af verdens syv kontinenter.", U.continent.scope);
+whole("dkregion", "Danmark", "fun-dkregion", "fun_dkregion", "Nævn en af Danmarks fem regioner.", U.dkregion.scope);
+whole("onedirection", "Musik og underholdning", "fun-onedirection", "fun_onedirection", "Nævn et medlem af One Direction.", U.onedirection.scope);
+whole("m31", "Sprog og bogstaver", "fun-m31", "fun_m31", "Nævn en måned med 31 dage.", U.m31.scope);
+whole("ring", "Sport", "fun-ring", "fun_ring", "Nævn en af farverne i de olympiske ringe.", U.ring.scope);
+whole("pooh", "Film og tv", "fun-pooh", "fun_pooh", "Nævn en figur fra Peter Plys og Hundredemeterskoven.", U.pooh.scope);
+whole("starwars", "Film og tv", "fun-starwars", "fun_starwars", "Nævn en af de ni film i Star Wars-hovedsagaen (Episode I–IX).", U.starwars.scope);
+whole("weekday", "Sprog og bogstaver", "fun-weekday", "fun_weekday", "Nævn en af ugens syv dage.", U.weekday.scope);
+whole("taste", "Mad og drikke", "fun-taste", "fun_taste", "Nævn en af de fem grundsmage.", U.taste.scope);
+whole("solfege", "Musik og underholdning", "fun-solfege", "fun_solfege", "Nævn en af tonerne i do-re-mi-skalaen.", U.solfege.scope);
 whole('matador', 'Hverdag og leg', 'matador', 'matador_streets', 'Nævn en gade eller plads fra brætspillet Matador.', 'De 22 gader og pladser på den klassiske danske Matador-plade. Rederier, bryggerier og felter som »Start« tæller ikke.');
 whole('usstate', 'Lande og flag', 'usstate', 'usstate_all', 'Nævn en amerikansk delstat.', U.usstate.scope);
 whole('uscapital', 'Lande og flag', 'uscapital', 'uscapital_all', 'Nævn en hovedstad i en amerikansk delstat.', U.uscapital.scope);
@@ -551,11 +601,14 @@ const scopes = [...new Set(out.map(q => q.scope))], categories = [...new Set(out
 const sIdx = new Map(scopes.map((s, i) => [s, i])), cIdx = new Map(categories.map((s, i) => [s, i]));
 const compact = out.map(q => ({ i: q.id.slice(5), f: q.family, c: cIdx.get(q.category), q: q.question, s: sIdx.get(q.scope), u: q.universe, ...(q.name_based ? { n: 1 } : {}), d: q.difficulty, a: q.answers.flatMap(([id, sc]) => [uIndex[q.universe].get(id), sc]) }));
 fs.writeFileSync(new URL('../../dist/data/pointless-sand.json', import.meta.url), JSON.stringify({ format: 'pointless-sand-3', difficulties: DNAME, universes, scopes, categories, questions: compact }));
+// Questions paused by review (needsReview) stay in the file but are not played by default.
+const paused = expandPointlessPack(JSON.parse(fs.readFileSync(new URL('../../dist/data/pointless-sand.json', import.meta.url), 'utf8'))).map(reviewedQuestion).filter(q => q.needsReview);
+const pausedDisney = paused.filter(q => /disney/i.test(q.id + q.family)).length;
 const manifestUrl = new URL('../../dist/data/manifest.json', import.meta.url), manifest = JSON.parse(fs.readFileSync(manifestUrl, 'utf8'));
 const pack = manifest.packs.find(p => p.id === 'pointless'), cats = {};
 for (const q of out) cats[q.category] = (cats[q.category] || 0) + 1;
 const diffCounts = Object.fromEntries([1, 2, 3, 4].map(d => [DNAME[d], out.filter(q => q.difficulty === d).length]));
-Object.assign(pack, { difficulties: diffCounts, title: 'Pointless · sandgraven', file: 'pointless-sand.json', files: ['pointless-sand.json'], count: out.length, defaultCount: out.length, friendlyCount: out.length, categories: Object.entries(cats).sort(([a], [b]) => a.localeCompare(b, 'da')).map(([name, count]) => ({ name, count, friendlyCount: count })), notes: ['Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).', 'Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.'] });
+Object.assign(pack, { difficulties: diffCounts, title: 'Pointless · sandgraven', file: 'pointless-sand.json', files: ['pointless-sand.json'], count: out.length, defaultCount: out.length - paused.length, friendlyCount: out.length - paused.length, categories: Object.entries(cats).sort(([a], [b]) => a.localeCompare(b, 'da')).map(([name, count]) => ({ name, count, friendlyCount: count })), notes: ['Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).', 'Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.', ...(paused.length ? [`${paused.length} ældre ${pausedDisney === paused.length ? 'Disney-spørgsmål om titelstavning' : 'spørgsmål'} er sat på pause, fordi deres sprogregler ikke gav et entydigt facit.`] : [])] });
 fs.writeFileSync(manifestUrl, JSON.stringify(manifest, null, 1));
 const all = out.flatMap(q => q.answers.map(a => a[1]));
 console.log(warnings.join('\n'));

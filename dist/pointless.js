@@ -68,14 +68,17 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
   // The standard bank has many more generated spelling clues than fact cards.
   // Don't sample by raw card count: balance subjects and take fact cards first.
   const formula=q=>q.name_based===true||/bogstav|titel|årtier|årstal|udgivelsesår|filmår|klassikere|nyere film/.test(q.theme||'');
+  // Hand-made party questions (family without ":") are the most fun: about 40 % of a game.
+  const hand=q=>!!q.family&&!String(q.family).includes(":"),handTarget=Math.ceil(count*0.4);let handTaken=0;
   const seenCategories=new Map(),seenLevels=new Map();
   const candidates=[...groups].flatMap(([group,items])=>items.map(q=>({group,q})));
   while(deck.length<count&&candidates.length){
-   candidates.sort((a,b)=>Number(formula(a.q))-Number(formula(b.q)) ||
+   const wantHand=handTaken<handTarget;
+   candidates.sort((a,b)=>(wantHand?Number(hand(b.q))-Number(hand(a.q)):0) || Number(formula(a.q))-Number(formula(b.q)) ||
     (seenCategories.get(a.group)||0)-(seenCategories.get(b.group)||0) ||
     (seenLevels.get(a.q.difficulty)||0)-(seenLevels.get(b.q.difficulty)||0));
    const {group,q}=candidates.shift();
-   deck.push(q);
+   deck.push(q);if(hand(q))handTaken++;
    seenCategories.set(group,(seenCategories.get(group)||0)+1);
    seenLevels.set(q.difficulty,(seenLevels.get(q.difficulty)||0)+1);
   }
