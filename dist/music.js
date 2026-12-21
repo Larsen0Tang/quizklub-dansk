@@ -56,7 +56,7 @@ export class QuizMusic{
    try{
     // Skip missed music after a sleeping/throttled tab rather than bunching notes together.
     if(scene.next<ctx.currentTime-.15)scene.next=ctx.currentTime+.035;
-    const bpm=scene.name==='pointless-reveal'?112+(this.revealProgress||0)*44:scene.name==='tense'?132:scene.name==='lobby'?104:scene.name==='celebration'?116:({tour:106,pointless:94,million:96,logic:92,potato:124,guru:100,heroes:112,quizmaster:108}[this.game]||108);
+    const bpm=scene.name==='pointless-reveal'?132+(this.revealProgress||0)*72:scene.name==='tense'?132:scene.name==='lobby'?104:scene.name==='celebration'?116:({tour:106,pointless:94,million:96,logic:92,potato:124,guru:100,heroes:112,quizmaster:108}[this.game]||108);
     while(scene.next<ctx.currentTime+.12){this._step(scene,scene.step,scene.next,60/bpm/2);scene.step++;scene.next+=60/bpm/2;}
    }catch{this._stop();}
   };
@@ -99,11 +99,19 @@ export class QuizMusic{
  _step(scene,step,at,eighth){
   const beat=step%8,bar=Math.floor(step/8)%8,chord=QK_MUSIC_CHORDS[bar];
   if(scene.name==='pointless-reveal'){
-   const intensity=this.revealProgress||0;
-   this._tone(scene,[45,52,57,60][step%4],at,eighth*.65,.09,'sine');
-   if(beat%2===0)this._kick(scene,at,.08+intensity*.08);
-   this._tap(scene,at);
-   if(intensity>.7)this._tone(scene,[69,72,76,72][step%4],at,eighth*.45,.04,'triangle');
+   // Countdown: a driving minor ostinato that climbs, rolls and brightens as the sand runs out.
+   const intensity=this.revealProgress||0,lift=Math.floor(intensity*6);
+   const bass=[33,33,45,33,36,33,45,40][beat]+lift;
+   this._tone(scene,bass,at,eighth*.8,.1,'sine');
+   this._tone(scene,bass+12,at,eighth*.35,.035+intensity*.03,'sawtooth');
+   if(beat%2===0)this._kick(scene,at,.13+intensity*.1);
+   if(beat===2||beat===6)this._tap(scene,at,true);
+   if(intensity>.45)this._tap(scene,at,beat%2===1);
+   if(intensity>.8)this._tap(scene,at+eighth/2,true);
+   else this._tap(scene,at+eighth/2);
+   // A held tension note one semitone higher every bar.
+   if(beat===0)this._tone(scene,69+(Math.floor(step/8)%8)+lift,at,eighth*7.5,.035+intensity*.04,'triangle');
+   if(intensity>.35)this._tone(scene,[69,72,76,81,76,72,69,76][beat]+lift,at,eighth*.4,.03+intensity*.04,'square');
    return;
   }
   if(scene.name==='tense'){
@@ -124,7 +132,8 @@ export class QuizMusic{
   if(scene.name==='play'){
    // Distinct original arrangements. Themes never depend on hidden answers or tricks.
    if(this.game==='million'&&beat%2===1)note=null;
-   if(['logic','pointless'].includes(this.game)&&beat%3!==0)note=null;
+   if(this.game==='logic'&&beat%3!==0)note=null;
+   if(this.game==='pointless'&&beat%2===1&&bar%2===0)note=null;
    if(this.game==='guru'&&note!==null)note-=12;
    if(this.game==='heroes'&&note!==null)note+=(bar%2===0?0:-5);
    if(this.game==='potato'&&beat===7)note=79;

@@ -101,7 +101,7 @@ test('A genuinely ambiguous answer asks which meaning was intended, and the choi
 
 test('Name questions use the Danish name; an English name for a country does not satisfy a letter rule',()=>{
  const b=byId('country_start_s');assert.equal(matchPointlessAnswer(b,'Germany').score,100);assert.equal(matchPointlessAnswer(b,'Sweden').matchedId,'country:SWE');
- assert.equal(matchPointlessAnswer(byId('country_start_n'),'Holland').matchedId,'country:NLD');
+ assert.equal(matchPointlessAnswer(byId('country_start_n'),'Holland').score,100);assert.equal(matchPointlessAnswer(byId('country_start_n'),'Nederlandene').matchedId,'country:NLD');
  assert(countryWords.answers.some(a=>a.text==='New Zealand'));assert(!countryWords.answers.some(a=>a.text==='Guinea-Bissau'));
 });
 

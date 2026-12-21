@@ -7,14 +7,19 @@ import { resolvePointlessAnswer } from '../dist/pointless-match.js';
 const pack=JSON.parse(fs.readFileSync(new URL('../dist/data/pointless-sand.json',import.meta.url)));
 const cards=expandPointlessPack(pack);
 const result=(id,text)=>resolvePointlessAnswer(cards.find(q=>q.id==='sand:'+id),text);
-test('country letter cards use the Danish display name, not unrelated spellings of aliases',()=>{
+test('country letter cards judge the Danish name the player types; foreign names follow the Danish standard name',()=>{
  assert.equal(result('country_start_s','Eswatini').status,'incorrect');
- assert.equal(result('country_start_s','Swaziland').status,'incorrect');
+ // Swaziland is the country's former Danish name, and it starts with S.
+ assert.equal(result('country_start_s','Swaziland').status,'matched');
  assert.equal(result('country_start_n','Nederlandene').status,'matched');
- assert.equal(result('country_start_n','Holland').answer?.text,'Nederlandene');
- assert.equal(result('country_start_e','Emiraterne').status,'incorrect');
- assert.equal(result('country_start_d','Emiraterne').answer?.text,'De Forenede Arabiske Emirater');
- assert.ok(cards.find(q=>q.id==='sand:country_start_n').scope.includes('landets danske navn i facit'));
+ // Holland is a Danish name that does not start with N.
+ assert.equal(result('country_start_n','Holland').status,'incorrect');
+ assert.equal(result('country_start_e','Emiraterne').status,'matched');
+ assert.equal(result('country_start_d','Emiraterne').status,'incorrect');
+ assert.equal(result('country_start_d','De Forenede Arabiske Emirater').status,'matched');
+ assert.equal(result('country_start_s','Sweden').answer?.text,'Sverige');
+ assert.equal(result('country_start_s','Germany').status,'incorrect');
+ assert.ok(cards.find(q=>q.id==='sand:country_start_n').scope.includes('det navn, I skriver'));
  for(const q of cards) assert.ok(q.answers.length>=2,q.id);
 });
 test('England does not count as a sovereign country except in expressly scoped football cards',()=>{

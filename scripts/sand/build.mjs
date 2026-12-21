@@ -221,7 +221,12 @@ Object.assign(U, {
   solfege: { items: fromList(L4.SOLFEGE), noun: "en tone i do-re-mi-skalaen", category: "Musik og underholdning", scope: "Solmisationens syv toner: do, re, mi, fa, sol, la, ti (si).", level: 2, min: 5 },
 });
 // Unions of everyday lists give new, broad letter questions.
-const union = (...keys) => keys.flatMap(k => U[k].items.filter(e => !e.decoy));
+// One entry per thing: »kniv« in both kitchen and tools is one answer, and an alias that is
+// another entry's own name (grilltang's »tang«) is dropped.
+const union = (...keys) => {
+  const k = s => s.toLocaleLowerCase('da'), list = keys.flatMap(key => U[key].items.filter(e => !e.decoy)), seen = new Set(), names = new Set(list.map(e => k(e.text)));
+  return list.filter(e => !seen.has(k(e.text)) && seen.add(k(e.text))).map(e => { const aliases = e.aliases.filter(a => !names.has(k(a))); return aliases.length === e.aliases.length ? e : { ...e, aliases, names: e.names.filter(n => n === e.text || !names.has(k(n))) }; });
+};
 Object.assign(U, {
   food: { items: union('fruit', 'veg'), noun: 'en frugt eller grøntsag', category: 'Mad og drikke', scope: U.fruit.scope.split('.')[0] + '. ' + U.veg.scope, slices: true, min: 6, level: 1 },
   home: { items: union('furniture', 'kitchen', 'tool'), noun: 'en ting, man kan finde i et hjem (møbler, køkkenting eller værktøj)', category: 'Hverdag og leg', scope: 'Møbler og indretning, køkkenredskaber og -maskiner samt værktøj og haveredskaber.', slices: true, min: 6, level: 1 },
@@ -543,8 +548,41 @@ const DUP_OK = /^(congo|kongo|rasmussen|bush|georgebush|adams|johnson|roosevelt|
 const SUBSET_IDS = new Set(Object.values(SUBSETS).flat().map(b => b.key));
 const out = [], warnings = [], seenSets = new Set(), seenIds = new Set(), usedUniverses = new Set();
 let rejected = { small: 0, big: 0, noCommon: 0, noDeep: 0, dupe: 0 };
+// Name questions (letters, length, words in the name) are judged on the name the player TYPES:
+// a name that fits is right even if it is an alias (Holland for "starter med H"), and a name that
+// does not fit is wrong even when another name of the same thing would (Nederlandene).
+const abbrev = s => /^[A-ZÆØÅ.]{2,4}$/.test(s);
+// Everything a player may type for a thing; curated Danish names (e.names) are typeable too.
+const typedTerms = e => [...new Set([e.text, ...e.aliases, ...(e.names || [])])];
+function nameAnswers(q, uni) {
+  const answers = [], terms = new Map();
+  for (const e of uni.items) {
+    if (e.decoy) continue;
+    // Only the curated names count for letters (Danish names for countries and capitals, not Athens/Algiers).
+    // Curated names compare without case, spaces and hyphens (Øst-Timor = Østtimor).
+    const squash = s => s.toLocaleLowerCase('da').replace(/[\s-]+/g, '');
+    const all = typedTerms(e), ok = [], curatedKeys = new Set((e.names || all).map(squash)), curated = { has: s => curatedKeys.has(squash(s)) };
+    const fits = s => { const probe = Object.create(e); probe.names = [s]; return q.filter(probe); };
+    // A plural or definite form (hajer, mandariner) only counts when its base form also fits.
+    const lower = all.map(s => s.toLocaleLowerCase('da'));
+    const baseOf = i => lower.find((b, j) => j !== i && b.length >= 2 && lower[i].startsWith(b) && /^(e|er|r|s|n|ne|en|et|erne|ene|ere)$/.test(lower[i].slice(b.length)));
+    // Parenthesised forms and »X Kommune« are descriptions, not names.
+    // »Myanmar (Burma)« is judged as »Myanmar«.
+    const nameLike = s => !abbrev(s) && !/ kommune$/i.test(s), bare = s => s.replace(/\s*\([^)]*\)/g, '').trim();
+    all.forEach((s, i) => { if (!nameLike(s) || !curated.has(s) || !fits(bare(s))) return; const base = baseOf(i); if (base !== undefined && !fits(base)) return; ok.push(i); });
+    // A foreign name (Sweden) identifies the thing: it counts when the Danish standard name fits.
+    const primary = all.indexOf((e.names || [])[0] ?? e.text), standardFits = ok.includes(primary);
+    if (standardFits) all.forEach((s, i) => { if (!curated.has(s) && !ok.includes(i)) ok.push(i); });
+    ok.sort((a, b) => a - b);
+    if (!ok.length) continue;
+    // Known by a side name only: fewer people would think of it.
+    if (!standardFits) { const p = Object.create(e); p.tier = Math.min(e.tier ?? 3, 2); answers.push(p); } else answers.push(e);
+    if (ok.length < all.length) terms.set(e.id, ok);
+  }
+  return { answers, terms };
+}
 for (const q of Q) {
-  const uni = U[q.u]; const answers = uni.items.filter(e => !e.decoy && q.filter(e));
+  const uni = U[q.u]; const named = q.nameBased ? nameAnswers(q, uni) : null; const answers = named ? named.answers : uni.items.filter(e => !e.decoy && q.filter(e));
   if (seenIds.has(q.id)) continue;
   const min = q.min ?? uni.min ?? 6;
   if (answers.length < min) { if (!q.slice) warnings.push(`SKIP ${q.id}: only ${answers.length} answers`); rejected.small++; continue; }
@@ -561,7 +599,7 @@ for (const q of Q) {
   seenSets.add(key); seenIds.add(q.id); usedUniverses.add(q.u);
   const reach = scores.reduce((s, x) => s + x, 0) / 100, level = q.level ?? uni.level;
   const cons = q.cons ?? (q.slice ? ({ start: 1, end: 1.1, len: 1, contains: 1.3, lacks: 1.4, pos: 1.5, combo: 2 }[q.kind] ?? 1) + (q.id.split('_').length > 3 && SUBSET_IDS.has(q.id.split('_')[1]) ? 0.5 : 0) : 0.4);
-  out.push({ id: 'sand:' + q.id, family: q.family, category: q.category, question: q.question, scope: q.scope, universe: q.u, name_based: !!q.nameBased, answers: answers.map((a, i) => [a.id, scores[i]]), level, cons, reach, hard: 1.7 * (level - 1) + 0.9 * cons - 1.2 * Math.log2(Math.max(0.25, reach)) });
+  out.push({ id: 'sand:' + q.id, family: q.family, category: q.category, question: q.question, scope: q.scope, universe: q.u, name_based: !!q.nameBased, terms: named?.terms, answers: answers.map((a, i) => [a.id, scores[i]]), level, cons, reach, hard: 1.7 * (level - 1) + 0.9 * cons - 1.2 * Math.log2(Math.max(0.25, reach)) });
 }
 // ---------- difficulty: Let 3000, Normal 5000, Svær 1000, Ekspert 500 ----------
 const QUOTA = { 1: 3000, 2: 5000, 3: 1000, 4: 500 }, DNAME = { 1: 'Let', 2: 'Normal', 3: 'Svær', 4: 'Ekspert' };
@@ -594,21 +632,28 @@ const dropped = out.filter(q => !q.difficulty).length;
 const kept = out.filter(q => q.difficulty);
 out.length = 0; out.push(...kept);
 console.log('Difficulty: ' + [1, 2, 3, 4].map(d => DNAME[d] + ' ' + out.filter(q => q.difficulty === d).length).join(', ') + ` (dropped ${dropped})`);
-for (const d of [1, 2, 3, 4]) { const l = out.filter(q => q.difficulty === d); console.log('  ' + DNAME[d] + ' sample: ' + Array.from({ length: 6 }, (_, i) => l[Math.floor(i * l.length / 6)]?.question).join(' | ')); }const universes = Object.fromEntries([...usedUniverses].map(k => [k, U[k].items.map(e => ({ id: e.id, text: e.text, ...(e.aliases.length ? { aliases: e.aliases } : {}) }))]));
+for (const d of [1, 2, 3, 4]) { const l = out.filter(q => q.difficulty === d); console.log('  ' + DNAME[d] + ' sample: ' + Array.from({ length: 6 }, (_, i) => l[Math.floor(i * l.length / 6)]?.question).join(' | ')); }const universes = Object.fromEntries([...usedUniverses].map(k => [k, U[k].items.map(e => { const aliases = typedTerms(e).slice(1); return { id: e.id, text: e.text, ...(aliases.length ? { aliases } : {}) }; })]));
 // Compact format 3: answers are [index in universe, score] pairs flattened; scopes and categories are tables.
 const uIndex = Object.fromEntries(Object.entries(universes).map(([k, list]) => [k, new Map(list.map((e, i) => [e.id, i]))]));
 const scopes = [...new Set(out.map(q => q.scope))], categories = [...new Set(out.map(q => q.category))];
 const sIdx = new Map(scopes.map((s, i) => [s, i])), cIdx = new Map(categories.map((s, i) => [s, i]));
-const compact = out.map(q => ({ i: q.id.slice(5), f: q.family, c: cIdx.get(q.category), q: q.question, s: sIdx.get(q.scope), u: q.universe, ...(q.name_based ? { n: 1 } : {}), d: q.difficulty, a: q.answers.flatMap(([id, sc]) => [uIndex[q.universe].get(id), sc]) }));
+const compact = out.map(q => ({ i: q.id.slice(5), f: q.family, c: cIdx.get(q.category), q: q.question, s: sIdx.get(q.scope), u: q.universe, ...(q.name_based ? { n: 1 } : {}), ...(q.terms?.size ? { t: Object.fromEntries(q.answers.map(([id], k) => [k, q.terms.get(id)]).filter(([, v]) => v)) } : {}), d: q.difficulty, a: q.answers.flatMap(([id, sc]) => [uIndex[q.universe].get(id), sc]) }));
 fs.writeFileSync(new URL('../../dist/data/pointless-sand.json', import.meta.url), JSON.stringify({ format: 'pointless-sand-3', difficulties: DNAME, universes, scopes, categories, questions: compact }));
 // Questions paused by review (needsReview) stay in the file but are not played by default.
 const paused = expandPointlessPack(JSON.parse(fs.readFileSync(new URL('../../dist/data/pointless-sand.json', import.meta.url), 'utf8'))).map(reviewedQuestion).filter(q => q.needsReview);
 const pausedDisney = paused.filter(q => /disney/i.test(q.id + q.family)).length;
 const manifestUrl = new URL('../../dist/data/manifest.json', import.meta.url), manifest = JSON.parse(fs.readFileSync(manifestUrl, 'utf8'));
 const pack = manifest.packs.find(p => p.id === 'pointless'), cats = {};
+const before = { count: pack.count, defaultCount: pack.defaultCount, reviewCount: pack.reviewCount ?? 0 };
 for (const q of out) cats[q.category] = (cats[q.category] || 0) + 1;
 const diffCounts = Object.fromEntries([1, 2, 3, 4].map(d => [DNAME[d], out.filter(q => q.difficulty === d).length]));
-Object.assign(pack, { difficulties: diffCounts, title: 'Pointless · sandgraven', file: 'pointless-sand.json', files: ['pointless-sand.json'], count: out.length, defaultCount: out.length - paused.length, friendlyCount: out.length - paused.length, categories: Object.entries(cats).sort(([a], [b]) => a.localeCompare(b, 'da')).map(([name, count]) => ({ name, count, friendlyCount: count })), notes: ['Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).', 'Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.', ...(paused.length ? [`${paused.length} ældre ${pausedDisney === paused.length ? 'Disney-spørgsmål om titelstavning' : 'spørgsmål'} er sat på pause, fordi deres sprogregler ikke gav et entydigt facit.`] : [])] });
+Object.assign(pack, { difficulties: diffCounts, title: 'Pointless · sandgraven', file: 'pointless-sand.json', files: ['pointless-sand.json'], count: out.length, defaultCount: out.length - paused.length, friendlyCount: out.length - paused.length, reviewCount: paused.length, categories: Object.entries(cats).sort(([a], [b]) => a.localeCompare(b, 'da')).map(([name, count]) => ({ name, count, friendlyCount: count })), notes: ['Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).', 'Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.', ...(paused.length ? [`${paused.length} ældre ${pausedDisney === paused.length ? 'Disney-spørgsmål om titelstavning' : 'spørgsmål'} er sat på pause, fordi deres sprogregler ikke gav et entydigt facit.`] : [])] });
+// Combined packs that reuse the sand file (pointless-mixed) and the totals move by the same amount.
+const delta = { count: pack.count - before.count, defaultCount: pack.defaultCount - before.defaultCount, reviewCount: pack.reviewCount - before.reviewCount };
+for (const p of manifest.packs) if (p !== pack && (p.files || [p.file]).includes('pointless-sand.json')) {
+  p.count += delta.count; p.defaultCount += delta.defaultCount; if (p.friendlyCount != null) p.friendlyCount += delta.defaultCount; if (p.reviewCount != null) p.reviewCount += delta.reviewCount;
+}
+if (manifest.total != null) { manifest.total += delta.count; manifest.defaultTotal += delta.defaultCount; }
 fs.writeFileSync(manifestUrl, JSON.stringify(manifest, null, 1));
 const all = out.flatMap(q => q.answers.map(a => a[1]));
 console.log(warnings.join('\n'));

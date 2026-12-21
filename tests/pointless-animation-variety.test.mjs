@@ -49,7 +49,8 @@ test('ambiguous legacy Disney title-spelling cards are quarantined and Pixar sho
  const {expandPointlessPack}=await import('../dist/pointless-bank.js');
  const cards=expandPointlessPack(bank('pointless-sand'));
  const quarantine=cards.filter(q=>q.needsReview);
- assert.equal(quarantine.length,98);
+ assert(quarantine.length>0);
+ assert(cards.filter(q=>q.name_based&&/^sand:disney_/.test(q.id)).every(q=>q.needsReview));
  assert(quarantine.every(q=>q.name_based&&q.category==='Film og tv'));
  assert.throws(()=>pointlessDeck(quarantine,{pointlessRounds:1}),/ikke nok/);
  const pixar=cards.find(q=>q.id==='sand:pixar_films');

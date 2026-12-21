@@ -3,6 +3,7 @@
 // This expands it into ordinary question objects. `others` is the rest of the
 // universe, so a real-but-wrong answer is recognised as wrong; it is built
 // lazily, because 9500 questions × whole universes would be a lot of memory.
+import {normalizePointlessAnswer} from './pointless-match.js';
 export const POINTLESS_LEVELS = [
  {id:'let',name:'Let',note:'Brede emner, alle kan være med (også børn fra 7 år)'},
  {id:'normal',name:'Normal',note:'De fleste kan svare, men det kræver lidt viden'},
@@ -11,9 +12,9 @@ export const POINTLESS_LEVELS = [
 ];
 const LEVEL_BY_NUMBER = {1:'let',2:'normal',3:'svaer',4:'ekspert'};
 
-function lazyOthers(q, items, ids){
+function lazyOthers(q, items, ids, extra=[]){
  let cache=null;
- Object.defineProperty(q,'others',{enumerable:true,configurable:true,get(){return cache||=items.filter(e=>!ids.has(e.id));},set(v){cache=v;}});
+ Object.defineProperty(q,'others',{enumerable:true,configurable:true,get(){return cache||=[...items.filter(e=>!ids.has(e.id)),...extra];},set(v){cache=v;}});
  return q;
 }
 
@@ -58,8 +59,26 @@ export function expandPointlessPack(pack){
    ?{id:e.id,text:'Rød',aliases:[e.text,...(e.aliases||[])]}
    :{id:e.id,text:e.text,aliases:e.aliases||[]});universes[key]={items:list,byId:new Map(list.map(e=>[e.id,e]))};}
  const finish=(base,u,pairs)=>{
-  const answers=pairs.map(([e,score])=>({id:e.id,text:e.text,aliases:e.aliases,score,estimated_score:score,zero_reviewed:true})).sort((a,b)=>a.text.localeCompare(b.text,'da',{numeric:true}));
-  return lazyOthers({...base,answer_count:answers.length,answer_set_complete:true,party_friendly:true,scoring_mode:'simulation',answers},u.items,new Set(answers.map(a=>a.id)));
+  // Name questions: only the names that fit the clue count. The other names of the same
+  // thing are kept as a wrong entry, so »Nederlandene« is wrong for »starter med H« while »Holland« is right.
+  const extra=[];
+  const answers=pairs.map(([e,score,ok])=>{
+   let text=e.text,aliases=e.aliases;
+   if(ok){
+    const terms=[e.text,...e.aliases],fit=ok,keys=new Set(fit.map(normalizePointlessAnswer));
+    const miss=terms.filter(t=>!keys.has(normalizePointlessAnswer(t)));
+    // Show the standard name when it fits, else the most complete fitting name (Congo-Kinshasa, not just Congo).
+    text=fit.includes(e.text)?e.text:[...fit].sort((a,b)=>Number(/[()]/.test(a))-Number(/[()]/.test(b))||b.length-a.length)[0];
+    aliases=fit.filter(t=>t!==text);
+    if(miss.length)extra.push({id:e.id+'#navn',text:miss[0],aliases:miss.slice(1)});
+   }
+   return {id:e.id,text,aliases,score,estimated_score:score,zero_reviewed:true,standard:e.text};
+  }).map((a,_,all)=>{
+   // Two things shown with the same name (Congo / Congo) get their standard name added.
+   const {standard,...rest}=a;
+   return standard!==a.text&&all.filter(b=>b.text===a.text).length>1?{...rest,text:a.text+' ('+standard+')',aliases:[a.text,...a.aliases]}:rest;
+  }).sort((a,b)=>a.text.localeCompare(b.text,'da',{numeric:true}));
+  return lazyOthers({...base,answer_count:answers.length,answer_set_complete:true,party_friendly:true,scoring_mode:'simulation',answers},u.items,new Set(answers.map(a=>a.id)),extra);
  };
  if(pack?.format==='pointless-sand-2')return pack.questions.map(q=>{const u=universes[q.universe];return finish({id:q.id,family:q.family,category:q.category,question:q.question,scope:q.scope,name_based:q.name_based},u,q.answers.map(([id,s])=>[u.byId.get(id),s]));});
  if(pack?.format!=='pointless-sand-3')throw new Error('Ukendt Pointless-format.');
@@ -81,11 +100,13 @@ export function expandPointlessPack(pack){
   }
   for(let i=0;i<q.a.length;i+=2){
    const e=u.items[q.a[i]];
-   if(q.u==='country'&&q.n&&!countryDisplayMeetsClue(q.i,e.text))continue;
+   if(q.u==='country'&&q.n&&!q.t&&!countryDisplayMeetsClue(q.i,e.text))continue;
    // Preserve a recognisable answer after removing alias-only matches on this card.
    const score=q.i==='country_end_e_has_m'&&e.id==='country:MOZ'?Math.max(15,q.a[i+1]):
     q.i==='disney_films'&&['disney:vaiana','disney:encanto'].includes(e.id)?60:q.a[i+1];
-   pairs.push([e,score]);
+   // Fitting names are stored as positions in the original universe entry.
+   const original=universes[q.u].items[q.a[i]],names=[original.text,...original.aliases];
+   pairs.push([e,score,q.t?.[i/2]?.map(k=>names[k])]);
   }
   if(q.i==='country_border_fra'&&!pairs.some(([e])=>e.id==='country:NLD')){
    // France and the Kingdom of the Netherlands also share a land border
@@ -93,11 +114,13 @@ export function expandPointlessPack(pack){
    const netherlands=u.items.find(e=>e.id==='country:NLD');
    if(netherlands)pairs.push([netherlands,3]);
   }
-  if(q.u==='country'&&q.n){
+  if(q.u==='country'&&q.n&&q.t){
+   scope=scope.replace('Det er stavningen af det danske navn, der tæller.','').trim()+' Bogstavkravet gælder det navn, I skriver: danske navne tæller (fx Holland), engelske stavemåder gør ikke.';
+  }else if(q.u==='country'&&q.n){
    scope=scope.replace('Det er stavningen af det danske navn, der tæller.','')
     .trim()+' Bogstavkravet gælder landets danske navn i facit; almindelige aliaser identificerer landet, men ændrer ikke dets bogstaver.';
   }
-  const question=q.u==='country'&&q.n?q.q+' Brug landets danske standardnavn.':q.q;
+  const question=q.u==='country'&&q.n&&!q.t?q.q+' Brug landets danske standardnavn.':q.q;
   return finish({id:'sand:'+q.i,family:q.f,category:pack.categories[q.c],question,scope,name_based:!!q.n,needsReview:q.u==='disney'&&!!q.n,difficulty:LEVEL_BY_NUMBER[q.d]||'normal'},u,pairs);
  });
 }
