@@ -19,6 +19,9 @@ cats=[dict(name='DreamWorks',count=count)]
 p1=dict(id='dreamworks-pointless',title='DreamWorks',files=['dreamworks-pointless.json'],count=count,defaultCount=count,friendlyCount=count,reviewCount=0,categories=cats,kind='rarity')
 both=disney['count']+count
 p2=dict(id='pointless-animation',title='Disney/Pixar + DreamWorks',files=['birthday-pointless.json','dreamworks-pointless.json'],count=both,defaultCount=both,friendlyCount=both,reviewCount=0,categories=disney['categories']+cats,kind='rarity')
+for entry in (p1,p2):
+ old=next((x for x in manifest['packs'] if x['id']==entry['id']),{})
+ if 'dataRevision' in old:entry['dataRevision']=old['dataRevision']
 manifest['packs']=[x for x in manifest['packs'] if x['id'] not in {p1['id'],p2['id']}]+[p1,p2]
 physical=[x for x in manifest['packs'] if x['id'] not in {'pointless-animation','pointless-mixed'}]
 manifest['total']=sum(x['count'] for x in physical)

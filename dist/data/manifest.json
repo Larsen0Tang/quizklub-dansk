@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "language": "da",
-  "total": 79399,
-  "defaultTotal": 76154,
+  "total": 79242,
+  "defaultTotal": 75899,
   "packs": [
     {
       "id": "general",
@@ -477,8 +477,8 @@
       "kind": "rarity",
       "file": "pointless-sand.json",
       "count": 9500,
-      "defaultCount": 9500,
-      "reviewCount": 0,
+      "defaultCount": 9402,
+      "reviewCount": 98,
       "categories": [
         {
           "name": "Danmark",
@@ -571,20 +571,22 @@
           "friendlyCount": 207
         }
       ],
-      "friendlyCount": 9500,
+      "friendlyCount": 9402,
       "files": [
         "pointless-sand.json"
       ],
       "notes": [
         "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
-        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
+        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.",
+        "98 ældre Disney-spørgsmål om titelstavning er sat på pause, fordi deres sprogregler ikke gav et entydigt facit."
       ],
       "difficulties": {
         "Let": 3000,
         "Normal": 5000,
         "Svær": 1000,
         "Ekspert": 500
-      }
+      },
+      "dataRevision": "pointless-spiltest-1"
     },
     {
       "id": "birthday",
@@ -610,29 +612,30 @@
       "title": "Disney & tegnefilm",
       "kind": "rarity",
       "file": "birthday-pointless.json",
-      "count": 217,
-      "defaultCount": 217,
-      "friendlyCount": 217,
+      "count": 58,
+      "defaultCount": 58,
+      "friendlyCount": 58,
       "reviewCount": 0,
       "categories": [
         {
           "name": "Disney",
-          "count": 215
+          "count": 56
         },
         {
           "name": "Pixar",
-          "count": 28
+          "count": 2
         }
-      ]
+      ],
+      "dataRevision": "pointless-spiltest-2"
     },
     {
       "id": "pointless-mixed",
       "title": "Alle emner inkl. Disney",
       "kind": "rarity",
       "file": "pointless-sand.json",
-      "count": 9717,
-      "defaultCount": 9717,
-      "reviewCount": 0,
+      "count": 9558,
+      "defaultCount": 9460,
+      "reviewCount": 98,
       "categories": [
         {
           "name": "Danmark",
@@ -726,28 +729,30 @@
         },
         {
           "name": "Disney",
-          "count": 215
+          "count": 56
         },
         {
           "name": "Pixar",
-          "count": 28
+          "count": 2
         }
       ],
-      "friendlyCount": 9717,
+      "friendlyCount": 9460,
       "files": [
         "pointless-sand.json",
         "birthday-pointless.json"
       ],
       "notes": [
         "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
-        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
+        "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.",
+        "98 ældre Disney-spørgsmål om titelstavning er sat på pause, fordi deres sprogregler ikke gav et entydigt facit."
       ],
       "difficulties": {
         "Let": 3000,
         "Normal": 5000,
         "Svær": 1000,
         "Ekspert": 500
-      }
+      },
+      "dataRevision": "pointless-spiltest-2"
     },
     {
       "id": "dreamworks-pointless",
@@ -755,17 +760,18 @@
       "files": [
         "dreamworks-pointless.json"
       ],
-      "count": 23,
-      "defaultCount": 23,
-      "friendlyCount": 23,
+      "count": 25,
+      "defaultCount": 25,
+      "friendlyCount": 25,
       "reviewCount": 0,
       "categories": [
         {
           "name": "DreamWorks",
-          "count": 23
+          "count": 25
         }
       ],
-      "kind": "rarity"
+      "kind": "rarity",
+      "dataRevision": "pointless-spiltest-2"
     },
     {
       "id": "pointless-animation",
@@ -774,25 +780,26 @@
         "birthday-pointless.json",
         "dreamworks-pointless.json"
       ],
-      "count": 240,
-      "defaultCount": 240,
-      "friendlyCount": 240,
+      "count": 83,
+      "defaultCount": 83,
+      "friendlyCount": 83,
       "reviewCount": 0,
       "categories": [
         {
           "name": "Disney",
-          "count": 215
+          "count": 56
         },
         {
           "name": "Pixar",
-          "count": 28
+          "count": 2
         },
         {
           "name": "DreamWorks",
-          "count": 23
+          "count": 25
         }
       ],
-      "kind": "rarity"
+      "kind": "rarity",
+      "dataRevision": "pointless-spiltest-2"
     }
   ]
 }

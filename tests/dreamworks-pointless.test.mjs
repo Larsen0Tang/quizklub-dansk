@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {pointlessDeck} from '../dist/pointless.js';
+import {makePointless,pointlessAdvance,pointlessDeck,pointlessStartTurn,pointlessSubmit,pointlessTick} from '../dist/pointless.js';
 import {resolvePointlessAnswer} from '../dist/pointless-match.js';
 import {pointlessSetup} from '../dist/pointless-view.js';
 const get=f=>JSON.parse(fs.readFileSync(new URL('../dist/data/'+f,import.meta.url)));
@@ -62,4 +62,31 @@ test('The Danish distributor title for Bad Guys 2 and its short form identify on
  assert.equal(a?.text,'Bad Guys 2: De er super barske');
  assert.equal(resolvePointlessAnswer(q,'Bad Guys 2').answer?.id,a.id);
  assert.notEqual(resolvePointlessAnswer(q,'Bad Guys').answer?.id,a.id);
+});
+
+test('Rekrut, Menig and Private are the same Madagascar penguin worth 3 points',()=>{
+ const q=dreamworks.find(x=>x.id==='dreamworks:madagascar-animals');
+ assert.equal(q.answers.length,8);
+ for(const text of ['Rekrut','Menig','Private','pingvin']){
+  const s=makePointless({players:['Hold'],questions:[q]});
+  assert(pointlessStartTurn(s,0));
+  assert(pointlessSubmit(s,text,1));
+  assert(pointlessTick(s,s.revealDeadline));
+  const answer=s.answers[0];
+  if(text==='pingvin'){
+   assert.equal(answer.matchedId,null);
+   assert.equal(s.players[0].score,100);
+  }else{
+   assert.equal(answer.matchedId,'dreamworks:madagascar-animals:8');
+   assert.equal(answer.canonical,'Menig');
+   assert.equal(s.players[0].score,3);
+  }
+ }
+ const s=makePointless({players:['Hold 1','Hold 2'],questions:[q]});
+ assert(pointlessStartTurn(s,0) && pointlessSubmit(s,'Rekrut',1));
+ assert(pointlessTick(s,s.revealDeadline));
+ pointlessAdvance(s);
+ assert(pointlessStartTurn(s,s.revealDeadline+1));
+ assert.equal(pointlessSubmit(s,'Private',s.revealDeadline+2),false);
+ assert.match(s.error,/allerede brugt/);
 });

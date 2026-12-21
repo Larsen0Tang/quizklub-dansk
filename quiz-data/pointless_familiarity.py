@@ -7,13 +7,13 @@ _TIERS = {
     82: (
         "Løvernes konge|Frost|Aladdin|Toy Story|Biler|Find Nemo|"
         "Snehvide og de syv små dværge|Askepot|Den lille havfrue|Mulan|"
-        "Vaiana|Skønheden og Udyret|Junglebogen|Tornerose|Pinocchio|"
+        "Vaiana|Encanto|Skønheden og Udyret|Junglebogen|Tornerose|Pinocchio|"
         "Snehvide|Ariel|Belle|Woody|Buzz Lightyear|Lynet McQueen|Bumle|"
         "Lad det ske|Hakuna Matata|Mirabel|Bruno|Vi taler ikke om Bruno|"
         "En verden af liv|Havet er skønt|Brille|Sulley|Mike Wazowski|Hr. Utrolig|Remy|Miguel|Bruce|Thomas Eje"
     ),
     61: (
-        "Rød|Encanto|Bambi|Dumbo|Op|Coco|Inderst inde|Zootropolis|Peter Pan|"
+        "Rød|Bambi|Dumbo|Op|Coco|Inderst inde|Zootropolis|Peter Pan|"
         "Ratatouille|De utrolige|Lady og Vagabonden|WALL-E|Lilo & Stitch|"
         "Frost 2|Toy Story 2|Toy Story 3|Toy Story 4|Biler 2|Biler 3|"
         "Monsters, Inc.|Monsters University|Modig|Find Dory|Hercules|"

@@ -54,7 +54,9 @@ function countryDisplayMeetsClue(id,value){
 export function expandPointlessPack(pack){
  if(Array.isArray(pack))return pack;
  const universes={};
- for(const [key,items] of Object.entries(pack?.universes||{})){const list=items.map(e=>({id:e.id,text:e.text,aliases:e.aliases||[]}));universes[key]={items:list,byId:new Map(list.map(e=>[e.id,e]))};}
+ for(const [key,items] of Object.entries(pack?.universes||{})){const list=items.map(e=>key==='pixar'&&e.text==='Rødglødende'
+   ?{id:e.id,text:'Rød',aliases:[e.text,...(e.aliases||[])]}
+   :{id:e.id,text:e.text,aliases:e.aliases||[]});universes[key]={items:list,byId:new Map(list.map(e=>[e.id,e]))};}
  const finish=(base,u,pairs)=>{
   const answers=pairs.map(([e,score])=>({id:e.id,text:e.text,aliases:e.aliases,score,estimated_score:score,zero_reviewed:true})).sort((a,b)=>a.text.localeCompare(b.text,'da',{numeric:true}));
   return lazyOthers({...base,answer_count:answers.length,answer_set_complete:true,party_friendly:true,scoring_mode:'simulation',answers},u.items,new Set(answers.map(a=>a.id)));
@@ -81,7 +83,8 @@ export function expandPointlessPack(pack){
    const e=u.items[q.a[i]];
    if(q.u==='country'&&q.n&&!countryDisplayMeetsClue(q.i,e.text))continue;
    // Preserve a recognisable answer after removing alias-only matches on this card.
-   const score=q.i==='country_end_e_has_m'&&e.id==='country:MOZ'?Math.max(15,q.a[i+1]):q.a[i+1];
+   const score=q.i==='country_end_e_has_m'&&e.id==='country:MOZ'?Math.max(15,q.a[i+1]):
+    q.i==='disney_films'&&['disney:vaiana','disney:encanto'].includes(e.id)?60:q.a[i+1];
    pairs.push([e,score]);
   }
   if(q.i==='country_border_fra'&&!pairs.some(([e])=>e.id==='country:NLD')){
@@ -95,6 +98,6 @@ export function expandPointlessPack(pack){
     .trim()+' Bogstavkravet gælder landets danske navn i facit; almindelige aliaser identificerer landet, men ændrer ikke dets bogstaver.';
   }
   const question=q.u==='country'&&q.n?q.q+' Brug landets danske standardnavn.':q.q;
-  return finish({id:'sand:'+q.i,family:q.f,category:pack.categories[q.c],question,scope,name_based:!!q.n,difficulty:LEVEL_BY_NUMBER[q.d]||'normal'},u,pairs);
+  return finish({id:'sand:'+q.i,family:q.f,category:pack.categories[q.c],question,scope,name_based:!!q.n,needsReview:q.u==='disney'&&!!q.n,difficulty:LEVEL_BY_NUMBER[q.d]||'normal'},u,pairs);
  });
 }

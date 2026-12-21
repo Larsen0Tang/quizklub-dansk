@@ -813,7 +813,8 @@
     "sourceUrl": "https://www.dreamworks.com/movies/madagascar-escape-2-africa",
     "sourceUrls": [
       "https://www.dreamworks.com/movies/madagascar-escape-2-africa",
-      "https://www.dreamworks.com/movies/penguins-of-madagascar"
+      "https://www.dreamworks.com/movies/penguins-of-madagascar",
+      "https://www.nfbio.dk/film/pingvinerne-fra-madagascar"
     ],
     "studioLabel": "DREAMWORKS",
     "closedSet": true,
@@ -883,7 +884,8 @@
         "id": "dreamworks:madagascar-animals:8",
         "text": "Menig",
         "aliases": [
-          "Private"
+          "Private",
+          "Rekrut"
         ],
         "score": 3,
         "estimated_score": 3,
@@ -2822,6 +2824,211 @@
         ],
         "score": 3,
         "estimated_score": 3,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:puss-last-wish-figurer",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "shrek",
+    "question": "Nævn en af de tre helte eller deres modstandere i Den bestøvlede kat og ønskestjernen. De tre bjørne tæller hver for sig.",
+    "clueNote": "De ni figurer i DreamWorks’ handlingsbeskrivelse. De tre bjørne tæller som hver deres figur, men bandens navn tæller ikke.",
+    "scope": "De ni figurer i DreamWorks’ handlingsbeskrivelse. De tre bjørne tæller som hver deres figur, men bandens navn tæller ikke.",
+    "sourceUrl": "https://www.dreamworks.com/movies/puss-in-boots-the-last-wish",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies/puss-in-boots-the-last-wish",
+      "https://billet.gentoftekino.dk/film-info/28520?org=131"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 9,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "puss-last-wish-figurer:0",
+        "text": "Den bestøvlede kat",
+        "aliases": [
+          "Kat",
+          "Puss",
+          "Puss in Boots"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "puss-last-wish-figurer:1",
+        "text": "Kitty Fløjlspote",
+        "aliases": [
+          "Kitty",
+          "Kitty Softpaws"
+        ],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "puss-last-wish-figurer:2",
+        "text": "Perro",
+        "aliases": [
+          "Perrito"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "puss-last-wish-figurer:3",
+        "text": "Guldlok",
+        "aliases": [
+          "Goldi",
+          "Goldilocks"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "puss-last-wish-figurer:4",
+        "text": "Mor Bjørn",
+        "aliases": [
+          "Mama Bear",
+          "Mummy Bear"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "puss-last-wish-figurer:5",
+        "text": "Far Bjørn",
+        "aliases": [
+          "Papa Bear",
+          "Daddy Bear"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "puss-last-wish-figurer:6",
+        "text": "Lille Bjørn",
+        "aliases": [
+          "Baby Bear",
+          "Bjørneungen"
+        ],
+        "score": 9,
+        "estimated_score": 9,
+        "zero_reviewed": true
+      },
+      {
+        "id": "puss-last-wish-figurer:7",
+        "text": "Jack Horner",
+        "aliases": [
+          "Big Jack Horner"
+        ],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "puss-last-wish-figurer:8",
+        "text": "Den store stygge ulv",
+        "aliases": [
+          "The Big Bad Wolf",
+          "Ulv",
+          "Wolf",
+          "Døden",
+          "Death"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "dreamworks:wild-robot-figurer",
+    "category": "DreamWorks",
+    "theme": "figurer",
+    "subjectGroup": "wild-robot",
+    "question": "Nævn en af de to robotter eller de fire dyr, som DreamWorks navngiver i sin præsentation af Den vilde robot.",
+    "clueNote": "De seks figurer, der er knyttet til en stemmeskuespiller ved rollen i DreamWorks’ handlingsbeskrivelse. Ikke hele rulleteksten.",
+    "scope": "De seks figurer, der er knyttet til en stemmeskuespiller ved rollen i DreamWorks’ handlingsbeskrivelse. Ikke hele rulleteksten.",
+    "sourceUrl": "https://www.dreamworks.com/movies/the-wild-robot",
+    "sourceUrls": [
+      "https://www.dreamworks.com/movies/the-wild-robot",
+      "https://tv.apple.com/dk/movie/den-vilde-robot/umc.cmc.3vk9rngh0rrmpnyhv2qwzm582?l=da"
+    ],
+    "studioLabel": "DREAMWORKS",
+    "closedSet": true,
+    "broad": true,
+    "answer_count": 6,
+    "answer_set_complete": true,
+    "party_friendly": true,
+    "scoring_mode": "simulation",
+    "answers": [
+      {
+        "id": "wild-robot-figurer:0",
+        "text": "Roz",
+        "aliases": [
+          "ROZZUM 7134",
+          "ROZZUM unit 7134",
+          "7134"
+        ],
+        "score": 78,
+        "estimated_score": 78,
+        "zero_reviewed": true
+      },
+      {
+        "id": "wild-robot-figurer:1",
+        "text": "Fink",
+        "aliases": [],
+        "score": 52,
+        "estimated_score": 52,
+        "zero_reviewed": true
+      },
+      {
+        "id": "wild-robot-figurer:2",
+        "text": "Pinktail",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
+        "zero_reviewed": true
+      },
+      {
+        "id": "wild-robot-figurer:3",
+        "text": "Langhals",
+        "aliases": [
+          "Longneck"
+        ],
+        "score": 25,
+        "estimated_score": 25,
+        "zero_reviewed": true
+      },
+      {
+        "id": "wild-robot-figurer:4",
+        "text": "Blanknæb",
+        "aliases": [
+          "Brightbill"
+        ],
+        "score": 37,
+        "estimated_score": 37,
+        "zero_reviewed": true
+      },
+      {
+        "id": "wild-robot-figurer:5",
+        "text": "Vontra",
+        "aliases": [],
+        "score": 15,
+        "estimated_score": 15,
         "zero_reviewed": true
       }
     ],

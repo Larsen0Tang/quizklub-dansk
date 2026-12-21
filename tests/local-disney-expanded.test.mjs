@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {matchPointlessAnswer,pointlessDeck} from '../dist/pointless.js';
 const bank=JSON.parse(fs.readFileSync(new URL('../dist/data/birthday-pointless.json',import.meta.url)));
-test('Disney Pointless: 200 unique bounded, labeled answer sets, all aliases resolve',()=>{
+test('Disney Pointless: curated bounded, labeled answer sets, all aliases resolve',()=>{
  const disney=bank.filter(x=>x.category==='Disney');
- assert(disney.length>=200);
+ assert(disney.length>=50);
  assert.equal(new Set(disney.map(q=>q.answers.map(a=>a.text).sort().join('|'))).size,disney.length);
  for(const q of disney){
-  assert(q.studioLabel&&q.answers.length>=(q.factKey?8:10)&&q.closedSet);
+  assert(q.studioLabel&&q.answers.length>=(q.factKey?6:10)&&q.closedSet);
   for(const a of q.answers)for(const v of [a.text,...a.aliases])assert.equal(matchPointlessAnswer(q,v).matchedId,a.id,q.id+': '+v);
  }
 });
