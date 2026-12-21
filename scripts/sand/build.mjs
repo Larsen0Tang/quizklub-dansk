@@ -77,8 +77,10 @@ const CLUBS = {
 };
 const DANISH_NAMES = { NLD: ['Holland'], BLR: ['Hviderusland'], MMR: ['Myanmar', 'Burma'], SWZ: ['Swaziland'], TLS: ['Østtimor'], MKD: ['Makedonien'], ARE: ['Emiraterne', 'Forenede Arabiske Emirater'], CZE: ['Tjekkiet'], COD: ['Congo', 'DR Congo'], COG: ['Congo'], CAF: ['Centralafrikanske Republik'], DOM: ['Dominikanske Republik'], VAT: ['Vatikanet', 'Pavestaten'], BIH: ['Bosnien'], FSM: ['Mikronesien'] };
 const EXTRA_ALIASES = { GBR: ['UK', 'England', 'Britannien', 'Det Forenede Kongerige', 'Great Britain'], USA: ['Amerika', 'De Forenede Stater', 'US', 'United States'], NLD: ['Holland'], BLR: ['Hviderusland'], MMR: ['Burma', 'Myanmar'], SWZ: ['Swaziland'], TLS: ['Østtimor', 'East Timor'], MKD: ['Makedonien', 'Makedonia'], ARE: ['Emiraterne', 'UAE', 'Forenede Arabiske Emirater'], COD: ['Congo', 'DR Congo', 'Kongo'], COG: ['Congo', 'Kongo'], BIH: ['Bosnien'], FSM: ['Mikronesien'], VAT: ['Vatikanet', 'Pavestaten'], CZE: ['Tjekkiet', 'Czechia'], CPV: ['Cabo Verde'], CIV: ["Côte d'Ivoire", 'Cote dIvoire'], KOR: ['Korea'], DNK: ['Danmark'], DEU: ['Vesttyskland'] };
+// Hand-checked flag symbols the harvested tags miss: Burundi's saltire, sun discs (Japan, Bangladesh, Niger), Brunei's crescent.
+const FLAG_FIX = { BDI: ['flag_feature_cross'], JPN: ['flag_feature_sun'], BGD: ['flag_feature_sun'], NER: ['flag_feature_sun'], BRN: ['flag_feature_crescent'] };
 const countries = H.countries.map(c => {
-  const tags = new Set(c.tags);
+  const tags = new Set([...c.tags, ...(FLAG_FIX[c.code] || [])]);
   for (const [k, set] of [['eu', EU], ['nato', NATO], ['eurovision', EUROVISION], ['wc_host', WC_HOST]]) if (set.has(c.code)) tags.add(k);
   for (const [k, [, , codes]] of Object.entries(CLUBS)) if (codes.split(',').includes(c.code)) tags.add('club_' + k);
   return { id: 'country:' + c.code, code: c.code, text: c.text, aliases: [...new Set([...c.aliases, ...(EXTRA_ALIASES[c.code] || [])])], names: [c.text, ...(DANISH_NAMES[c.code] || [])], tier: F.COUNTRY_FAME[c.code] ?? 3, tags };
@@ -206,7 +208,7 @@ Object.assign(U, {
   bigfive: { items: fromList(L5.BIG_FIVE), noun: "et af »The Big Five«", category: "Dyr", scope: "Safariens »Big Five«: løve, leopard, elefant, næsehorn og bøffel.", level: 2, min: 5 },
   platonic: { items: fromList(L5.PLATONIC), noun: "et platonisk legeme", category: "Tal og matematik", scope: "De fem regulære polyedre (platoniske legemer).", level: 4, min: 5 },
   sin: { items: fromList(L5.SINS), noun: "en af de syv dødssynder", category: "Kultur og litteratur", scope: "De syv dødssynder: hovmod, grådighed, misundelse, vrede, utugt, frådseri og dovenskab. Almindelige danske synonymer tæller.", level: 2, min: 5 },
-  apostle: { items: fromList(L5.APOSTLES), noun: "en af Jesu tolv apostle", category: "Kultur og litteratur", scope: "De tolv apostle i Det Nye Testamente. Jakob og Simon dækker begge apostle med det navn. Paulus var ikke en af de tolv.", level: 3, min: 5 },
+  apostle: { items: fromList(L5.APOSTLES), noun: "en af Jesu tolv apostle", category: "Kultur og litteratur", scope: "De tolv apostle i Det Nye Testamente. Jakob og Simon dækker begge apostle med det navn. Matthias, der afløste Judas, tæller også. Paulus var ikke en af de tolv.", level: 3, min: 5 },
   ausstate: { items: fromList(L5.AUS_STATES), noun: "en australsk delstat eller et territorium", category: "Lande og flag", scope: "Australiens seks delstater og to fastlandsterritorier. Dansk eller engelsk navn.", level: 3, min: 5 },
   coin: { items: fromList(L5.DK_COINS), noun: "en dansk mønt", category: "Danmark", scope: "De seks danske mønter i omløb: 50 øre, 1, 2, 5, 10 og 20 kroner. Tallet er nok.", level: 1, min: 5 },
   note: { items: fromList(L5.DK_NOTES), noun: "en dansk pengeseddel", category: "Danmark", scope: "De fem danske pengesedler: 50, 100, 200, 500 og 1000 kroner. Tallet er nok.", level: 1, min: 5 },
@@ -300,7 +302,7 @@ function flagPhrase(t) {
   if ((m = t.match(/^feature_(\w+)$/)) && FEAT[m[1]]) return `et land med ${FEAT[m[1]]} i flaget`;
   return null;
 }
-const FLAG_SCOPE = CS + ' Flagets hovedfarver og større symboler tæller; små detaljer i våbenskjolde tæller ikke. Lyseblå og mørkeblå er begge blå, og guld tæller som gul.';
+const FLAG_SCOPE = CS + ' Flagets hovedfarver og større symboler tæller (en rund sol-skive som Japans tæller som sol, et skrå kors som et kors); små detaljer i våbenskjolde tæller ikke. Lyseblå og mørkeblå er begge blå, og guld tæller som gul.';
 const flagTags = [...new Set(countries.flatMap(c => [...c.tags].filter(t => t.startsWith('flag_'))))].sort();
 const FAMOUS_FLAG = { Danmark: 2, Sverige: 1.5, Norge: 1.5, Finland: 1, Island: 1, Schweiz: 1, USA: 1, Storbritannien: 1, Japan: 1, Canada: 1, Tyskland: 0.5, Frankrig: 0.5, Italien: 0.5, Grækenland: 0.5, Tyrkiet: 0.5, Brasilien: 0.5 };
 for (const t of flagTags) { const ph = flagPhrase(t.slice(5)); if (ph) add({ ...C, family: 'flag-' + t.split('_')[1], id: 'flag_' + t.slice(5), question: `Nævn ${ph}.`, scope: FLAG_SCOPE, filter: tag(t), slice: true, tierOf: a => a.tier - 1.5 + (FAMOUS_FLAG[a.text] || 0) }); }
@@ -317,7 +319,7 @@ for (const [c, [noun, sc]] of Object.entries(CLASS)) add({ ...A, family: 'animal
 add({ ...A, family: 'fish-short', id: 'fish_max4', question: 'Nævn en fisk med højst 4 bogstaver.', scope: AS + ' ' + CLASS.fish[1] + ' ' + NAME_SCOPE, filter: and(tag('fish'), lengthAtMost(4)), nameBased: true });
 add({ ...A, family: 'fish-shark', id: 'fish_shark', question: 'Nævn en fisk med »haj« eller »rokke« i navnet.', scope: AS + ' ' + NAME_SCOPE, filter: and(tag('fish'), e => anyName(e, n => /haj|rokke/i.test(n))), nameBased: true });
 add({ ...A, family: 'bird-raptor', id: 'bird_raptor', question: 'Nævn en rovfugl eller ugle.', scope: AS + ' Ørne, falke, høge, våger, glenter, gribbe, kondorer og ugler.', filter: tag('rov') });
-add({ ...A, family: 'bird-flightless', id: 'bird_flightless', question: 'Nævn en fugl, som ikke kan flyve.', scope: 'Fugle, der som art ikke kan flyve: strudsefugle, pingviner og enkelte øfugle (også uddøde som dronten og gejrfuglen).', filter: e => ['struds', 'emu', 'kiwi', 'pingvin', 'kejserpingvin', 'kongepingvin', 'dronte', 'gejrfugl', 'kakapo'].includes(e.text), boost: { pingvin: 9.5, struds: 9.5, emu: 7, kiwi: 7, dronte: 6, kejserpingvin: 5, kongepingvin: 3, gejrfugl: 2, kakapo: 2 } });
+add({ ...A, family: 'bird-flightless', id: 'bird_flightless', question: 'Nævn en fugl, som ikke kan flyve.', scope: 'Fugle, der som art ikke kan flyve: strudsefugle, pingviner og enkelte øfugle (også uddøde som dronten og gejrfuglen).', filter: e => ['struds', 'emu', 'kiwi', 'pingvin', 'kejserpingvin', 'kongepingvin', 'dronte', 'gejrfugl', 'kakapo', 'kasuar', 'nandu', 'takahe', 'moa', 'æselpingvin', 'adeliepingvin', 'humboldtpingvin', 'brillepingvin'].includes(e.text), boost: { pingvin: 9.5, struds: 9.5, emu: 7, kiwi: 7, dronte: 6, kejserpingvin: 5, kongepingvin: 3, gejrfugl: 2, kakapo: 2 } });
 add({ ...A, family: 'mammal-cat', id: 'mammal_cat', question: 'Nævn et dyr fra kattefamilien.', scope: 'Kattedyr: fra tamkat til løve. Hunløve og killing er ikke egne svar.', filter: e => ['kat', 'løve', 'tiger', 'gepard', 'leopard', 'jaguar', 'puma', 'los', 'panter', 'sneleopard', 'ozelot', 'serval', 'karakal', 'vildkat'].includes(e.text), shift: 1 });
 add({ ...A, family: 'mammal-sea', id: 'mammal_sea', question: 'Nævn et pattedyr, der lever i havet.', scope: 'Hvaler, delfiner, sæler, hvalros, søløver, søelefanter og søkøer. Isbjørnen og odderen tæller ikke.', filter: e => e.tags.has('mammal') && /hval|delfin|spækhugger|tumler|kaskelot|nordkaper|grind|beluga|sæl|hvalros|søløve|søelefant|søko|manat/i.test(e.text), shift: 1 });
 add({ ...A, family: 'insect-bite', id: 'insect_bite', question: 'Nævn et insekt, der kan stikke eller bide mennesker.', scope: 'Insekter, der stikker eller bider/suger blod på mennesker.', filter: e => ['myre', 'bi', 'hveps', 'myg', 'humlebi', 'loppe', 'lus', 'væggelus', 'bremse', 'hestebremse', 'tsetseflue', 'malariamyg', 'skovmyre', 'hærmyre'].includes(e.text), shift: 1 });
@@ -404,7 +406,7 @@ whole("solfege", "Musik og underholdning", "fun-solfege", "fun_solfege", "Nævn 
 whole('matador', 'Hverdag og leg', 'matador', 'matador_streets', 'Nævn en gade eller plads fra brætspillet Matador.', 'De 22 gader og pladser på den klassiske danske Matador-plade. Rederier, bryggerier og felter som »Start« tæller ikke.');
 whole('usstate', 'Lande og flag', 'usstate', 'usstate_all', 'Nævn en amerikansk delstat.', U.usstate.scope);
 whole('uscapital', 'Lande og flag', 'uscapital', 'uscapital_all', 'Nævn en hovedstad i en amerikansk delstat.', U.uscapital.scope);
-whole('pixar', 'Film og tv', 'pixar', 'pixar_films', 'Nævn en Pixar-film.', 'Pixars spillefilm fra Toy Story (1995) til og med Elio (2025). Kortfilm og Flyvemaskiner-filmene tæller ikke. Dansk eller engelsk titel.');
+whole('pixar', 'Film og tv', 'pixar', 'pixar_films', 'Nævn en Pixar-film.', 'Pixars spillefilm fra Toy Story (1995) til og med Toy Story 5 (2026). Kortfilm og Flyvemaskiner-filmene tæller ikke. Dansk eller engelsk titel.');
 whole('disney', 'Film og tv', 'disney', 'disney_films', 'Nævn en Disney-tegnefilm fra Walt Disney Animation Studios.', U.disney.scope);
 whole('princess', 'Film og tv', 'princess', 'disney_princesses', 'Nævn en officiel Disney-prinsesse.', 'Disney Princess-figurerne i 2026: de 13 officielle. Elsa og Anna fra Frost er ikke en del af den officielle Disney Princess-række.');
 whole('olympic', 'Sport', 'olympics', 'olympic_cities', 'Nævn en by, der har været vært for sommer-OL.', U.olympic.scope);
@@ -421,7 +423,7 @@ whole('zodiac', 'Hverdag og leg', 'zodiac', 'zodiac_all', 'Nævn et stjernetegn.
 whole('peak', 'Lande og flag', 'peak', 'eight_thousanders', 'Nævn et af verdens 14 bjerge over 8.000 meter.', 'De 14 »8000’ere« i Himalaya og Karakoram. Mont Blanc, Kilimanjaro og andre lavere bjerge tæller ikke.');
 whole('lotr', 'Film og tv', 'lotr', 'lotr_fellowship', 'Nævn et medlem af Ringens Broderskab i Ringenes Herre.', 'De ni, der drager ud fra Kløvedal. Bilbo, Gollum og Arwen er ikke med. Dansk eller engelsk navn.');
 whole('dwarf', 'Film og tv', 'dwarf', 'seven_dwarfs', 'Nævn en af de syv små dværge fra Disneys Snehvide.', 'Dværgenes danske navne fra Disney-filmen (engelske navne tæller også, fx Grumpy = Gnavpot).');
-whole('band', 'Musik og underholdning', 'band', 'band_members', 'Nævn et medlem af The Beatles, ABBA eller Spice Girls.', 'Alle, der har været fast medlem (også Pete Best og Stuart Sutcliffe fra The Beatles). Kunstnernavne som Posh Spice tæller.');
+whole('band', 'Musik og underholdning', 'band', 'band_members', 'Nævn et medlem af The Beatles, ABBA, Spice Girls eller Queen.', 'Alle, der har været fast medlem (også Pete Best og Stuart Sutcliffe fra The Beatles). Kunstnernavne som Posh Spice tæller.');
 whole('bundesland', 'Lande og flag', 'bundesland', 'german_states', 'Nævn en tysk delstat.', U.bundesland.scope);
 whole('province', 'Lande og flag', 'province', 'canada_provinces', 'Nævn en canadisk provins eller et canadisk territorium.', 'Canadas 10 provinser og 3 territorier. Byer som Toronto tæller ikke.');
 whole('italyregion', 'Lande og flag', 'italyregion', 'italian_regions', 'Nævn en italiensk region.', U.italyregion.scope);

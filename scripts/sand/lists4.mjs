@@ -35,7 +35,7 @@ export const RAINBOW = parse(`rød@9, orange@7, gul@9, grøn@9, blå@9, indigo@3
 
 export const SENSES = parse(`syn|synet|synssans|se@8, hørelse|hørelsen|høresans|høre@8, lugtesans|lugt|lugtesansen|lugte@7, smagssans|smag|smagssansen|smage@7, følesans|følesansen|føle|berøring|følelse@6`, 'sense');
 
-export const FINGERS = parse(`tommelfinger|tommel|tommelen@9, pegefinger@7, langefinger|langfinger@6, ringfinger@6, lillefinger@8`, 'finger');
+export const FINGERS = parse(`tommelfinger|tommel|tommelen|tommeltot|tommeltotten@9, pegefinger@7, langefinger|langfinger@6, ringfinger@6, lillefinger@8`, 'finger');
 
 export const WONDERS_OLD = parse(`
 Keopspyramiden|Cheopspyramiden|Den Store Pyramide|Pyramiderne i Giza|Pyramiden i Giza|Pyramiderne@8, Babylons hængende haver|De hængende haver|Hængende haver@6,

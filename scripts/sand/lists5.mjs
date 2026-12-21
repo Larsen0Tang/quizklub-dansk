@@ -18,7 +18,7 @@ export const PLATONIC = parse(`tetraeder|tetraederet@4, terning|kube|hexaeder|he
 export const SINS = parse(`hovmod|stolthed|hovmodighed@6, grådighed|griskhed|gerrighed|havesyge@6, misundelse@6, vrede@6, utugt|begær|liderlighed|lyst|vellyst@4, frådseri|fråseri|overspisning|ædedolk@4, dovenskab|ladhed@6`, 'sin');
 export const APOSTLES = parse(`
 Peter|Petrus|Simon Peter|Sankt Peter@9, Andreas@5, Jakob|Jakob den Ældre|Jakob den Yngre@6, Johannes@7, Filip|Philip|Filippus@4, Bartholomæus|Bartolomæus|Natanael@3,
-Thomas|Tvivlende Thomas@6, Matthæus|Mattæus|Levi@6, Thaddæus|Judas Thaddæus|Lebbæus@2, Simon|Simon Zelotes|Simon Kananæeren@3, Judas|Judas Iskariot@8,
+Thomas|Tvivlende Thomas@6, Matthæus|Mattæus|Levi@6, Thaddæus|Judas Thaddæus|Lebbæus@2, Simon|Simon Zelotes|Simon Kananæeren@3, Judas|Judas Iskariot@8, Matthias@1,
 Paulus@0#decoy, Lukas@0#decoy, Markus@0#decoy, Maria Magdalene@0#decoy
 `, 'apostle');
 export const AUS_STATES = parse(`
@@ -35,7 +35,7 @@ export const PAW_PATROL = parse(`Chase@8, Marshall@7, Skye@7, Rubble@6, Rocky@5,
 export const BACKSTREET = parse(`Nick Carter|Nick@6, Brian Littrell|Brian@4, Howie Dorough|Howie|Howie D@4, AJ McLean|AJ|A.J. McLean|A.J.@5, Kevin Richardson|Kevin@4`, 'bsb');
 export const OCEANS = parse(`
 Stillehavet|Stillehav|Det Stille Ocean|Pacific|Stillehavsoceanet@9, Atlanterhavet|Atlanten|Atlantic|Atlanterhav@9, Det Indiske Ocean|Indiske Ocean|Indiske Hav|Indiske Ocean|Indiskeocean@7,
-Ishavet|Det Arktiske Ocean|Nordlige Ishav|Det Nordlige Ishav|Arktiske Ocean|Nordishavet|Polarhavet@5, Sydhavet|Det Sydlige Ocean|Sydlige Ishav|Det Sydlige Ishav|Antarktiske Ocean|Sydishavet@3,
+Ishavet|Det Arktiske Ocean|Det Arktiske Hav|Arktiske Hav|Nordlige Ishav|Det Nordlige Ishav|Arktiske Ocean|Nordishavet|Polarhavet@5, Sydhavet|Det Sydlige Ocean|Sydlige Ishav|Det Sydlige Ishav|Antarktiske Ocean|Sydishavet@3,
 Middelhavet@0#decoy, Nordsøen@0#decoy, Østersøen@0#decoy, Det Røde Hav@0#decoy
 `, 'ocean');
 export const FAB_SIX = parse(`Mickey Mouse|Mickey|Mickey Mus|Mickey Mouse@9, Minnie Mouse|Minnie|Minnie Mus@7, Anders And|Donald Duck|Donald@9, Andersine|Andersine And|Daisy Duck|Daisy@5, Fedtmule|Goofy@7, Pluto@7, Rip@0#decoy, Rap@0#decoy, Rup@0#decoy, Joakim von And|Onkel Joakim@0#decoy, Chip og Chap@0#decoy`, 'fabsix');

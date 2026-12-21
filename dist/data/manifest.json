@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "language": "da",
  "total": 79242,
- "defaultTotal": 75886,
+ "defaultTotal": 75884,
  "packs": [
   {
    "id": "general",
@@ -477,8 +477,8 @@
    "kind": "rarity",
    "file": "pointless-sand.json",
    "count": 9500,
-   "defaultCount": 9389,
-   "reviewCount": 111,
+   "defaultCount": 9387,
+   "reviewCount": 113,
    "categories": [
     {
      "name": "Danmark",
@@ -487,13 +487,13 @@
     },
     {
      "name": "Dyr",
-     "count": 1577,
-     "friendlyCount": 1577
+     "count": 1574,
+     "friendlyCount": 1574
     },
     {
      "name": "Film og tv",
-     "count": 160,
-     "friendlyCount": 160
+     "count": 162,
+     "friendlyCount": 162
     },
     {
      "name": "Historie",
@@ -522,8 +522,8 @@
     },
     {
      "name": "Lande og flag",
-     "count": 879,
-     "friendlyCount": 879
+     "count": 880,
+     "friendlyCount": 880
     },
     {
      "name": "Mad og drikke",
@@ -552,13 +552,13 @@
     },
     {
      "name": "Sport",
-     "count": 450,
-     "friendlyCount": 450
+     "count": 449,
+     "friendlyCount": 449
     },
     {
      "name": "Sprog og bogstaver",
-     "count": 135,
-     "friendlyCount": 135
+     "count": 136,
+     "friendlyCount": 136
     },
     {
      "name": "Tal og matematik",
@@ -571,14 +571,14 @@
      "friendlyCount": 238
     }
    ],
-   "friendlyCount": 9389,
+   "friendlyCount": 9387,
    "files": [
     "pointless-sand.json"
    ],
    "notes": [
     "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
     "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.",
-    "111 ældre Disney-spørgsmål om titelstavning er sat på pause, fordi deres sprogregler ikke gav et entydigt facit."
+    "113 ældre Disney-spørgsmål om titelstavning er sat på pause, fordi deres sprogregler ikke gav et entydigt facit."
    ],
    "difficulties": {
     "Let": 3000,
@@ -634,8 +634,8 @@
    "kind": "rarity",
    "file": "pointless-sand.json",
    "count": 9558,
-   "defaultCount": 9447,
-   "reviewCount": 111,
+   "defaultCount": 9445,
+   "reviewCount": 113,
    "categories": [
     {
      "name": "Danmark",
@@ -736,7 +736,7 @@
      "count": 2
     }
    ],
-   "friendlyCount": 9447,
+   "friendlyCount": 9445,
    "files": [
     "pointless-sand.json",
     "birthday-pointless.json"

@@ -40,7 +40,7 @@ spætte@5, flagspætte@3, grønspætte@3, sortspætte@1, spætmejse@2, nattergal
 sjagger@1, rødstjert@2, husrødstjert@1, vipstjert|hvid vipstjert@3, gærdesmutte@4, fuglekonge@3, silkehale@2, pirol|guldpirol@1, isfugl@4,
 hærfugl@2, biæder@1, stenpikker@1, bynkefugl@1, sanger@1, gærdesanger@1, havesanger@1, munk@1, løvsanger@2, rørsanger@1, tornsanger@1,
 nøddeskrike@0, lunde|søpapegøje@5, alk@2, lomvie@2, tejst@1, mallemuk@1, stormfugl@1, albatros@5, pelikan@7, flamingo@8, papegøje@8,
-ara@4, kakadue@5, undulat@6, parakit@3, nymfeparakit@2, kanariefugl@6, struds@8, emu@5, kiwi@5, pingvin@9, kejserpingvin@4, kongepingvin@2,
+ara@4, kakadue@5, undulat@6, parakit@3, nymfeparakit@2, kanariefugl@6, struds@8, emu@5, kiwi@5, pingvin@9, kejserpingvin@4, kongepingvin@2, kasuar@2, nandu@1, takahe@1, moa@1, æselpingvin|gentoopingvin@1, adeliepingvin|adéliepingvin@1, humboldtpingvin@1, brillepingvin|afrikansk pingvin@1,
 påfugl@7, fasan@6, agerhøne@3, vagtel@4, rype@3, tjur@2, urfugl@1, perlehøne@2, kalkun@7, høne|høns@8, hane@7, kylling@6, and@9,
 gråand@4, ælling@3, edderfugl@4, gravand@1, krikand@1, pibeand|brunnakke@1, skeand@1, spidsand@1, taffeland@1, troldand@1, hvinand@1,
 sortand@1, havlit@1, skallesluger@1, gås|gæs@8, grågås@3, kanadagås|canadagås@2, bramgås@2, knortegås@1, tamgås@1, svane|knopsvane@8,
@@ -106,7 +106,7 @@ Toy Story@10, Græsrødderne|A Bug's Life|Bugs Life@3, Toy Story 2@6, Monsters I
 De Utrolige|The Incredibles|Incredibles@7, Biler|Cars@9, Ratatouille@7, WALL·E|Wall-E|WALL-E|Wall E@6, Op|Up@6, Toy Story 3@5, Biler 2|Cars 2@4,
 Modig|Brave@4, Monsters University@3, Inderst inde|Inside Out@7, Den gode dinosaur|The Good Dinosaur@2, Find Dory|Finding Dory@5,
 Biler 3|Cars 3@3, Coco@7, De Utrolige 2|Incredibles 2|The Incredibles 2@3, Toy Story 4@4, Fremad|Onward@1, Sjæl|Soul@3, Luca@3,
-Rødglødende|Turning Red@2, Lightyear@3, Elementært|Elemental@3, Inderst inde 2|Inside Out 2@5, Elio@1
+Rødglødende|Turning Red@2, Lightyear@3, Elementært|Elemental@3, Inderst inde 2|Inside Out 2@5, Elio@1, Hoppers@1, Toy Story 5@4
 `, 'pixar');
 
 export const PRINCESSES = parse(`
