@@ -25,7 +25,7 @@ export const AUS_STATES = parse(`
 New South Wales@6, Victoria@6, Queensland@6, South Australia|Sydaustralien@4, Western Australia|Vestaustralien@4, Tasmanien|Tasmania@5,
 Northern Territory|Nordterritoriet@3, Australian Capital Territory|Hovedstadsterritoriet@2
 `, 'ausstate');
-export const DK_COINS = parse(`50 øre|50-øre|halvtredsøre|50 ører|50@6, 1 krone|1 kr|enkrone|1-krone|1 kr.|1@7, 2 kroner|2 kr|tokrone|2-krone|2 kr.|2@6, 5 kroner|5 kr|femkrone|5-krone|5 kr.|5@7, 10 kroner|10 kr|tikrone|10-krone|10 kr.|10@7, 20 kroner|20 kr|tyvekrone|20-krone|20 kr.|20@7, 25 øre|25-øre@0#decoy`, 'coin');
+export const DK_COINS = parse(`50 øre|50-øre|halvtredsøre|50 ører|50@7.5, 1 krone|1 kr|enkrone|1-krone|1 kr.|1@9, 2 kroner|2 kr|tokrone|2-krone|2 kr.|2@8, 5 kroner|5 kr|femkrone|5-krone|5 kr.|5@8.5, 10 kroner|10 kr|tikrone|10-krone|10 kr.|10@8.5, 20 kroner|20 kr|tyvekrone|20-krone|20 kr.|20@8.5, 25 øre|25-øre@0#decoy`, 'coin');
 export const DK_NOTES = parse(`50 kroner|50 kr|50-kroneseddel|halvtredser|50@6, 100 kroner|100 kr|100-kroneseddel|hundredkroneseddel|hundredlap|100@7, 200 kroner|200 kr|200-kroneseddel|200@6, 500 kroner|500 kr|500-kroneseddel|femhundredkroneseddel|500@7, 1000 kroner|1000 kr|1.000 kr|1000-kroneseddel|tusindkroneseddel|tusindlap|1000@7, 20 kroner@0#decoy`, 'note');
 export const POKE_TYPES = parse(`
 Normal@7, Fire|Ild@9, Water|Vand@9, Grass|Græs@8, Electric|Elektrisk|El@8, Ice|Is@5, Fighting|Kamp@4, Poison|Gift@5, Ground|Jord@4, Flying|Flyvende|Flyve@5,

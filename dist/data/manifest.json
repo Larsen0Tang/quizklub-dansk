@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "language": "da",
  "total": 79242,
- "defaultTotal": 75884,
+ "defaultTotal": 75906,
  "packs": [
   {
    "id": "general",
@@ -477,63 +477,63 @@
    "kind": "rarity",
    "file": "pointless-sand.json",
    "count": 9500,
-   "defaultCount": 9387,
-   "reviewCount": 113,
+   "defaultCount": 9409,
+   "reviewCount": 91,
    "categories": [
     {
      "name": "Danmark",
-     "count": 430,
-     "friendlyCount": 430
+     "count": 421,
+     "friendlyCount": 421
     },
     {
      "name": "Dyr",
-     "count": 1574,
-     "friendlyCount": 1574
+     "count": 1581,
+     "friendlyCount": 1581
     },
     {
      "name": "Film og tv",
-     "count": 162,
-     "friendlyCount": 162
+     "count": 140,
+     "friendlyCount": 140
     },
     {
      "name": "Historie",
-     "count": 137,
-     "friendlyCount": 137
+     "count": 157,
+     "friendlyCount": 157
     },
     {
      "name": "Hovedstæder",
-     "count": 491,
-     "friendlyCount": 491
+     "count": 424,
+     "friendlyCount": 424
     },
     {
      "name": "Hverdag og leg",
-     "count": 1827,
-     "friendlyCount": 1827
+     "count": 1789,
+     "friendlyCount": 1789
     },
     {
      "name": "Krop og sundhed",
-     "count": 745,
-     "friendlyCount": 745
+     "count": 922,
+     "friendlyCount": 922
     },
     {
      "name": "Kultur og litteratur",
-     "count": 121,
-     "friendlyCount": 121
+     "count": 123,
+     "friendlyCount": 123
     },
     {
      "name": "Lande og flag",
-     "count": 880,
-     "friendlyCount": 880
+     "count": 883,
+     "friendlyCount": 883
     },
     {
      "name": "Mad og drikke",
-     "count": 1193,
-     "friendlyCount": 1193
+     "count": 1163,
+     "friendlyCount": 1163
     },
     {
      "name": "Musik og underholdning",
-     "count": 216,
-     "friendlyCount": 216
+     "count": 207,
+     "friendlyCount": 207
     },
     {
      "name": "Mytologi",
@@ -542,43 +542,43 @@
     },
     {
      "name": "Natur",
-     "count": 547,
-     "friendlyCount": 547
+     "count": 526,
+     "friendlyCount": 526
     },
     {
      "name": "Spil og popkultur",
-     "count": 112,
-     "friendlyCount": 112
+     "count": 102,
+     "friendlyCount": 102
     },
     {
      "name": "Sport",
-     "count": 449,
-     "friendlyCount": 449
+     "count": 477,
+     "friendlyCount": 477
     },
     {
      "name": "Sprog og bogstaver",
-     "count": 136,
-     "friendlyCount": 136
+     "count": 140,
+     "friendlyCount": 140
     },
     {
      "name": "Tal og matematik",
-     "count": 206,
-     "friendlyCount": 206
+     "count": 203,
+     "friendlyCount": 203
     },
     {
      "name": "Videnskab og rummet",
-     "count": 238,
-     "friendlyCount": 238
+     "count": 206,
+     "friendlyCount": 206
     }
    ],
-   "friendlyCount": 9387,
+   "friendlyCount": 9409,
    "files": [
     "pointless-sand.json"
    ],
    "notes": [
     "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
     "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse.",
-    "113 ældre Disney-spørgsmål om titelstavning er sat på pause, fordi deres sprogregler ikke gav et entydigt facit."
+    "91 ældre Disney-spørgsmål om titelstavning er sat på pause, fordi deres sprogregler ikke gav et entydigt facit."
    ],
    "difficulties": {
     "Let": 3000,
@@ -634,8 +634,8 @@
    "kind": "rarity",
    "file": "pointless-sand.json",
    "count": 9558,
-   "defaultCount": 9445,
-   "reviewCount": 113,
+   "defaultCount": 9467,
+   "reviewCount": 91,
    "categories": [
     {
      "name": "Danmark",
@@ -736,7 +736,7 @@
      "count": 2
     }
    ],
-   "friendlyCount": 9445,
+   "friendlyCount": 9467,
    "files": [
     "pointless-sand.json",
     "birthday-pointless.json"

@@ -2,12 +2,12 @@
 // Entry syntax: "Name|alias|alias@tier#tag#tag". Tier 1–10 = how quickly an
 // average Danish player thinks of it (10 = everyone, 1 = almost nobody).
 export function parse(block, prefix) {
-  return block.split(/[,\n]/).map(s => s.trim()).filter(Boolean).map(s => {
+  return block.split(/[,\n]/).map(s => s.trim()).filter(Boolean).map((s, ord) => {
     const [main, ...tags] = s.split('#');
     const [names, tier = '3'] = main.split('@');
     const [text, ...aliases] = names.split('|').map(x => x.trim());
     const id = prefix + ':' + text.toLocaleLowerCase('da').replace(/[^\p{L}\p{N}]+/gu, '-');
-    return { id, text, aliases, tier: Number(tier), tags: tags.map(t => t.trim()) };
+    return { id, text, aliases, tier: Number(tier), ord, tags: tags.map(t => t.trim()) };
   });
 }
 
@@ -62,7 +62,7 @@ mårhund@2, gepard@6, leopard@6, jaguar@5, puma@5, los@4, panter@4, sneleopard@3
 krondyr|kronhjort@3, dådyr@3, elg@6, rensdyr@6, sikahjort@1, gazelle@4, antilope@5, gnu@4, impala@2, okapi@2, tapir@2, vildsvin@5, vortesvin@3,
 moskusokse@2, gemse@2, stenbuk@2, muflon@1, egern@8, rødt egern@0, jordegern@2, murmeldyr@2, præriehund@2, bæver@6, pindsvin@8, muldvarp@6,
 spidsmus@2, hasselmus@1, markmus@2, husmus@2, lemming@3, chinchilla@3, ørkenrotte@2, flagermus@7, vampyrflagermus@2, hare@7, snehare@1,
-grævling@5, odder@5, mink@3, mår@2, skovmår@1, husmår@1, ilder@2, fritte@1, væsel@3, hermelin@2, jærv@2, skunk|stinkdyr@4, vaskebjørn@5,
+grævling@5, odder@5, mink@3, mår@2, skovmår@1, husmår@1, ilder@2, fritte@1, væsel@3, hermelin|lækat|hermelinen@2, jærv@2, skunk|stinkdyr@4, vaskebjørn@5,
 næsebjørn@2, dovendyr@5, bæltedyr@4, myresluger@4, skældyr@2, hval@9, blåhval@6, pukkelhval@5, kaskelot|kaskelothval@3, spækhugger@6,
 narhval@4, hvidhval|beluga@3, vågehval@2, finhval@1, grindehval|grind@2, gråhval@1, grønlandshval@1, nordkaper@1, delfin@9, tumler@1,
 sæl@8, gråsæl@1, spættet sæl@1, hvalros@6, søløve@5, søelefant@2, søko@2, manat@1, menneske@0

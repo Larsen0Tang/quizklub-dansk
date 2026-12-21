@@ -42,19 +42,41 @@ const item = (o, tags = []) => ({ aliases: [], ...o, names: o.names || [o.text, 
 const fromList = (list, ...tags) => list.map(e => item({ ...e, decoy: e.tags.includes('decoy') }, tags));
 
 // ---------- scoring ----------
-const TIER_P = [0, .003, .012, .028, .055, .10, .17, .28, .42, .60, .80];
-function tierP(t) { t = Math.max(1, Math.min(10, t)); const lo = Math.floor(t), hi = Math.ceil(t); return TIER_P[lo] + (TIER_P[hi] - TIER_P[lo]) * (t - lo); }
-function score(answers, q, relSize = answers.length) {
-  // Small lists: people find a big share of them. Narrowed questions (a region
-  // of all countries, a class of all animals): people focus and find more.
-  const kAbs = Math.min(2.2, Math.max(0.75, 1 + 0.45 * Math.log2(40 / answers.length)));
-  const kSub = Math.min(2.0, 1 + 0.5 * Math.log2(Math.max(1, relSize / answers.length)));
-  let k = q.nameBased ? kAbs : Math.max(kAbs, kSub);
-  k *= q.ease ?? (['contains', 'lacks', 'combo', 'pos'].includes(q.kind) ? 0.7 : q.nameBased ? 0.85 : 1);
-  return answers.map(a => {
-    const t = (q.boost?.[a.text] ?? (typeof q.tierOf === 'function' ? q.tierOf(a) : a.tier)) + (q.shift || 0);
-    const p = 100 * (1 - Math.pow(1 - tierP(t), k));
-    return p < 1 ? 0 : Math.min(95, Math.round(p));
+const TIER_P = [0, .003, .012, .028, .055, .10, .17, .28, .42, .60, .80, .90];
+function tierP(t) { t = Math.max(0.5, Math.min(11, t)); const lo = Math.floor(t), hi = Math.ceil(t); return TIER_P[lo] + (TIER_P[hi] - TIER_P[lo]) * (t - lo); }
+// Stable per-answer nuance so answers of the same fame tier do not all score the same:
+// list order inside a tier (lists are written most-known first) plus a small hash nudge.
+const hashUnit = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619); return ((h >>> 0) % 10007) / 10006; };
+function refinedTiers(answers, base) {
+  const groups = new Map();
+  answers.forEach((a, i) => { const k = Math.round(base[i] * 2); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+  const out = base.slice();
+  for (const idx of groups.values()) {
+    const ordered = idx.filter(i => Number.isFinite(answers[i].ord)).sort((x, y) => answers[x].ord - answers[y].ord);
+    ordered.forEach((i, r) => { if (ordered.length > 1) out[i] += 0.3 - 0.6 * r / (ordered.length - 1); });
+    for (const i of idx) out[i] += (hashUnit(String(answers[i].id)) - 0.5) * (ordered.includes(i) ? 0.2 : 0.5);
+  }
+  return out;
+}
+function score(answers, q, relSize = answers.length, uni = {}) {
+  // p = how known an answer is. A person has 100 seconds, so the expected number of
+  // answers each person writes (reach) is capped: about 14 for an open category,
+  // fewer when the question is a letter puzzle, more for lists everyone can recite
+  // (weekdays). k is solved so the scores add up to exactly that reach.
+  const base = answers.map(a => (q.boost?.[a.text] ?? (typeof q.tierOf === 'function' ? q.tierOf(a) : a.tier)) + (q.shift || 0));
+  const p = refinedTiers(answers, base).map(tierP);
+  const hard = ['contains', 'lacks', 'combo', 'pos'].includes(q.kind);
+  const cap = q.cap ?? uni.cap ?? (q.nameBased ? (hard ? 4.5 : 6.5) : 14);
+  const focus = q.nameBased ? 1.6 : Math.min(2.6, 1.6 + 0.35 * Math.log2(Math.max(1, relSize / answers.length)));
+  const known = p.reduce((s, x) => s + 1 - Math.pow(1 - x, focus), 0);
+  const reach = cap * (1 - Math.exp(-known / cap));
+  const sum = k => p.reduce((s, x) => s + 1 - Math.pow(1 - x, k), 0);
+  let lo = 0.02, hi = 6;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (sum(mid) < reach) lo = mid; else hi = mid; }
+  return p.map(x => {
+    const raw = 100 * (1 - Math.pow(1 - x, lo));
+    const s = raw <= 80 ? raw : 80 + 17 * (1 - Math.exp(-(raw - 80) / 17));
+    return s < 0.5 ? 0 : Math.round(s);
   });
 }
 
@@ -225,23 +247,23 @@ Object.assign(U, {
   weasley: { items: fromList(L4.WEASLEY), noun: "et medlem af familien Weasley", category: "Film og tv", scope: "Molly og Arthur Weasley og deres syv børn. Svigerbørn og børnebørn tæller ikke. Fornavn er nok.", level: 2, min: 5 },
   friends: { items: fromList(L4.FRIENDS), noun: "en af de seks venner i Friends", category: "Film og tv", scope: "De seks hovedpersoner i tv-serien Friends (1994–2004). Fornavn er nok.", level: 2, min: 5 },
   simpson: { items: fromList(L4.SIMPSONS), noun: "et medlem af familien Simpson", category: "Film og tv", scope: "De fem i kernefamilien Simpson. Bedstefar Abe og tanterne tæller ikke.", level: 1, min: 5 },
-  rainbow: { items: fromList(L4.RAINBOW), noun: "en farve i regnbuen", category: "Hverdag og leg", scope: "De syv klassiske regnbuefarver: rød, orange, gul, grøn, blå, indigo og violet.", level: 1, min: 5 },
-  sense: { items: fromList(L4.SENSES), noun: "en af de fem sanser", category: "Krop og sundhed", scope: "De fem klassiske sanser: syn, hørelse, lugtesans, smagssans og følesans.", level: 1, min: 5 },
-  finger: { items: fromList(L4.FINGERS), noun: "en finger", category: "Krop og sundhed", scope: "Hændernes fem fingre med deres danske navne.", level: 1, min: 5 },
+  rainbow: { items: fromList(L4.RAINBOW), cap: 30, noun: "en farve i regnbuen", category: "Hverdag og leg", scope: "De syv klassiske regnbuefarver: rød, orange, gul, grøn, blå, indigo og violet.", level: 1, min: 5 },
+  sense: { items: fromList(L4.SENSES), cap: 30, noun: "en af de fem sanser", category: "Krop og sundhed", scope: "De fem klassiske sanser: syn, hørelse, lugtesans, smagssans og følesans.", level: 1, min: 5 },
+  finger: { items: fromList(L4.FINGERS), cap: 30, noun: "en finger", category: "Krop og sundhed", scope: "Hændernes fem fingre med deres danske navne.", level: 1, min: 5 },
   wonder: { items: fromList(L4.WONDERS_OLD), noun: "et af den antikke verdens syv underværker", category: "Historie", scope: "Oldtidens syv underværker. Kun Keopspyramiden står endnu.", level: 3, min: 5 },
   newwonder: { items: fromList(L4.WONDERS_NEW), noun: "et af verdens nye syv underværker", category: "Historie", scope: "De »nye syv underværker« fra afstemningen i 2007.", level: 2, min: 5 },
-  piece: { items: fromList(L4.CHESS_PIECES), noun: "en skakbrik", category: "Hverdag og leg", scope: "De seks slags brikker i skak. Springer kaldes også hest.", level: 1, min: 5 },
+  piece: { items: fromList(L4.CHESS_PIECES), cap: 30, noun: "en skakbrik", category: "Hverdag og leg", scope: "De seks slags brikker i skak. Springer kaldes også hest.", level: 1, min: 5 },
   cz: { items: fromList(L4.CHINESE_ZODIAC), noun: "et dyr i den kinesiske dyrekreds", category: "Hverdag og leg", scope: "De 12 dyr i den kinesiske dyrekreds.", level: 2, min: 5 },
-  continent: { items: fromList(L4.CONTINENTS), noun: "et kontinent", category: "Lande og flag", scope: "De syv kontinenter: Europa, Asien, Afrika, Nordamerika, Sydamerika, Oceanien/Australien og Antarktis.", level: 1, min: 5 },
+  continent: { items: fromList(L4.CONTINENTS), cap: 30, noun: "et kontinent", category: "Lande og flag", scope: "De syv kontinenter: Europa, Asien, Afrika, Nordamerika, Sydamerika, Oceanien/Australien og Antarktis.", level: 1, min: 5 },
   dkregion: { items: fromList(L4.DK_REGIONS), noun: "en dansk region", category: "Danmark", scope: "Danmarks fem regioner siden 2007.", level: 2, min: 5 },
   onedirection: { items: fromList(L4.ONE_DIRECTION), noun: "et medlem af One Direction", category: "Musik og underholdning", scope: "De fem medlemmer af One Direction (Zayn Malik tæller med). Fornavn eller efternavn.", level: 2, min: 5 },
   m31: { items: fromList(L4.MONTHS_31), noun: "en måned med 31 dage", category: "Sprog og bogstaver", scope: "De syv måneder med 31 dage.", level: 1, min: 5 },
-  ring: { items: fromList(L4.OLYMPIC_RINGS), noun: "en farve i de olympiske ringe", category: "Sport", scope: "Ringenes fem farver: blå, gul, sort, grøn og rød. Den hvide baggrund tæller ikke.", level: 2, min: 5 },
+  ring: { items: fromList(L4.OLYMPIC_RINGS), cap: 30, noun: "en farve i de olympiske ringe", category: "Sport", scope: "Ringenes fem farver: blå, gul, sort, grøn og rød. Den hvide baggrund tæller ikke.", level: 2, min: 5 },
   pooh: { items: fromList(L4.POOH), noun: "en figur fra Peter Plys", category: "Film og tv", scope: "Figurerne fra A.A. Milnes bøger om Peter Plys (Hundredemeterskoven). Hvalpen og Lumpy fra senere film tæller ikke.", level: 1, min: 5 },
   starwars: { items: fromList(L4.STAR_WARS), noun: "en Star Wars-film fra hovedsagaen", category: "Film og tv", scope: "De ni film i Skywalker-sagaen (Episode I–IX). Spin-offs som Rogue One tæller ikke. Dansk eller engelsk titel eller episodenummer.", level: 3, min: 5 },
-  weekday: { items: fromList(L4.WEEKDAYS), noun: "en ugedag", category: "Sprog og bogstaver", scope: "Ugens syv dage på dansk.", level: 1, min: 5 },
-  taste: { items: fromList(L4.TASTES), noun: "en grundsmag", category: "Mad og drikke", scope: "De fem grundsmage: sød, sur, salt, bitter og umami.", level: 2, min: 5 },
-  solfege: { items: fromList(L4.SOLFEGE), noun: "en tone i do-re-mi-skalaen", category: "Musik og underholdning", scope: "Solmisationens syv toner: do, re, mi, fa, sol, la, ti (si).", level: 2, min: 5 },
+  weekday: { items: fromList(L4.WEEKDAYS), cap: 30, noun: "en ugedag", category: "Sprog og bogstaver", scope: "Ugens syv dage på dansk.", level: 1, min: 5 },
+  taste: { items: fromList(L4.TASTES), cap: 30, noun: "en grundsmag", category: "Mad og drikke", scope: "De fem grundsmage: sød, sur, salt, bitter og umami.", level: 2, min: 5 },
+  solfege: { items: fromList(L4.SOLFEGE), cap: 30, noun: "en tone i do-re-mi-skalaen", category: "Musik og underholdning", scope: "Solmisationens syv toner: do, re, mi, fa, sol, la, ti (si).", level: 2, min: 5 },
 });
 // Unions of everyday lists give new, broad letter questions.
 // One entry per thing: »kniv« in both kitchen and tools is one answer, and an alias that is
@@ -649,7 +671,7 @@ for (const q of Q) {
   if (answers.length < min) { if (!q.slice) warnings.push(`SKIP ${q.id}: only ${answers.length} answers`); rejected.small++; continue; }
   if (q.slice && answers.length > 80) { rejected.big++; continue; }
   const key = q.u + ':' + answers.map(a => a.id).sort().join(','); if (seenSets.has(key)) { rejected.dupe++; continue; }
-  const scores = score(answers, q, uni.relSize ? uni.relSize(answers) : uni.items.filter(e => !e.decoy).length), top = Math.max(...scores), low = Math.min(...scores);
+  const scores = score(answers, q, uni.relSize ? uni.relSize(answers) : uni.items.filter(e => !e.decoy).length, uni), top = Math.max(...scores), low = Math.min(...scores);
   const lvl1 = (q.level ?? uni.level) === 1;
   if (q.slice && top < (lvl1 ? 15 : 18)) { rejected.noCommon++; if (process.argv.includes('--why')) console.log('noCommon', q.id, top, low); continue; }
   if (q.slice && low > (lvl1 ? 12 : 6)) { rejected.noDeep++; if (process.argv.includes('--why')) console.log('noDeep', q.id, top, low); continue; }

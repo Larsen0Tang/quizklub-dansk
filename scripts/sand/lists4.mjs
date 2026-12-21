@@ -31,7 +31,7 @@ Rachel|Rachel Green@8, Ross|Ross Geller@8, Monica|Monica Geller@7, Chandler|Chan
 
 export const SIMPSONS = parse(`Homer|Homer Simpson@10, Bart|Bart Simpson@9, Marge|Marge Simpson@8, Lisa|Lisa Simpson@7, Maggie|Maggie Simpson@5`, 'simpson');
 
-export const RAINBOW = parse(`rød@9, orange@7, gul@9, grøn@9, blå@9, indigo@3, violet|lilla@5`, 'rainbow');
+export const RAINBOW = parse(`rød@10, gul@9.8, grøn@9.8, blå@9.8, orange@9, violet|lilla@7.5, indigo@4.5`, 'rainbow');
 
 export const SENSES = parse(`syn|synet|synssans|se@8, hørelse|hørelsen|høresans|høre@8, lugtesans|lugt|lugtesansen|lugte@7, smagssans|smag|smagssansen|smage@7, følesans|følesansen|føle|berøring|følelse@6`, 'sense');
 
@@ -73,7 +73,7 @@ Et nyt håb|A New Hope|Episode IV@6, Imperiet slår igen|The Empire Strikes Back
 The Force Awakens|Kraften vågner|Episode VII@5, The Last Jedi|Den sidste jedi|Episode VIII@4, The Rise of Skywalker|Skywalkers genkomst|Episode IX@3
 `, 'starwars');
 
-export const WEEKDAYS = parse(`mandag@8, tirsdag@6, onsdag@6, torsdag@6, fredag@9, lørdag@8, søndag@8`, 'weekday');
+export const WEEKDAYS = parse(`mandag@10, fredag@10, lørdag@9.8, søndag@9.8, tirsdag@9.5, onsdag@9.5, torsdag@9.3`, 'weekday');
 
 export const TASTES = parse(`sødt|sød|sødme@8, surt|sur@7, salt|salty@8, bittert|bitter@6, umami@4`, 'taste');
 

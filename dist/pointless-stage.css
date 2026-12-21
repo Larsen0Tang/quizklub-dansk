@@ -214,3 +214,54 @@
 .figure-pick i{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#2b160b;font-style:normal;font-weight:900;font-size:.8rem}
 
 .pl-count>small{margin-top:24px}
+
+/* ---- Sand world v3: no dark box. The question is written in the sky, the answer
+   is carved into a sand slab, and the figures in the sand are always on screen. ---- */
+.pl-stage{min-height:min(860px,calc(100svh - 120px));background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 30%,#f9ecc8 46%,var(--sand1) 58%,var(--sand2) 100%)}
+.pl-overlay{padding:14px 16px 0}
+.pl-card{--text:var(--ink);--muted:#7a5530;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;border-radius:0;padding:4px 4px 0;color:var(--ink);text-align:center}
+.pl-q h1{color:#1f2c3a;text-shadow:0 2px 0 rgba(255,255,255,.55),0 0 22px rgba(255,255,255,.7);font-size:clamp(1.45rem,1.05rem + 1.9vw,2.5rem);margin:6px auto 8px;max-width:22ch}
+.pl-chips{justify-content:center}
+.pl-chips>span{background:rgba(255,255,255,.55);color:#3b2a18;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.pl-chips .max-score{background:#b3261e;color:#fff}
+.pl-body{max-width:640px;margin:0 auto}
+/* The answer slab: wet sand you write in. */
+.pl-entry label,.pl-who{color:#4a3016}
+.pl-entry input{background:linear-gradient(180deg,#fff7e3,#f6e2b5);color:#2a1a0c;border:3px solid color-mix(in srgb,var(--buddy-color) 75%,#8a5a2b);box-shadow:0 6px 0 #c79a5a,0 12px 24px rgba(90,55,20,.25),inset 0 2px 6px rgba(140,90,30,.18);font-weight:700}
+.pl-entry input::placeholder{color:#a5804f}
+.pl-entry input:focus{outline:none;box-shadow:0 6px 0 #c79a5a,0 0 0 6px color-mix(in srgb,var(--buddy-color) 35%,transparent),inset 0 2px 6px rgba(140,90,30,.18)}
+.pl-entry .entry-clock,.pl-entry-foot p,.pl-entry-foot{color:#5b3d1d}
+.pl-entry .entry-clock strong{color:#2a1a0c}
+.pl-handoff{background:rgba(255,248,230,.72);box-shadow:0 6px 0 rgba(199,154,90,.7);color:#2a1a0c;text-align:left}
+.pl-handoff h2{color:#2a1a0c}
+.pl-handoff .eyebrow,.pl-handoff p{color:#6b4a26}
+.pl-used>span{color:#5b3d1d}
+.pl-used b{background:rgba(255,255,255,.6);color:#2a1a0c}
+.pl-card-foot{justify-content:center;color:#5b3d1d;opacity:.9}
+.pl-card-foot summary,.pl-card-foot a{color:#5b3d1d}
+.pl-verdict,.pl-verdict h2,.pl-verdict .feedback-copy small{color:#2a1a0c}
+.pl-count h2,.pl-count .eyebrow,.pl-count>small{color:#3b2a18;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.pl-card .pause-panel,.pl-card.pause-panel{background:rgba(255,248,230,.8);border-radius:22px;padding:16px;color:#2a1a0c}
+/* Keep the figures in view: the sand pit always gets real height. */
+.pl-stage .sand-pit{min-height:250px}
+@media(max-width:600px){
+ .pl-stage{min-height:calc(100svh - 110px)}
+ .pl-overlay{padding:8px 8px 0}
+ .pl-q h1{font-size:1.4rem;margin:4px auto 6px}
+ .pl-card-foot{display:none}
+ .pl-entry input{font-size:1.15rem;padding:12px 14px}
+ .pl-stage .sand-pit{min-height:230px}
+}
+.pl-v2 .pl-card .pl-entry label{color:#4a3016;font-weight:700}
+.pl-v2 .pl-card .pl-entry label .pl-who{color:color-mix(in srgb,var(--buddy-color) 55%,#2a1a0c)}
+.pl-v2 .pl-card .secret-answer-row{background:none;border:0;box-shadow:none;padding:0;gap:10px}
+.pl-v2 .pl-card .pl-entry-foot,.pl-v2 .pl-card .pl-entry-foot *{color:#5b3d1d}
+.pl-v2 .pl-card .secret-answer-row .primary{box-shadow:0 6px 0 #b3602f;color:#2a1a0c;font-weight:800}
+.pl-v2 .pl-card .pointless-entry,.pl-v2 .pl-card .pointless-feedback{box-shadow:none;background:none;border:0}
+.pl-v2 .pl-card .eyebrow{color:#8a4a1c;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.pl-v2 .pl-card .feedback-copy p,.pl-v2 .pl-card .feedback-copy small{color:#4a3016}
+.pl-v2 .pl-pillars{height:clamp(170px,27vh,320px)}
+@media(max-width:600px){.pl-v2 .pl-pillars{height:clamp(150px,24vh,230px)}.pl-v2 .pl-count>small,.pl-v2 .phase-reveal .pl-used{display:none}.pl-v2 .pl-count-num{font-size:3.6rem}}
+.pl-v2 .pl-house{display:block;margin:8px auto 0;padding:10px 16px;border-radius:14px;border:2px dashed #8a5a2b;background:rgba(255,248,230,.85);color:#3b2410;font-weight:800;cursor:pointer}
+.pl-v2 .pl-house:hover{background:#fff4d6}
+.pl-v2 #pointless-error:not(:empty){color:#8a1c12;background:rgba(255,240,230,.85);border-radius:12px;padding:8px 12px}

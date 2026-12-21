@@ -71,7 +71,7 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
   // Hand-made category questions (family without ":") are the most fun: about 70 % of a game.
   // Of the letter puzzles, position and letter-combination ones ("S som næstsidste bogstav") come last.
   const hand=q=>!!q.family&&!String(q.family).includes(":"),handTarget=Math.ceil(count*0.7);let handTaken=0;
-  const fiddly=q=>/:(pos|double|same|startend|lacks|both|endhas|startlen|pre)$/.test(String(q.family||''));
+  const fiddly=q=>/:(pos|double|same|startend|lacks|both|endhas|startlen|pre)$|^numword/.test(String(q.family||''));
   const seenCategories=new Map(),seenLevels=new Map();
   const candidates=[...groups].flatMap(([group,items])=>items.map(q=>({group,q})));
   while(deck.length<count&&candidates.length){
