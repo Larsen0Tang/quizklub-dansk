@@ -38,7 +38,7 @@ KOM I GANG
 7. Når alle har svaret, vises figurerne ved deres valgte svar. Svarene er hemmelige indtil da.
    I Vennekender skjules hovedpersonens valg, indtil alle andre har gættet.
 
-Grøn cirkel, rød terning, gul stjerne og blå trekant følger spillerne gennem spillet.
+Ti figurer (Rav Ræv, Kaktus Karl, Kaptajn Blæk, Palle Pingvin, Mumle Mumie, Klo Krabbe, Bip Robot, Dina Dino, Farao Mis og Kamma Kamel) følger spillerne gennem spillet.
 Figurerne tænker, låser svar, jubler og reagerer efter afsløringen. De afslører aldrig facit på forhånd.
 Alle otte spil har egen stemning, musikarrangement og tydeligere fremgang. De fire klassiske spil
 husker individuelle stimer og fælles pletskud; afslutningen viser højdepunkter fra den spillede tur.

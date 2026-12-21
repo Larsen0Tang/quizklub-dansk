@@ -33,7 +33,7 @@ bundle('app.js');
 const js=chunks.join('\n');
 const html=read('index.html')
  .replace(/<script type="importmap">[\s\S]*?<\/script>/g,'')
- .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,name)=>'<style>'+read(name)+'</style>')
+ .replace(/<link rel="stylesheet" href="([^"?]+)(?:\?[^"]*)?">/g,(_,name)=>'<style>'+read(name).replace('url(icon.svg)','url("data:image/svg+xml,'+encodeURIComponent(read('icon.svg'))+'")')+'</style>')
  .replace('href="icon.svg"','href="data:image/svg+xml,'+encodeURIComponent(read('icon.svg'))+'"')
  .replace(/<script type="module" src="app\.js(?:\?[^"]*)?"><\/script>/,()=>dataTags+'<script type="module">'+js.replace(/<\/script/gi,'<\\/script')+'</script>');
 

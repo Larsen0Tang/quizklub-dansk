@@ -3,14 +3,14 @@
 .pointless-disney .pointless-welcome,.pointless-disney .pointless-question {
   position:relative; isolation:isolate; overflow:hidden;
   color:#fff1d2;
-  background:radial-gradient(ellipse at 86% 20%,#443975 0,transparent 58%),linear-gradient(140deg,#171936,#21254a 60%,#212044);
+  background:radial-gradient(ellipse at 86% 20%,#443975 0,transparent 58%),linear-gradient(140deg,#0e1f2f,#152d43 60%,#14293d);
   border:1px solid #aa91c080;border-radius:22px;
   box-shadow:0 12px 36px #06061645,inset 0 1px #fbdb9a2c;
 }
 .pointless-disney .pointless-welcome::after,.pointless-disney .pointless-question::after {
   content:"✦  ·  ✧";position:absolute;z-index:-1;right:5%;top:8%;color:#eac47b6e;font-size:clamp(24px,6vw,65px);letter-spacing:.18em;pointer-events:none;
 }
-.pointless-disney .pointless-welcome h1,.pointless-disney .pointless-question h1 {color:#fff3d9;text-wrap:pretty;letter-spacing:-.025em}
+.pointless-disney .pointless-welcome h1,.pointless-disney .pointless-question h1 {color:#fff3d9;text-wrap:pretty;letter-spacing:0}
 .pointless-disney .pointless-welcome h1 em,.pointless-disney .pointless-welcome .eyebrow,.pointless-disney .pointless-question .eyebrow {color:#ffd994}
 .pointless-disney .pointless-welcome p,.pointless-disney .pointless-question small{color:#e7dcf2}
 .pointless-disney .closed-badge{display:inline-block;margin:4px 0 9px;padding:4px 9px;border-radius:999px;border:1px solid #e8c88a5e;color:#ffe4a9;font-size:.73rem;font-weight:650;line-height:1.35}
