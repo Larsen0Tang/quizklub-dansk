@@ -18,10 +18,10 @@ hornfisk@5, rødfisk|uer@4, rimte|ide@1, asp@1, kuller@5, sej|mørksej|lyssej@5,
 rødtunge@2, flynder@4, sværdfisk@6, søhest|søheste@6, kuglefisk|pufferfisk|fugu@5, klumpfisk@3, muræne@4, barracuda@4, hammerhaj@6, hvidhaj|stor hvid haj@6,
 hvalhaj@5, tigerhaj@4, blåhaj@3, pighaj@2, brugde|brugdehaj@2, makohaj|mako@3, sildehaj@1, sandart|zander@4, brasen@2, skalle@3, rudskalle@1, suder@2,
 karusse@2, løje@1, elritse@1, grundling@1, smerling@1, flire@1, hork@1, stalling@2, helt@1, snæbel@1, sik@1, smelt@2, stør@4, malle|mallefisk@3,
-havkat@4, stenbider|kulso@4, ulk@3, fjæsing|fjesing@2, kutling|sandkutling@1, tobis|tobiser@2, brisling|sprat@3, lodde@2, strømming@2, lange@2, brosme@1,
-kulmule@1, hvilling|hvidling@2, knurhane@2, havtaske@3, multe@2, mulle@1, berggylt@1, rødnæb@1, kvabbe@1, ålekvabbe@1, hundestejle|stejle@2, tangnål@1,
-nålefisk@1, tangsnarre@1, regnbueørred@3, bækørred|bækforel@2, havørred@3, søørred@2, fjeldørred|fjeldørred@1, forel@3, guppy@4, neonfisk|neontetra@3,
-sværddrager@2, zebrafisk|zebradanio@1, ciklide|cichlide@2, gurami@1, kampfisk|betta@2, skalar@2, molly@1, platy@1, diskosfisk|diskos@1, pansermalle@1,
+havkat@4, stenbider|kulso|rognkjeks@4, makrelgedde@1, dorade|guldbrasen@2, dværgmalle@1, ulk@3, fjæsing|fjesing@2, kutling|sandkutling@1, tobis|tobiser@2, brisling|sprat@3, lodde@2, strømming@2, lange@2, brosme@1,
+kulmule@1, hvilling|hvidling@2, knurhane@2, havtaske@3, multe@2, mulle@1, berggylt@1, rødnæb@1, kvabbe@1, ålekvabbe@1, hundestejle|stejle|trepigget hundestejle|nipigget hundestejle@2, tangnål@1,
+nålefisk@1, tangsnarre@1, regnbueørred@3, bækørred|bækforel@2, havørred|laksørred@3, søørred@2, fjeldørred|fjeldørred@1, forel@3, guppy@4, neonfisk|neontetra@3,
+sværddrager@2, zebrafisk|zebradanio@1, ciklide|cichlide@2, gurami@1, kampfisk|betta@2, skalar|scalare@2, molly@1, platy@1, diskosfisk|diskos@1, pansermalle@1,
 sugemalle@1, tetra@1, koi|koikarpe@3, flyvefisk@3, lungefisk@1, marlin@2, sejlfisk@1, tilapia@2, pangasius@1, mantarokke|manta@3, savfisk@2,
 kirurgfisk@1, papegøjefisk@2, dragefisk@1, havmus@1, sanktpetersfisk@1, dyndspringer@1, havbars|bars|bas@2, hestemakrel@1, havkarusse@1, tangspræl@1,
 sømrokke|pigrokke@1, havål@1, el-ål|elektrisk ål|elål@2, blæksprutte-fisk@0
@@ -32,7 +32,7 @@ export const BIRDS = parse(`
 duehøg@2#rov, spurvehøg@3#rov, glente|rød glente@3#rov, grib@4#rov, kondor@4#rov, kærhøg|rørhøg@2#rov, hvepsevåge@1#rov, ugle@8#rov#ugle,
 hornugle@3#rov#ugle, natugle@3#rov#ugle, slørugle@3#rov#ugle, sneugle@4#rov#ugle, stor hornugle|stor-hornugle@2#rov#ugle, kirkeugle@1#rov#ugle,
 perleugle@1#rov#ugle, mosehornugle@1#rov#ugle, spurveugle@1#rov#ugle,
-spurv|gråspurv@8, skovspurv@2, solsort@8, musvit@6, blåmejse@6, mejse@4, sortmejse@1, topmejse@1, halemejse@2, sumpmejse@1, rødhals|rødkælk@6,
+spurv|gråspurv@8, kvækerfinke@1, fluesnapper|broget fluesnapper|grå fluesnapper@1, kortnæbbet gås@1, dværgfalk@1, engpiber@1, skovspurv@2, solsort@8, musvit@6, blåmejse@6, mejse@4, sortmejse@1, topmejse@1, halemejse@2, sumpmejse@1, rødhals|rødkælk@6,
 stær@6, krage|gråkrage@8, ravn@6, råge@4, allike@4, skade|husskade@6, skovskade@3, nøddekrige@1, svale|landsvale@7, bysvale@2, digesvale@2,
 mursejler|mursvale@3, due@8, ringdue|skovdue@4, tyrkerdue@2, turteldue@3, brevdue@3, fredsdue@1, bogfinke@5, finke@4, grønirisk|svenske@2,
 stillids@3, dompap@4, gulspurv@3, kernebider@1, korsnæb@1, sisken|grønsisken@2, tornirisk@1, lærke|sanglærke@5, vibe@5, viber@0, gøg@6,
@@ -61,7 +61,7 @@ myrepindsvin@2, pungrotte@2, tasmansk djævel@2, ulv@8, ræv@8, fjeldræv|polarr
 mårhund@2, gepard@6, leopard@6, jaguar@5, puma@5, los@4, panter@4, sneleopard@3, ozelot@2, serval@1, karakal@1, vildkat@2, hjort@6, rådyr@6,
 krondyr|kronhjort@3, dådyr@3, elg@6, rensdyr@6, sikahjort@1, gazelle@4, antilope@5, gnu@4, impala@2, okapi@2, tapir@2, vildsvin@5, vortesvin@3,
 moskusokse@2, gemse@2, stenbuk@2, muflon@1, egern@8, rødt egern@0, jordegern@2, murmeldyr@2, præriehund@2, bæver@6, pindsvin@8, muldvarp@6,
-spidsmus@2, hasselmus@1, markmus@2, husmus@2, lemming@3, chinchilla@3, ørkenrotte@2, flagermus@7, vampyrflagermus@2, hare@7, snehare@1,
+spidsmus@2, hasselmus@1, markmus@2, husmus@2, lemming@3, surikat|meerkat@4, mangust|mungo@2, sortrotte@1, brunrotte@1, skovmus@1, syvsover@1, hulepindsvin@1, menneske@2, chinchilla@3, ørkenrotte@2, flagermus@7, vampyrflagermus@2, hare@7, snehare@1,
 grævling@5, odder@5, mink@3, mår@2, skovmår@1, husmår@1, ilder@2, fritte@1, væsel@3, hermelin|lækat|hermelinen@2, jærv@2, skunk|stinkdyr@4, vaskebjørn@5,
 næsebjørn@2, dovendyr@5, bæltedyr@4, myresluger@4, skældyr@2, hval@9, blåhval@6, pukkelhval@5, kaskelot|kaskelothval@3, spækhugger@6,
 narhval@4, hvidhval|beluga@3, vågehval@2, finhval@1, grindehval|grind@2, gråhval@1, grønlandshval@1, nordkaper@1, delfin@9, tumler@1,
@@ -72,10 +72,10 @@ export const INSECTS = parse(`
 flue|stueflue@9, myre@9, bi|honningbi@9, hveps|gedehams@8, myg|stikmyg@8, sommerfugl@9, mariehøne@8, bille@6, græshoppe@7, guldsmed@6,
 humlebi@6, loppe@6, lus@6, kakerlak@6, termit@4, cikade@3, fårekylling@4, knæler|bedende knæler@3, møl@5, ørentvist@4, stankelben@5,
 skarnbasse@3, oldenborre@2, hjortebille|eghjort@2, næsehornsbille@2, bænkebider-insekt@0, bladlus@3, væggelus@3, ildflue|sankthansorm@3,
-døgnflue@3, vårflue@1, bremse|klæg@3, hestebremse@1, bananflue@3, spyflue@2, møgflue@1, svirreflue|svæveflue@1, tsetseflue@2, malariamyg@2,
+døgnflue@3, vårflue@1, bremse|klæg@3, hestebremse@1, bananflue@3, tæge|bærtæge|skjoldtæge@2, sølvkræ@2, myreløve@1, kvægmyg|mitte@1, spyflue@2, møgflue@1, svirreflue|svæveflue@1, tsetseflue@2, malariamyg@2,
 dansemyg@1, sølvfisk@3, skøjteløber@2, rygsvømmer@1, vandkalv@1, kålsommerfugl@2, citronsommerfugl@2, admiral@1, dagpåfugleøje|påfugleøje@2,
 nældens takvinge@1, dødningehoved@1, natsværmer|natsommerfugl@2, silkesommerfugl|silkeorm@2, skovmyre@1, hærmyre@1, træbuk@1, coloradobille@1,
-snudebille@1, løbebille@1, gødningsbille@1, skarabæ@2, vandrende pind|pindsvinsinsekt@2, springhale@1, thrips@1, guldbasse@1
+snudebille@1, løbebille@1, gødningsbille@1, skarabæ@2, vandrende pind|pindsvinsinsekt|pindeinsekt@2, springhale@1, thrips@1, guldbasse@1
 `, 'insect').filter(a => a.tier > 0);
 
 export const REPTILES = parse(`
