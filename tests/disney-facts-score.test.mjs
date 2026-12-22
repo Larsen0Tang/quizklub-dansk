@@ -20,15 +20,25 @@ test('Frost reprise and original share one answer ID',()=>{
   assert.ok(original);
   assert.equal(resolvePointlessAnswer(q,'Rensdyr er bedre end mennesker (forts.)').answer?.id,original);
 });
-test('Disney/Pixar editor tiers are stable across questions and are not release-year ranks',()=>{
+test('Disney/Pixar points follow how well known a film is, not its release year',()=>{
   const points=new Map();
   for(const q of bank) for(const a of q.answers){
-    assert.ok([18,37,61,82].includes(a.score));
-    if(points.has(a.text))assert.equal(a.score,points.get(a.text),a.text);
-    points.set(a.text,a.score);
+    assert.ok(Number.isInteger(a.score)&&a.score>=0&&a.score<=97);
+    assert.equal(a.score,a.estimated_score);
+    if(!/sange|figurer|stemmer/.test(q.theme))points.set(q.id+a.text,a.score);
   }
-  assert.equal(points.get('Elementært'),points.get('Sjæl'));
-  assert.ok(points.get('Toy Story')>points.get('Elementært'));
+  // A better known film beats a lesser known one in every question that holds both.
+  for(const q of bank){const s=t=>q.answers.find(a=>a.text===t)?.score;if(s('Toy Story')!==undefined&&s('Elementært')!==undefined)assert.ok(s('Toy Story')>s('Elementært'),q.id);}
+});
+test('Answers in a Disney or DreamWorks question practically never share a number',()=>{
+  const dream=JSON.parse(fs.readFileSync(new URL('../dist/data/dreamworks-pointless.json',import.meta.url)));
+  for(const q of [...bank,...dream]){
+    const seen=new Map();for(const a of q.answers)seen.set(a.score,(seen.get(a.score)||0)+1);
+    for(const [score,n] of seen)if(n>1)assert.ok(score<=3||(q.answers.length>=25&&score<=12),q.id+': '+n+' answers at '+score);
+  }
+  const princess=bank.find(q=>q.id==='disney-broad:princess'),pts=n=>princess.answers.find(a=>a.text===n).score;
+  assert.ok(pts('Jasmin')>=pts('Merida')*2,'Jasmin is much better known than Merida');
+  assert.ok(pts('Ariel')>pts('Pocahontas')&&pts('Askepot')>pts('Tiana'));
 });
 
 test('New film-knowledge cards offer several scarcity tiers',()=>{

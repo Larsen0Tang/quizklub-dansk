@@ -14,6 +14,8 @@ import * as L2 from './lists2.mjs';
 import * as L3 from './lists3.mjs';
 import * as L4 from './lists4.mjs';
 import * as L5 from './lists5.mjs';
+import { PARTY } from './lists6.mjs';
+import { POPULARITY, familiarity, questionPoints, spreadPoints } from './scoring.mjs';
 import { expandPointlessPack } from '../../dist/pointless-bank.js';
 import { reviewedQuestion } from '../../dist/question-review.js';
 import * as F from './fame.mjs';
@@ -41,43 +43,25 @@ const NAME_SCOPE = 'Det er stavningen af det danske navn, der tæller. Mellemrum
 const item = (o, tags = []) => ({ aliases: [], ...o, names: o.names || [o.text, ...(o.aliases || [])], tags: new Set([...(o.tags || []), ...tags].filter(Boolean)) });
 const fromList = (list, ...tags) => list.map(e => item({ ...e, decoy: e.tags.includes('decoy') }, tags));
 
-// ---------- scoring ----------
-const TIER_P = [0, .003, .012, .028, .055, .10, .17, .28, .42, .60, .80, .90];
-function tierP(t) { t = Math.max(0.5, Math.min(11, t)); const lo = Math.floor(t), hi = Math.ceil(t); return TIER_P[lo] + (TIER_P[hi] - TIER_P[lo]) * (t - lo); }
-// Stable per-answer nuance so answers of the same fame tier do not all score the same:
-// list order inside a tier (lists are written most-known first) plus a small hash nudge.
-const hashUnit = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619); return ((h >>> 0) % 10007) / 10006; };
-function refinedTiers(answers, base) {
-  const groups = new Map();
-  answers.forEach((a, i) => { const k = Math.round(base[i] * 2); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
-  const out = base.slice();
-  for (const idx of groups.values()) {
-    const ordered = idx.filter(i => Number.isFinite(answers[i].ord)).sort((x, y) => answers[x].ord - answers[y].ord);
-    ordered.forEach((i, r) => { if (ordered.length > 1) out[i] += 0.3 - 0.6 * r / (ordered.length - 1); });
-    for (const i of idx) out[i] += (hashUnit(String(answers[i].id)) - 0.5) * (ordered.includes(i) ? 0.2 : 0.5);
-  }
-  return out;
+// ---------- scoring (see scoring.mjs) ----------
+const known = new Map();
+/** Continuous familiarity of every entry in a universe, from its level plus real statistics. */
+function levelsOf(key, uni) {
+  if (!known.has(key)) known.set(key, familiarity(uni.items, Object.fromEntries(uni.items.map(e => [e.id, POPULARITY[key + '/' + e.id] ?? 0]))));
+  return known.get(key);
 }
 function score(answers, q, relSize = answers.length, uni = {}) {
-  // p = how known an answer is. A person has 100 seconds, so the expected number of
-  // answers each person writes (reach) is capped: about 14 for an open category,
-  // fewer when the question is a letter puzzle, more for lists everyone can recite
-  // (weekdays). k is solved so the scores add up to exactly that reach.
-  const base = answers.map(a => (q.boost?.[a.text] ?? (typeof q.tierOf === 'function' ? q.tierOf(a) : a.tier)) + (q.shift || 0));
-  const p = refinedTiers(answers, base).map(tierP);
-  const hard = ['contains', 'lacks', 'combo', 'pos'].includes(q.kind);
-  const cap = q.cap ?? uni.cap ?? (q.nameBased ? (hard ? 4.5 : 6.5) : 14);
-  const focus = q.nameBased ? 1.6 : Math.min(2.6, 1.6 + 0.35 * Math.log2(Math.max(1, relSize / answers.length)));
-  const known = p.reduce((s, x) => s + 1 - Math.pow(1 - x, focus), 0);
-  const reach = cap * (1 - Math.exp(-known / cap));
-  const sum = k => p.reduce((s, x) => s + 1 - Math.pow(1 - x, k), 0);
-  let lo = 0.02, hi = 6;
-  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (sum(mid) < reach) lo = mid; else hi = mid; }
-  return p.map(x => {
-    const raw = 100 * (1 - Math.pow(1 - x, lo));
-    const s = raw <= 80 ? raw : 80 + 17 * (1 - Math.exp(-(raw - 80) / 17));
-    return s < 0.5 ? 0 : Math.round(s);
+  if (answers.every(a => a.pct !== undefined)) return spreadPoints(answers.map(a => a.pct), { floor: answers.some(a => a.pct === 0) ? 0 : 1 });
+  const level = levelsOf(q.u, uni);
+  const tiers = answers.map(a => {
+    const own = level.get(a.id) ?? a.tier, moved = own - (Object.getPrototypeOf(a) === Object.prototype ? a.tier : own);
+    const base = q.boost?.[a.text] ?? (typeof q.tierOf === 'function' ? q.tierOf(a) : a.tier);
+    return base + moved * (q.boost?.[a.text] || typeof q.tierOf === 'function' ? 0.6 : 1) + (q.shift || 0);
   });
+  const hard = ['contains', 'lacks', 'combo', 'pos'].includes(q.kind);
+  const cap = q.cap ?? uni.cap ?? (q.nameBased ? (hard ? 4 : 5.5) : 10);
+  const focus = q.nameBased ? 1.6 : Math.min(2.6, 1.6 + 0.35 * Math.log2(Math.max(1, relSize / answers.length)));
+  return questionPoints(tiers, { cap, focus });
 }
 
 // ---------- universes ----------
@@ -343,7 +327,7 @@ add({ ...A, family: 'fish-shark', id: 'fish_shark', question: 'Nævn en fisk med
 add({ ...A, family: 'bird-raptor', id: 'bird_raptor', question: 'Nævn en rovfugl eller ugle.', scope: AS + ' Ørne, falke, høge, våger, glenter, gribbe, kondorer og ugler.', filter: tag('rov') });
 add({ ...A, family: 'bird-flightless', id: 'bird_flightless', question: 'Nævn en fugl, som ikke kan flyve.', scope: 'Fugle, der som art ikke kan flyve: strudsefugle, pingviner og enkelte øfugle (også uddøde som dronten og gejrfuglen).', filter: e => ['struds', 'emu', 'kiwi', 'pingvin', 'kejserpingvin', 'kongepingvin', 'dronte', 'gejrfugl', 'kakapo', 'kasuar', 'nandu', 'takahe', 'moa', 'æselpingvin', 'adeliepingvin', 'humboldtpingvin', 'brillepingvin'].includes(e.text), boost: { pingvin: 9.5, struds: 9.5, emu: 7, kiwi: 7, dronte: 6, kejserpingvin: 5, kongepingvin: 3, gejrfugl: 2, kakapo: 2 } });
 add({ ...A, family: 'mammal-cat', id: 'mammal_cat', question: 'Nævn et dyr fra kattefamilien.', scope: 'Kattedyr: fra tamkat til løve. Hunløve og killing er ikke egne svar.', filter: e => ['kat', 'løve', 'tiger', 'gepard', 'leopard', 'jaguar', 'puma', 'los', 'panter', 'sneleopard', 'ozelot', 'serval', 'karakal', 'vildkat'].includes(e.text), shift: 1 });
-add({ ...A, family: 'mammal-sea', id: 'mammal_sea', question: 'Nævn et pattedyr, der lever i havet.', scope: 'Hvaler, delfiner, sæler, hvalros, søløver, søelefanter og søkøer. Isbjørnen og odderen tæller ikke.', filter: e => e.tags.has('mammal') && /hval|delfin|spækhugger|tumler|kaskelot|nordkaper|grind|beluga|sæl|hvalros|søløve|søelefant|søko|manat/i.test(e.text), shift: 1 });
+add({ ...A, family: 'mammal-sea', id: 'mammal_sea', question: 'Nævn et pattedyr, der lever i havet.', scope: 'Hvaler, delfiner, sæler, hvalros, søløver, søelefanter og søkøer. Isbjørnen og odderen tæller ikke.', filter: e => e.tags.has('mammal') && e.text !== 'hvalp' && /hval|delfin|spækhugger|tumler|kaskelot|nordkaper|grind|beluga|sæl|hvalros|søløve|søelefant|søko|manat/i.test(e.text), shift: 1 });
 add({ ...A, family: 'insect-bite', id: 'insect_bite', question: 'Nævn et insekt, der kan stikke eller bide mennesker.', scope: 'Insekter, der stikker eller bider/suger blod på mennesker.', filter: e => ['myre', 'bi', 'hveps', 'myg', 'humlebi', 'loppe', 'lus', 'væggelus', 'bremse', 'hestebremse', 'tsetseflue', 'malariamyg', 'skovmyre', 'hærmyre'].includes(e.text), shift: 1 });
 add({ ...A, family: 'snake', id: 'reptile_snake', question: 'Nævn en slange.', scope: 'Slangearter og slangegrupper. Stålorm er en øgle uden ben og tæller ikke.', filter: tag('slange'), shift: 1 });
 add({ ...A, family: 'animal-black-white', id: 'animal_black_white', question: 'Nævn et dyr, der er sort og hvidt.', scope: 'Dyr, hvis typiske udseende er sort og hvidt (eller sort, hvidt og en lille smule anden farve).', filter: e => ['zebra', 'panda', 'pingvin', 'kejserpingvin', 'spækhugger', 'skade', 'lunde', 'stork', 'tapir', 'skunk', 'grævling', 'strandskade', 'vibe', 'alk', 'lomvie', 'tejst', 'kongepingvin', 'ko'].includes(e.text), boost: { zebra: 9.5, panda: 9, pingvin: 9, ko: 7, spækhugger: 7, skunk: 6, skade: 5, grævling: 5 } });
@@ -464,6 +448,11 @@ add({ u: 'uspres', category: 'Historie', family: 'uspres-era', id: 'uspres_after
 add({ u: 'uspres', category: 'Historie', family: 'uspres-era', id: 'uspres_1800s', question: 'Nævn en amerikansk præsident, der tiltrådte før år 1900.', scope: 'Fra George Washington (1789) til William McKinley (1897). Adams og Harrison kræver fornavn.', filter: e => !PRES_AFTER_1945.includes(e.text) && !PRES_1900_1945.includes(e.text), min: 20 });
 add({ u: 'uspres', category: 'Historie', family: 'uspres-era', id: 'uspres_1900_1945', question: 'Nævn en amerikansk præsident, der tiltrådte mellem 1900 og 1944.', scope: 'Fra Theodore Roosevelt (1901) til Franklin D. Roosevelt (1933). Roosevelt kræver fornavn.', filter: e => PRES_1900_1945.includes(e.text), min: 7 });
 add({ u: 'band', category: 'Musik og underholdning', family: 'band', id: 'band_beatles_abba', question: 'Nævn et medlem af The Beatles eller ABBA.', scope: 'Alle faste medlemmer, også Pete Best og Stuart Sutcliffe.', filter: e => e.tags.has('beatles') || e.tags.has('abba'), min: 8 });
+// Closed party questions with hand-set estimates (lists6.mjs).
+for (const p of PARTY) {
+  U[p.key] = { items: p.items.map(e => ({ ...item(e), decoy: e.tags.includes('decoy') })), category: p.category, level: p.level, min: 5 };
+  add({ u: p.key, category: p.category, family: 'party-' + p.key, id: 'fun_' + p.key, question: p.question, scope: p.scope, filter: e => !e.decoy });
+}
 // Elements.
 const E = { u: 'element', category: 'Videnskab og rummet' };
 const ES = U.element.scope;
@@ -514,6 +503,8 @@ const TAGQ = {
   shape: { flad: 'en flad (todimensionel) figur', rum: 'en rumlig (tredimensionel) figur' }
 };
 Object.assign(TAGQ, { tool: { have: 'et haveredskab', el: 'et stykke elværktøj', måle: 'et måleredskab' }, furniture: { sidde: 'noget, man kan sidde på', sove: 'noget, man kan sove eller ligge i', opbevaring: 'et møbel til opbevaring' }, kitchen: { bestik: 'en slags bestik eller kniv', service: 'en slags service (noget, man spiser eller drikker af)', maskine: 'en køkkenmaskine eller et hvidevareapparat', bage: 'noget, man bruger til at bage med', koge: 'en gryde eller pande' } });
+// Open-ended groups (»noget, man har på hovedet«) can never have a complete list, so right answers would be refused: not asked.
+for (const [u, tags] of Object.entries({ veg: ['bælg'], colour: ['blå', 'rød', 'grøn', 'metal'], clothes: ['fod', 'hoved', 'overdel', 'underdel', 'yder', 'bade'], sport: ['motor'], vehicle: ['land', 'luft'], flower: ['forår', 'vild'], tool: ['have', 'el', 'måle'], furniture: ['sidde', 'sove', 'opbevaring'], kitchen: ['bestik', 'service', 'maskine', 'bage', 'koge'] })) for (const t of tags) delete TAGQ[u][t];
 for (const key of ['tool', 'furniture', 'kitchen', 'fruit', 'veg', 'colour', 'body', 'clothes', 'sport', 'instrument', 'vehicle', 'tree', 'flower', 'spice', 'job', 'dog', 'car', 'dino', 'lang', 'shape', 'dkisland', 'andersen']) {
   const u = U[key];
   add({ u: key, category: u.category, family: key + '-all', id: key + '_all', question: `Nævn ${u.noun}.`, scope: u.scope, filter: () => true, cons: 0 });
@@ -664,7 +655,23 @@ function nameAnswers(q, uni) {
   }
   return { answers, terms };
 }
+// Questions that are puzzles about spelling positions, negations or school tables are not fun: they are left out.
+const DULL_KIND = /:(pos|double|same|startend|startor|starthas|endhas|both|lacks|startlen|pre)$/;
+const RARE_LETTERS = /_contains_[cqwxyzæøå]$/;
+// Lengths are only fun when short; endings when they are a real word part (-haj, -løg, -land) or the list is one everybody knows.
+const WORD_PARTS = /»-(haj|hval|svin|bjørn|abe|mus|ugle|måge|fisk|fugl|kat|hund|slange|bille|and|bær|kål|løg|salat|bønne|melon|rød|blå|grøn|brun|gul|ben|knogle|muskel|kirtel|sko|støvler|hat|jakke|bukser|trøje|kjole|bold|løb|ning|gymnastik|horn|fløjte|tromme|guitar|båd|tog|cykel|bil|bus|vogn|skib|fly|træ|gran|fyr|pil|peber|ien|land|stan|erne|ansk|esisk|ist|iker|lærer|læge|mand|leder|tekniker|saks|hammer|sav|nøgle|tang|stol|bord|seng|lampe|skab|ske|kniv|gryde|pande|skål|maskine|inge|borg|sund|havn|holm|ium|gen|tor|saurus|kant|city)«/;
+const MASHUP = new Set(['home', 'plants', 'wear']);
+const DULL_SHAPE = q => (/:len$/.test(q.family) && !/præcis [345] bogstaver/.test(q.question)) || (/:suffix$/.test(q.family) && !WORD_PARTS.test(q.question)) || (/:end$/.test(q.family) && !['country', 'capital'].includes(q.u))
+  || /ender på en vokal/.test(q.question) || (q.family.includes(':') && MASHUP.has(q.u)) || (/:(contains|len)$/.test(q.family) && ['tree', 'flower', 'spice', 'dino', 'shape', 'andersen', 'monarch', 'norse', 'natoalpha'].includes(q.u))
+  || ['flag-region-pair', 'flag-region-without'].includes(q.family) || /^flag_(star|vertical|horizontal)_with_/.test(q.id) || /^flag_(americas|asia|europe|africa)_/.test(q.id)
+  || (/^country_border_/.test(q.id) && !/_(deu|fra|ita|aut|bra|pol|tur|ukr|arg|zaf)$/.test(q.id));
+const DULL = q => DULL_SHAPE(q) || (['disney', 'pixar'].includes(q.u) && q.family.includes(':')) || DULL_KIND.test(q.family) || (/:contains$/.test(q.family) && !RARE_LETTERS.test(q.id)) || /UDEN farven| uden (rød|hvid|blå|grøn|gul|sort) i flaget/.test(q.question)
+  || /^number_(\d+_table|digit|squares_mid|primes_100_|primes_50|triang|powers|cubes)/.test(q.id) || (q.family === 'number-table') || /^element_(symbol_[a-z]$|alkali)/.test(q.id) || q.u === 'numword'
+  || (/^flag/.test(q.family) && !q.slice && / i Amerika | asiatisk | afrikansk /.test(q.question) && / både | farven (hvid|sort)/.test(q.question));
+const OPEN_ENDED = new Set(['animal_black_white', 'fish_shark', 'reptile_snake', 'numword']);
+let retired = 0;
 for (const q of Q) {
+  if (DULL(q) || OPEN_ENDED.has(q.id)) { retired++; continue; }
   const uni = U[q.u]; const named = q.nameBased ? nameAnswers(q, uni) : null; const answers = named ? named.answers : uni.items.filter(e => !e.decoy && q.filter(e));
   if (seenIds.has(q.id)) continue;
   const min = q.min ?? uni.min ?? 6;
@@ -684,8 +691,8 @@ for (const q of Q) {
   const cons = q.cons ?? (q.slice ? ({ start: 1, end: 1.1, len: 1, contains: 1.3, lacks: 1.4, pos: 1.5, combo: 2 }[q.kind] ?? 1) + (q.id.split('_').length > 3 && SUBSET_IDS.has(q.id.split('_')[1]) ? 0.5 : 0) : 0.4);
   out.push({ id: 'sand:' + q.id, family: q.family, category: q.category, question: q.question, scope: q.scope, universe: q.u, name_based: !!q.nameBased, terms: named?.terms, answers: answers.map((a, i) => [a.id, scores[i]]), level, cons, reach, hard: 1.7 * (level - 1) + 0.9 * cons - 1.2 * Math.log2(Math.max(0.25, reach)) });
 }
-// ---------- difficulty: Let 3000, Normal 5000, Svær 1000, Ekspert 500 ----------
-const QUOTA = { 1: 3000, 2: 5000, 3: 1000, 4: 500 }, DNAME = { 1: 'Let', 2: 'Normal', 3: 'Svær', 4: 'Ekspert' };
+// ---------- difficulty (quotas are upper limits) ----------
+const QUOTA = { 1: 1500, 2: 1100, 3: 500, 4: 250 }, DNAME = { 1: 'Let', 2: 'Normal', 3: 'Svær', 4: 'Ekspert' };
 const byHard = [...out].sort((a, b) => a.hard - b.hard);
 if (process.argv.includes('--stats')) { const t = {}; for (const q of out) { const k = `L${q.level} c${q.cons <= 1.5 ? 'single' : 'combo'} r${q.reach >= 0.9 ? 'hi' : 'lo'}`; t[k] = (t[k] || 0) + 1; } console.log(t); const u = {}; for (const q of out) u[q.universe] = (u[q.universe] || 0) + 1; console.log(u); }
 // Hand-made classics keep a place: decide them first.
@@ -740,6 +747,7 @@ if (manifest.total != null) { manifest.total += delta.count; manifest.defaultTot
 fs.writeFileSync(manifestUrl, JSON.stringify(manifest, null, 1));
 const all = out.flatMap(q => q.answers.map(a => a[1]));
 console.log(warnings.join('\n'));
+console.log('Left out as dull: ' + retired);
 console.log(`\n${out.length} questions written. Rejected: ${JSON.stringify(rejected)}`);
 console.log(`Answers: ${all.length}, zero share ${(all.filter(s => !s).length / all.length * 100).toFixed(1)}%, questions with a zero: ${out.filter(q => q.answers.some(a => !a[1])).length}`);
 console.log('Per category: ' + JSON.stringify(cats));

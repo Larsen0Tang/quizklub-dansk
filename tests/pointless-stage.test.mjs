@@ -25,7 +25,7 @@ test('a standard game mixes in hand-made questions instead of only letter puzzle
  }
 });
 
-test('the sand is the stage: the question floats over it and the buddy falls before it reacts',()=>{
+test('the sand is the stage: the question floats over it and the buddy reacts when it lands',()=>{
  const q=bank.find(q=>q.id==='sand:fun_rainbow');
  const s=makePointless({players:['Rød','Blå'],questions:[q],pointlessRounds:1});
  let html=pointlessView(s);
@@ -35,10 +35,9 @@ test('the sand is the stage: the question floats over it and the buddy falls bef
  assert.match(html,/pl-overlay[\s\S]*id="pointless-form"[\s\S]*sand-pit/);
  pointlessSubmit(s,'indigo',0);pointlessTick(s,s.revealDeadline);
  html=pointlessView(s);
- assert.match(html,/sand-buddy nerves-\d sinking react-/);
+ assert.match(html,/sand-buddy nerves-\d landing react-/);
  assert.match(html,/pl-face pl-fall[\s\S]*pl-face pl-land/);
  assert.match(html,/class="pl-bubble"/);
- assert.match(html,/--fall:\d+ms/);
- assert(pointlessFallMs(100)>pointlessFallMs(5),'deeper answers fall longer');
- assert(pointlessFallMs(100)<=1500);
+ assert.equal(pointlessFallMs(40),0,'the fall is over when the points land; it is not played twice');
+ assert(pointlessFallMs(-50)>0,'a zero launches the buddy back up');
 });

@@ -24,15 +24,16 @@ test('usual animation games offer character and song rounds in both studios with
  }
 });
 
-test('Vaiana, Moana and Encanto get the same calibrated points on a shared question',()=>{
+test('Vaiana and Moana are one answer with one score, among the best known in every shared question',()=>{
  const cards=disney.filter(q=>q.answers.some(a=>a.text==='Vaiana')&&q.answers.some(a=>a.text==='Encanto'));
  assert(cards.length>0);
  for(const q of cards){
   for(const a of ['Vaiana','Moana','Encanto']){
    const answer=matchPointlessAnswer(q,a);
    assert.equal(answer.status,'matched',q.id+': '+a);
-   assert.equal(answer.score,82,q.id+': '+a);
+   assert(q.answers.filter(x=>x.score>answer.score).length<=Math.ceil(q.answers.length*.4),q.id+': '+a+' '+answer.score);
   }
+  assert.equal(matchPointlessAnswer(q,'Vaiana').score,matchPointlessAnswer(q,'Moana').score);
  }
 });
 
@@ -45,16 +46,15 @@ test('standard Pointless starts with facts rather than sampling spelling prompts
  assert(new Set(deck.map(q=>q.category)).size>=6);
 });
 
-test('ambiguous legacy Disney title-spelling cards are quarantined and Pixar shows the official Danish title',async()=>{
+test('ambiguous Disney title-spelling cards are gone, paused cards are never dealt, and Pixar shows the official Danish title',async()=>{
  const {expandPointlessPack}=await import('../dist/pointless-bank.js');
  const cards=expandPointlessPack(bank('pointless-sand'));
- const quarantine=cards.filter(q=>q.needsReview);
- assert(quarantine.length>0);
- assert(cards.filter(q=>q.name_based&&/^sand:disney_/.test(q.id)).every(q=>q.needsReview));
- assert(quarantine.every(q=>q.name_based&&q.category==='Film og tv'));
+ assert.equal(cards.filter(q=>q.needsReview).length,0);
+ assert.equal(cards.filter(q=>q.name_based&&/^sand:(disney|pixar)_/.test(q.id)).length,0);
+ const quarantine=cards.slice(0,3).map(q=>({...q,needsReview:true}));
  assert.throws(()=>pointlessDeck(quarantine,{pointlessRounds:1}),/ikke nok/);
  const pixar=cards.find(q=>q.id==='sand:pixar_films');
  for(const name of ['Rød','Turning Red']) assert.equal(matchPointlessAnswer(pixar,name).canonical,'Rød');
  const standard=cards.find(q=>q.id==='sand:disney_films');
- for(const name of ['Vaiana','Moana','Encanto']) assert.equal(matchPointlessAnswer(standard,name).score,60);
+ for(const name of ['Vaiana','Moana','Encanto']) {const m=matchPointlessAnswer(standard,name);assert.equal(m.status,'matched');assert(standard.answers.filter(a=>a.score>m.score).length<=standard.answers.length*.3,name+' '+m.score);}
 });

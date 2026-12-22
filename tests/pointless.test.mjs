@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {matchPointlessAnswer,pointlessScore,pointlessDeck,makePointless,pointlessStartTurn,pointlessSubmit as submitRaw,pointlessPass as passRaw,pointlessTick as tickRaw,pointlessAdvance,pointlessResolve as resolveRaw,pointlessCorrect,pointlessVoidRound,pointlessRanking,POINTLESS_ZERO_BONUS} from '../dist/pointless.js';
 import {normalizePointlessAnswer,spellingAllowance} from '../dist/pointless-match.js';
-import {pointlessView,pointlessSetup,pointlessLibraryQuestion,sandPit,sandDepthScale,sandNerves,updatePointlessReveal} from '../dist/pointless-view.js';
+import {pointlessView,pointlessSetup,pointlessLibraryQuestion,sandPit,sandDepthScale,sandNerves,updatePointlessFall} from '../dist/pointless-view.js';
 import {pause,resume,buildDeck} from '../dist/modes.js';
 import {newSession,sessionSetup} from '../dist/celebration.js';
 
@@ -21,6 +21,7 @@ const bank=pack.files.flatMap(f=>expandPointlessPack(JSON.parse(fs.readFileSync(
 const byId=id=>bank.find(q=>q.id==='sand:'+id);
 const nato=byId('country_nato'),africa=byId('country_africa'),fish=byId('fish_max4'),countryWords=byId('country_words');
 const questions=Array.from({length:12},(_,i)=>({...nato,id:'test:'+i,family:'family:'+i}));
+const rareFish=fish.answers.find(a=>a.score===0).text;
 const fishQs=Array.from({length:12},(_,i)=>({...fish,id:'fish:'+i,family:'fishfam:'+i}));
 const make=(extra={})=>makePointless({players:['Anna','Bo'],questions,pointlessRounds:4,clock:0,...extra});
 const score=(q,text)=>q.answers.find(a=>a.text===text).score;
@@ -37,13 +38,17 @@ test('The bank is wired into the manifest and every question has a complete, con
   assert(q.others.every(o=>!ids.has(o.id)),q.id+' others overlap answers');
   assert(Math.max(...q.answers.map(a=>a.score))>=15,q.id+' needs a common answer');
  }
- const withZero=bank.filter(q=>q.answers.some(a=>a.score===0)).length;assert(withZero/bank.length>.4,'many questions have a pointless answer');const all=bank.flatMap(q=>q.answers),zeroShare=all.filter(a=>a.score===0).length/all.length;assert(zeroShare<.25,'zero answers stay rare: '+zeroShare);assert(bank.length>=1100,'at least 1100 questions');
+ const withZero=bank.filter(q=>q.answers.some(a=>a.score===0)).length;assert(withZero/bank.length>.3,'many questions have a pointless answer');{let tied=0,n=0;for(const q of bank){const c={};for(const a of q.answers)c[a.score]=(c[a.score]||0)+1;for(const a of q.answers)if(a.score>5){n++;if(c[a.score]>1)tied++;}}assert(tied/n<.05,'answers above 5 points hardly ever share a number: '+tied+'/'+n);}
+ const all=bank.flatMap(q=>q.answers),zeroShare=all.filter(a=>a.score===0).length/all.length;assert(zeroShare<.12,'zero answers stay rare: '+zeroShare);assert(bank.length>=800,'at least 800 questions');
 });
 
-test('Four difficulty levels with the requested sizes; the deck follows the chosen level and defaults to Let + Normal',()=>{
+test('Four difficulty levels, all well stocked; the deck follows the chosen level and defaults to Let + Normal',()=>{
  const count=d=>bank.filter(q=>q.difficulty===d).length;
- assert.deepEqual([count('let'),count('normal'),count('svaer'),count('ekspert')],[3000,5000,1000,500]);
- assert.equal(bank.length,9500);assert.deepEqual(pack.difficulties,{Let:3000,Normal:5000,'Svær':1000,Ekspert:500});
+ const sizes=[count('let'),count('normal'),count('svaer'),count('ekspert')];
+ assert(sizes[0]>=350&&sizes.slice(1).every(n=>n>=80),'each level can fill many evenings: '+sizes);
+ assert.deepEqual(Object.values(pack.difficulties),sizes);
+ // Quality before quantity: no puzzles about letter positions, negations or school tables.
+ for(const q of bank)assert.doesNotMatch(q.question,/UDEN|bogstav nummer|tabellen|to ens bogstaver/,q.id);
  assert.equal(byId('fruit_all').difficulty,'let');assert.equal(byId('country_africa').difficulty,'let');
  for(const id of ['chess_champions','nobel_dk'])assert(['svaer','ekspert'].includes(byId(id)?.difficulty),id);
  for(const q of bank.filter(q=>q.difficulty==='let'))assert(!/^sand:(chess|nobel|monarch_|uspres|f1|uscapital)/.test(q.id),q.id);
@@ -112,13 +117,13 @@ test('Duplicate exact answers, aliases and spelling variants are rejected withou
 });
 
 test('The countdown runs from 100 down to the answer score before the points are added',()=>{
- assert.equal(score(fish,'sik'),0);const s=make({questions:fishQs});pointlessStartTurn(s,0);submitRaw(s,'sik',10);assert.equal(s.phase,'pointless-reveal');assert.equal(s.revealValue,100);assert.equal(s.players[0].score,0);
+ const s=make({questions:fishQs});pointlessStartTurn(s,0);submitRaw(s,rareFish,10);assert.equal(s.phase,'pointless-reveal');assert.equal(s.revealValue,100);assert.equal(s.players[0].score,0);
  tickRaw(s,10+700+45*30);assert(s.revealValue<100&&s.revealValue>0);tickRaw(s,s.revealDeadline);assert.equal(s.phase,'pointless-feedback');assert.equal(s.revealValue,0);assert.equal(s.players[0].score,-POINTLESS_ZERO_BONUS);
 });
 
 test('Rare zero subtracts the 50-point bonus exactly once; corrections and voids recalculate',()=>{
- let s=make({questions:fishQs,pointlessRounds:1});answer(s,'sik');assert.equal(s.answers[0].bonus,POINTLESS_ZERO_BONUS);next(s);answer(s,'haj',4);next(s);assert.equal(s.phase,'pointless-results');
- const sik=fish.answers.find(a=>a.text==='sik').id,haj=fish.answers.find(a=>a.text==='haj').id;s=JSON.parse(JSON.stringify(s));assert(pointlessCorrect(s,0,sik));assert(pointlessCorrect(s,0,sik));assert.equal(s.players[0].score,-POINTLESS_ZERO_BONUS);
+ let s=make({questions:fishQs,pointlessRounds:1});answer(s,rareFish);assert.equal(s.answers[0].bonus,POINTLESS_ZERO_BONUS);next(s);answer(s,'haj',4);next(s);assert.equal(s.phase,'pointless-results');
+ const sik=fish.answers.find(a=>a.text===rareFish).id,haj=fish.answers.find(a=>a.text==='haj').id;s=JSON.parse(JSON.stringify(s));assert(pointlessCorrect(s,0,sik));assert(pointlessCorrect(s,0,sik));assert.equal(s.players[0].score,-POINTLESS_ZERO_BONUS);
  assert(!pointlessCorrect(s,0,haj));assert(pointlessCorrect(s,1,'wrong'));assert.equal(s.players[1].score,100);
  assert(pointlessVoidRound(s));assert.equal(s.players[0].score,0);assert.equal(s.players[1].score,0);
 });
@@ -157,16 +162,19 @@ test('Replay keeps teams, rounds and timer but deals new questions and clears sc
 });
 
 test('The sand pit sinks each buddy by the points after the countdown, with nerves and sweat as they go deeper',()=>{
- const s=make();answer(s,'Danmark');const html=sandPit(s);assert.match(html,/sand-pit/);assert.match(html,/Anna/);
- assert.match(html,/sand-buddy nerves-\d sinking/);assert.match(html,new RegExp('sand-delta[^>]*>\\+'+score(nato,'Danmark')));assert.match(html,/--from:0%/);
+ const top=[...nato.answers].sort((a,b)=>b.score-a.score)[0].text,s=make();answer(s,top);const html=sandPit(s);assert.match(html,/sand-pit/);assert.match(html,/Anna/);
+ assert.match(html,/sand-buddy nerves-\d landing/);assert.match(html,new RegExp('sand-delta[^>]*>\\+'+score(nato,top)));assert.match(html,/--from:0%/);
  const depth=s.players[0].score/sandDepthScale(s)*100;assert(html.includes(`top:${depth}%`));
- assert.equal(sandNerves(s,0),3);assert.match(html,/buddy-mood-panic/);assert.match(html,/buddy-sweat/);assert.equal(sandNerves(s,1),0);
+ assert(sandNerves(s,0)>=2);assert.match(html,/buddy-mood-panic/);assert.match(html,/buddy-sweat/);assert.equal(sandNerves(s,1),0);
  next(s);pointlessStartTurn(s,50);submitRaw(s,'Montenegro',60);const during=pointlessView(s);
- assert.match(during,/data-sand-ghost/);assert.match(during,/sand-buddy nerves-\d waiting/);
- const fake={querySelectorAll(sel){return sel==='[data-sand-ghost]'?[this.ghost]:sel==='[data-sand-total]'?[this.total]:[];},querySelector(){return null;},ghost:{style:{}},total:{textContent:''}};
- tickRaw(s,60+700+45*50);updatePointlessReveal(s,fake);assert.equal(fake.total.textContent,String(s.players[1].score+s.revealValue));assert(fake.ghost.style.top.endsWith('%'));
- tickRaw(s,s.revealDeadline);assert.match(sandPit(s),/sinking/);
- const z=make({questions:fishQs});answer(z,'sik');assert.match(sandPit(z),/rising/);assert.match(sandPit(z),/Nul! −50/);
+ assert.doesNotMatch(during,/sand-ghost|lander her/,'nothing shows where it will land');assert.match(during,/sand-buddy nerves-\d sinking/);
+ // The buddy falls while the number runs, always downwards, and hits its depth exactly when the count stops.
+ const buddy={style:{top:'0%'},classList:{toggle(){}}},hole={style:{setProperty(k,v){this.at=v;}}},fake={querySelectorAll:sel=>sel==='[data-sand-fall]'?[buddy]:sel==='[data-sand-hole]'?[hole]:[]};
+ let last=-1;for(let t=60;t<=s.revealDeadline;t+=40){updatePointlessFall(s,fake,t);const d=parseFloat(buddy.style.top);assert(d>=last,'never upwards');last=d;}
+ updatePointlessFall(s,fake,s.revealDeadline);assert.equal(hole.style.at,buddy.style.top);
+ const landed=parseFloat(buddy.style.top),scale=sandDepthScale(s),points=score(nato,'Montenegro');assert(Math.abs(landed-(s.players[1].score+points)/scale*100)<.001);
+ tickRaw(s,s.revealDeadline);assert.match(sandPit(s),/landing/);assert.equal(sandDepthScale(s),scale,'the ruler does not move under a landing buddy');
+ const z=make({questions:fishQs});answer(z,rareFish);assert.match(sandPit(z),/rising/);assert.match(sandPit(z),/Nul! −50/);
  s.phase='finished';assert.match(pointlessView(s),/sand-ending/);
 });
 

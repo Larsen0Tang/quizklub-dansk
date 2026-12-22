@@ -100,18 +100,18 @@ korset@2#under, buksedragt|jumpsuit|heldragt@2, undertrøje@4#under, natkjole@3,
 
 export const SPORTS = parse(`
 fodbold@10#bold, håndbold@9#bold, svømning@8#vand, tennis@8#bold#ketsjer, basketball|basket@7#bold, golf@7#bold, cykling|cykelløb@7, badminton@7#ketsjer,
-volleyball|beachvolley@6#bold, ishockey@6#is, atletik@6, ridning|ridesport@6, gymnastik@6, boksning@6#kamp, alpint skiløb|skiløb|alpint@5#sne,
-langrend@4#sne, skøjteløb@5#is, kunstskøjteløb@3#is, curling@4#is, bordtennis|ping pong@6#ketsjer#bold, løb@5, maraton|maratonløb@4, roning@4#vand,
+volleyball|beachvolley@6#bold, ishockey@7#is, atletik@6, ridning|ridesport@6, gymnastik@6, boksning@6#kamp, alpint skiløb|skiløb|alpint@7#sne,
+langrend@6#sne, skøjteløb@5#is, kunstskøjteløb@3#is, curling@4#is, bordtennis|ping pong@6#ketsjer#bold, løb@5, maraton|maratonløb@4, roning@4#vand,
 kajak@4#vand, kano@3#vand, sejlsport|sejlads@5#vand, surfing@4#vand, windsurfing@3#vand, kitesurfing@2#vand, dykning@3#vand, vandpolo@3#vand#bold,
 udspring@3#vand, triatlon@4, karate@5#kamp, judo@5#kamp, taekwondo@4#kamp, brydning@4#kamp, fægtning@4#kamp, bueskydning@4, skydning@3,
 vægtløftning@4, styrkeløft@2, crossfit@3, amerikansk fodbold@5#bold, rugby@5#bold, baseball@5#bold, cricket@4#bold, softball@2#bold,
-landhockey|hockey@3#bold, floorball@3#bold, squash@4#ketsjer, padel|padeltennis@6#ketsjer, petanque@4, bowling@5, billard@4, dart@5, snooker@3,
+landhockey|hockey@3#bold, floorball@3#bold, squash@4#ketsjer#bold, padel|padeltennis@6#ketsjer#bold, petanque|boccia@4#bold, bowling@5#bold, billard|pool@4#bold, dart@5, snooker@3#bold,
 skak@4, e-sport|esport@3, motocross@3#motor, formel 1|f1@5#motor, rally@3#motor, speedway@3#motor, gokart@3#motor, skateboard@4, bmx@3, mountainbike@3,
-klatring|bouldering@4, bjergbestigning@3, orienteringsløb@3, minigolf@3, dressur@2, trav|travsport@2, snowboard@5#sne, skihop@4#sne, skiskydning@3#sne,
-bobslæde@3#is, skeleton@1#is, kælkning|kælk@2#sne, slalom@3#sne, hækkeløb@3, længdespring@4, højdespring@4, stangspring@3, trespring@2, kuglestød@3,
+klatring|bouldering@4, bjergbestigning@3, orienteringsløb@3, minigolf@3#bold, dressur@2, trav|travsport@2, snowboard@6#sne, skihop@5#sne, skiskydning@3#sne,
+bobslæde@3#is, skeleton@1#is, kælkning|kælk@2#is#sne, freestyle-ski|freestyle|skicross@2#sne, storslalom@2#sne, styrtløb@2#sne, nordisk kombineret@1#sne, telemark|telemarkskiløb@1#sne, snescooter|snescooterløb@1#sne, short track|kortbaneløb@1#is, hurtigløb på skøjter@2#is, isdans@2#is, slalom@3#sne, hækkeløb@3, længdespring@4, højdespring@4, stangspring@3, trespring@2, kuglestød@3,
 diskoskast@3, spydkast@3, hammerkast@2, sprint@3, moderne femkamp|femkamp@2, tikamp@3, syvkamp@2, parkour@2, yoga@3, aerobic@2, dans|dansesport@3,
-kickboksning@3#kamp, mma@3#kamp, sumo|sumobrydning@3#kamp, kendo@1#kamp, jiu-jitsu|jiujitsu@2#kamp, lacrosse@1#bold, polo@2#bold, pickleball@2#ketsjer,
-frisbee|ultimate@2, springridning@2, trampolin|trampolinspring@3, motorsport@3, synkronsvømning|artistisk svømning@2, pilates@3, spinning@3, bandy@1, hundeslæde|hundeslædeløb@1, vandski@2, discgolf@2, tovtrækning@2, korfball@1#bold, hurling@1#bold
+kickboksning@3#kamp, mma@3#kamp, sumo|sumobrydning@3#kamp, kendo@1#kamp, thaiboksning|muay thai|thaiboxing@3#kamp, aikido@2#kamp, kung fu|wushu@3#kamp, capoeira@2#kamp, krav maga@2#kamp, wrestling|pro wrestling@3#kamp, hapkido@1#kamp, glima@1#kamp, jiu-jitsu|jiujitsu@2#kamp, lacrosse@1#bold, polo@2#bold, pickleball@2#ketsjer#bold,
+frisbee|ultimate@2, springridning@2, trampolin|trampolinspring@3, motorsport@3, synkronsvømning|artistisk svømning@2#vand, livredning@2#vand, vinterbadning@3#vand, wakeboard@2#vand, rafting|white water rafting@2#vand, paddleboarding|sup|stand up paddle@3#vand, vandgymnastik@2#vand, undervandsrugby@1#vand#bold, undervandshockey@1#vand, fridykning@2#vand, coastal rowing|kystroning@1#vand, dragebådssejlads|dragebåd@1#vand, pilates@3, spinning@3, bandy@1#bold#is, futsal|indendørs fodbold@3#bold, streetbasket|3x3 basketball@2#bold, rundbold@4#bold, stikbold|dodgeball@3#bold, høvdingebold@3#bold, kroket@3#bold, krolf@2#bold, fodboldgolf@2#bold, fodtennis@1#bold, bordfodbold@2#bold, ishockey på hjul|rullehockey@1#bold, hundeslæde|hundeslædeløb@1#sne, vandski@2#vand, discgolf@2, tovtrækning@2, korfball@1#bold, hurling@1#bold
 `, 'sport');
 
 export const INSTRUMENTS = parse(`
@@ -164,12 +164,12 @@ edelweiss@3, tidsel@3#vild, scilla|skilla@2#forår, zinnia@1, anemone-blå@0#dec
 export const SPICES = parse(`
 persille@8#urt, dild@7#urt, basilikum@7#urt, karse|havekarse@2#urt, purløg@7#urt, timian@6#urt, rosmarin@6#urt, oregano@6#urt, mynte|pebermynte@6#urt, salvie@4#urt, koriander@5#urt,
 estragon@3#urt, laurbærblad|laurbær@5#urt, citronmelisse@3#urt, kørvel@2#urt, løvstikke@2#urt, merian@3#urt, ramsløg@3#urt, citrongræs@3#urt,
-peber|sort peber|hvid peber@9#krydderi, kanel@8#krydderi, kardemomme@6#krydderi, nelliker|kryddernelliker@5#krydderi, muskatnød|muskat@5#krydderi,
+salt|havsalt|køkkensalt@9#krydderi, peber|sort peber|hvid peber@9#krydderi, kanel@8#krydderi, kardemomme@6#krydderi, nelliker|kryddernelliker@5#krydderi, muskatnød|muskat@5#krydderi,
 ingefær@5#krydderi, gurkemeje@4#krydderi, karry|karrypulver@7#krydderi, paprika|røget paprika|paprikapulver@7#krydderi, sesam|sesamfrø@3#krydderi, za'atar|zaatar@1#krydderi, chili|chilipulver|chiliflager@6#krydderi, spidskommen|spisskommen|cumin@4#krydderi,
 kommen@3#krydderi, anis@3#krydderi, stjerneanis@3#krydderi, fennikelfrø@2#krydderi, vanilje@6#krydderi, safran@5#krydderi, sennepsfrø@2#krydderi,
 allehånde@3#krydderi, enebær@2#krydderi, cayennepeber@3#krydderi, garam masala@2#krydderi, sumak@1#krydderi, bukkehorn|bukkehornsfrø@1#krydderi, kapers@3#krydderi,
 lakridsrod|lakrids@2#krydderi, hvidløgspulver@2#krydderi, løgpulver@1#krydderi, citronpeber@2#krydderi, ras el hanout@1#krydderi, kinesisk fem krydderier|five spice@1#krydderi,
-salt@0#decoy, sukker@0#decoy, ketchup@0#decoy
+sukker@0#decoy, ketchup@0#decoy
 `, 'spice');
 
 export const JOBS = parse(`

@@ -105,7 +105,7 @@ function lockAnswer(s,a,now){
  if(taken(s,a)){s.error='Det svar er allerede brugt i denne runde. Vælg et andet.';return false;}
  const player=pointlessPlayer(s);s.answers[player]=a;s.lastAnswerPlayer=player;s.cursor++;s.draft='';s.review=null;s.error='';s.phase='pointless-reveal';s.revealStartedAt=now;s.revealValue=100;s.revealDuration=pointlessRevealDuration(a.score);s.revealDeadline=now+s.revealDuration;s.feedbackSoundPlayed=false;return true;
 }
-export function pointlessRevealDuration(score){return score===100?1000:700+(100-Math.max(10,score))*45+Math.max(0,10-score)*140;}
+export function pointlessRevealDuration(score){return score===100?1500:700+(100-Math.max(10,score))*45+Math.max(0,10-score)*140;}
 function finishReveal(s){
  s.phase='pointless-feedback';s.revealValue=s.answers[s.lastAnswerPlayer].score;
  if(s.cursor===s.players.length){s.result={round:s.round,questionId:pointlessQuestion(s).id,answers:structuredClone(s.answers),order:[...s.order],voided:false};s.history.push(s.result);}recount(s);return true;

@@ -64,7 +64,7 @@ test('The Danish distributor title for Bad Guys 2 and its short form identify on
  assert.notEqual(resolvePointlessAnswer(q,'Bad Guys').answer?.id,a.id);
 });
 
-test('Rekrut, Menig and Private are the same Madagascar penguin worth 3 points',()=>{
+test('Rekrut, Menig and Private are the same Madagascar penguin with one score',()=>{
  const q=dreamworks.find(x=>x.id==='dreamworks:madagascar-animals');
  assert.equal(q.answers.length,8);
  for(const text of ['Rekrut','Menig','Private','pingvin']){
@@ -79,7 +79,7 @@ test('Rekrut, Menig and Private are the same Madagascar penguin worth 3 points',
   }else{
    assert.equal(answer.matchedId,'dreamworks:madagascar-animals:8');
    assert.equal(answer.canonical,'Menig');
-   assert.equal(s.players[0].score,3);
+   assert.equal(s.players[0].score,q.answers.find(a=>a.text==='Menig').score);
   }
  }
  const s=makePointless({players:['Hold 1','Hold 2'],questions:[q]});

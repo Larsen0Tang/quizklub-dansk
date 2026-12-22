@@ -6,7 +6,7 @@ import {categoryView,categorySummary} from './category-view.js';
 import {QUICK_QUESTIONS} from './quick-questions.js';
 import {tourView,tourSettings} from './tour-view.js';
 import {tourArt} from './tour-art.js';
-import {pointlessView,pointlessSetup,pointlessLibraryQuestion,updatePointlessReveal,pointlessFallMs} from './pointless-view.js';
+import {pointlessView,pointlessSetup,pointlessLibraryQuestion,updatePointlessReveal,updatePointlessFall,pointlessFallMs} from './pointless-view.js';
 import {pointlessArt} from './pointless-art.js';
 import {skyArt,horizonArt} from './world-art.js';
 import {pointlessStartTurn,pointlessSubmit,pointlessPass,pointlessCorrect,pointlessVoidRound,pointlessResolve,pointlessReviewSearch} from './pointless.js';
@@ -139,7 +139,17 @@ function syncHostSound(){
 }
 let adventureSoundKey='';
 function syncAdventureSound(){if(game?.game!=='heroes'){adventureSoundKey='';return;}const key=[game.startedAt,game.phase,game.defeated,game.encounterRound,game.monster,game.monsterHp].join(':');if(key===adventureSoundKey)return;adventureSoundKey=key;if(game.paused)return;if(game.phase==='combat-result')sound(game.result.partyDown?'bad':game.result.monsterDown?'win':game.result.dealt?'good':'bad');else if(game.phase==='loot'||game.phase==='camp')sound('reward');}
-function sound(type){if(!config.sound)return;try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();if(type==='buzzer'){buzzer();return;}const notes={zero:[523,659,784,1047,784,1047,1319,1568],bad:[220,164],start:[392,494,587],good:[523,659,784],win:[523,659,784,1047],reward:[659,784,988],pass:[440,660],lock:[520],fall:[784,659,523,440,349,262],thud:[98,73],rise:[392,523,659,784,1047]}[type]||[700];notes.forEach((note,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.connect(gain).connect(audioCtx.destination);osc.type=type==='bad'||type==='thud'?'triangle':'sine';const now=audioCtx.currentTime+i*(type==='fall'?.055:.075);osc.frequency.setValueAtTime(note,now);gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(type==='lock'?.018:.035,now+.008);gain.gain.exponentialRampToValueAtTime(.001,now+(type==='lock'?.07:.19));osc.start(now);osc.stop(now+.22);osc.onended=()=>{osc.disconnect();gain.disconnect();};});}catch{}}
+// Filtered noise: sliding sand, the long drop, the landing and a soft tap for buttons.
+let noiseBuffer=null;
+function sandNoise(type){
+ const t=audioCtx.currentTime,[len,from,to,vol]={slip:[.22,2600,700,.05],plunge:[1,900,3400,.045],land:[.34,900,90,.16],tap:[.045,3200,1500,.03]}[type];
+ if(!noiseBuffer){noiseBuffer=audioCtx.createBuffer(1,audioCtx.sampleRate,audioCtx.sampleRate);const d=noiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+ const src=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=noiseBuffer;src.loop=true;f.type=type==='land'?'lowpass':'bandpass';f.Q.value=.8;
+ f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(type==='plunge'?.004:vol,t);if(type==='plunge')g.gain.linearRampToValueAtTime(vol,t+len*.85);g.gain.exponentialRampToValueAtTime(.001,t+len);
+ src.connect(f).connect(g).connect(audioCtx.destination);src.start(t);src.stop(t+len+.02);src.onended=()=>{src.disconnect();f.disconnect();g.disconnect();};
+ if(type==='land'){const o=audioCtx.createOscillator(),h=audioCtx.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.25);h.gain.setValueAtTime(.2,t);h.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(h).connect(audioCtx.destination);o.start(t);o.stop(t+.32);o.onended=()=>{o.disconnect();h.disconnect();};}
+}
+function sound(type){if(!config.sound)return;try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();if(type==='buzzer'){buzzer();return;}if(['slip','plunge','land','tap'].includes(type)){sandNoise(type);return;}const notes={zero:[523,659,784,1047,784,1047,1319,1568],bad:[220,164],start:[392,494,587],good:[523,659,784],win:[523,659,784,1047],reward:[659,784,988],pass:[440,660],lock:[520],fall:[784,659,523,440,349,262],thud:[98,73],rise:[392,523,659,784,1047]}[type]||[700];notes.forEach((note,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.connect(gain).connect(audioCtx.destination);osc.type=type==='bad'||type==='thud'?'triangle':'sine';const now=audioCtx.currentTime+i*(type==='fall'?.055:.075);osc.frequency.setValueAtTime(note,now);gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(type==='lock'?.018:.035,now+.008);gain.gain.exponentialRampToValueAtTime(.001,now+(type==='lock'?.07:.19));osc.start(now);osc.stop(now+.22);osc.onended=()=>{osc.disconnect();gain.disconnect();};});}catch{}}
 
 let tourSoundKey='';
 function syncTourSound(){if(game?.game!=='tour'){tourSoundKey='';return;}const key=[game.startedAt,game.seed,game.round,game.phase,game.finale?.played].join(':');if(key===tourSoundKey)return;tourSoundKey=key;if(game.paused)return;if(game.phase==='tour-result')sound(game.result.stamp?'reward':game.result.success?'good':'bad');else if(game.phase==='finished')sound('win');}
@@ -260,7 +270,18 @@ case 'pointless-count':if(pendingResume&&Number(el.dataset.count)!==pendingResum
 async function skipQuestion(){if(!game||game.paused||!['answer','subject','predict','revote'].includes(game.phase))return;const state=game,old=currentQuestion(game),wasPotato=game.game==='potato';pause(state,performance.now());if(!questionActive(state)){resume(state,performance.now());render();return;}render();try{let bank=(state.pack==='mixed'?(await Promise.all([getPack('general'),getPack('disney')])).flat():await getPack(state.pack)).filter(q=>!q.needsReview&&!excluded.has(q.id)&&questionAllowed(q,disabledCategories)&&!state.questions.some(x=>x.id===q.id)&&(!state.category||q.category===state.category));if(state.game==='logic')bank=bank.filter(q=>q.percent===old.percent);if(state.game==='million'&&old.difficulty!==null)bank=bank.filter(q=>q.difficulty===old.difficulty);if(wasPotato)bank=bank.filter(q=>(q.difficulty===null||q.difficulty<=4)&&q.question.length<=180&&q.options.every(o=>o.length<=65));if(!bank.length)throw new Error('Ingen erstatning på samme niveau. I kan fortsætte med spørgsmålet.');state.questions[state.qIndex%state.questions.length]=bank[Math.floor(Math.random()*bank.length)];state.answers={};state.result=null;state.ready=[];if(state.game==='guru'){state.secret=null;state.phase='subject';}resetQuestionTimer(state,performance.now());markUsed(currentQuestion(state));toast('Nyt spørgsmål — ingen point eller tid trukket fra.');}catch(e){toast(e.message);}finally{resume(state,performance.now());render();}}
 // A big, red game-show buzzer: two detuned saw waves and a square an octave down, with a hard stop.
 function buzzer(){const now=audioCtx.currentTime,out=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1400;out.gain.setValueAtTime(0,now);out.gain.linearRampToValueAtTime(.11,now+.02);out.gain.setValueAtTime(.11,now+.62);out.gain.exponentialRampToValueAtTime(.001,now+.85);filter.connect(out).connect(audioCtx.destination);for(const [type,freq] of [['sawtooth',98],['sawtooth',103.5],['square',49]]){const osc=audioCtx.createOscillator();osc.type=type;osc.frequency.setValueAtTime(freq,now);osc.frequency.linearRampToValueAtTime(freq*.94,now+.85);osc.connect(filter);osc.start(now);osc.stop(now+.9);osc.onended=()=>osc.disconnect();}setTimeout(()=>{out.disconnect();filter.disconnect();},1000);}
-function pointlessFeedbackSound(){if(game?.phase!=='pointless-feedback'||game.paused||game.feedbackSoundPlayed)return;game.feedbackSoundPlayed=true;const a=game.answers[game.lastAnswerPlayer];const gained=a.score-(a.bonus||0),land=pointlessFallMs(gained)+150,id=game.lastAnswerPlayer+':'+game.cursor+':'+game.round;if(!a.matchedId)sound('buzzer');else sound(gained<0?'rise':'fall');setTimeout(()=>{if(game?.phase!=='pointless-feedback'||game.lastAnswerPlayer+':'+game.cursor+':'+game.round!==id)return;if(gained>0)sound('thud');if(a.matchedId)sound(a.bonus?'zero':a.score<=30?'reward':'good');},land);}
+// The fall is drawn every frame, from the match clock; each slip in the sand has a small sound.
+let slipAt=0;
+function fallFrame(){
+ if(game?.phase==='pointless-reveal'&&screen==='game'&&!game.paused){
+  const now=performance.now();updatePointlessFall(game,document,now);
+  const t=1-Math.max(0,game.revealDeadline-now)/game.revealDuration,slips=[.1,.3,.5,.7],passed=slips.filter(x=>t>=x).length;
+  if(passed<slipAt)slipAt=0;if(passed>slipAt){slipAt=passed;sound(passed===4?'plunge':'slip');}
+ }else slipAt=0;
+ requestAnimationFrame(fallFrame);
+}
+requestAnimationFrame(fallFrame);
+function pointlessFeedbackSound(){if(game?.phase!=='pointless-feedback'||game.paused||game.feedbackSoundPlayed)return;game.feedbackSoundPlayed=true;const a=game.answers[game.lastAnswerPlayer];const gained=a.score-(a.bonus||0),land=pointlessFallMs(gained),id=game.lastAnswerPlayer+':'+game.cursor+':'+game.round;if(!a.matchedId)sound('buzzer');else if(gained<0)sound('rise');setTimeout(()=>{if(game?.phase!=='pointless-feedback'||game.lastAnswerPlayer+':'+game.cursor+':'+game.round!==id)return;if(gained>0)sound('land');if(a.matchedId)sound(a.bonus?'zero':a.score<=30?'reward':'good');},land);}
 document.addEventListener('submit',e=>{
  if(!['pointless-form','pointless-review-form'].includes(e.target.id))return;e.preventDefault();if(!game||game.game!=='pointless')return;
  if(e.target.id==='pointless-review-form'){pointlessReviewSearch(game,$('#pointless-review-search')?.value||'');render();return;}
@@ -287,3 +308,7 @@ setInterval(()=>{
 render();
 readQuizData('manifest.json',{errorMessage:'Spørgsmålsbanken kunne ikke hentes.'}).then(m=>{manifest=m;const requested=new URLSearchParams(location.search).get('pointless');const packId={dreamworks:'dreamworks-pointless',animation:'pointless-animation'}[requested];if(screen==='home'&&packId&&m.packs.some(p=>p.id===packId)){beginJoin('pointless');selectedPack=packId;selectedCategory='';}render();}).catch(e=>toast(e.message+' Genindlæs siden for at prøve igen.'));
 buzz.restore();
+
+// Small touches: buttons tick, and the figure hops along while its team is typing.
+document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled),summary'))sound('tap');});
+document.addEventListener('input',e=>{if(e.target.id!=='pointless-answer')return;e.target.closest('.pl-entry')?.classList.toggle('has-text',!!e.target.value.trim());const b=document.querySelector('.sand-col.current .sand-buddy');if(b){b.classList.remove('cheer');void b.offsetWidth;b.classList.add('cheer');}});

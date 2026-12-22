@@ -172,8 +172,6 @@ body.playing:has(.pl-stage) .container{max-width:none;padding:0}
 .sand-mound{position:absolute;left:-7%;right:-7%;bottom:-9%;height:28%;background:radial-gradient(ellipse 50% 100% at 50% 100%,var(--dig-1) 91%,var(--ink) 92% 99%,#0000 100%);z-index:3}
 .sand-mound.deep{left:10%;right:10%;bottom:4px;height:27%;border-radius:50% 50% calc(var(--b)*.32) calc(var(--b)*.32)/60% 60% 100% 100%;border-top:4px solid var(--ink);background:linear-gradient(180deg,#ffcf74,#f09a45)}
 .sand-splash{display:none}
-.sand-ghost{position:absolute;left:50%;width:calc(var(--b)*.82);height:26px;transform:translate(-50%,-50%);border-radius:50%;border:4px dashed #fff;background:#ff5a4799;transition:top .12s linear;z-index:1;animation:pl-pulse .5s ease-in-out infinite}
-.sand-ghost::after{content:"lander her?";position:absolute;left:50%;top:calc(100% + 5px);translate:-50% 0;padding:1px 10px;border-radius:99px;background:var(--ink);color:#fff;font-size:.74rem;font-weight:800;white-space:nowrap}
 .sand-label{position:relative;z-index:4;align-self:center;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;height:64px;margin:8px 0 12px;min-width:min(190px,94%);max-width:94%;padding:4px 14px;border:4px solid var(--ink);border-radius:18px;background:var(--buddy-color);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
 .sand-label b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 1.15rem/1.15 'Lilita One',sans-serif}
 .sand-label>small{grid-row:2;font-size:.76rem;font-weight:800;white-space:nowrap}
@@ -220,23 +218,20 @@ body.playing:has(.pl-stage) .container{max-width:none;padding:0}
 .sand-delta.big{background:var(--coral);color:#fff}.sand-delta.up{background:var(--mint)}
 
 /* The fall: hop, gravity, squash, dust, then the reaction face. The shaft is dug as they drop. */
-.sand-buddy:is(.sinking,.landing){animation:pl-fall var(--fall) cubic-bezier(.55,0,.9,.45) .15s both}
-.sand-tunnel.sinking{animation:pl-dig var(--fall) cubic-bezier(.55,0,.9,.45) .15s both}
 .sand-tunnel.rising{animation:pl-dig var(--fall) cubic-bezier(.2,1.4,.4,1) .15s both}
-.sand-buddy:is(.sinking,.landing) svg{animation:pl-squash .55s ease-out calc(var(--fall) + .15s) forwards}
+.sand-buddy.landing svg{animation:pl-squash .55s ease-out var(--fall) forwards}
 .sand-buddy.rising{animation:pl-launch var(--fall) cubic-bezier(.2,1.4,.4,1) .15s both}
-.sand-buddy:is(.sinking,.landing,.rising) .pl-fall{animation:pl-hide 0s linear calc(var(--fall) + .15s) both}
-.sand-buddy:is(.sinking,.landing,.rising) .pl-land{display:block;position:absolute;inset:0 0 auto;animation:pl-show 0s linear calc(var(--fall) + .15s) both}
-.sand-buddy:is(.sinking,.landing,.rising) .sand-mound{animation:pl-show 0s linear calc(var(--fall) + .15s) both}
+.sand-buddy:is(.landing,.rising) .pl-fall{animation:pl-hide 0s linear var(--fall) both}
+.sand-buddy:is(.landing,.rising) .pl-land{display:block;position:absolute;inset:0 0 auto;animation:pl-show 0s linear var(--fall) both}
+.sand-buddy:is(.landing,.rising) .sand-mound{animation:pl-show 0s linear var(--fall) both}
 .pl-dust{opacity:0;position:absolute;left:50%;bottom:6px;width:0;height:0;z-index:5;pointer-events:none}
-.sand-buddy:is(.sinking,.landing) .pl-dust,.react-zero .pl-dust{animation:pl-dust .8s ease-out calc(var(--fall) + .12s) both}
+.sand-buddy.landing .pl-dust,.react-zero .pl-dust{animation:pl-dust .8s ease-out var(--fall) both}
 .pl-dust::before{content:"";position:absolute;left:-10px;width:20px;height:20px;border-radius:50%;background:#ffe9ae;box-shadow:-44px 2px 0 -2px #ffc65c,44px 0 0 -3px #ffc65c,-26px -20px 0 -4px #ffe9ae,28px -24px 0 -4px #ffe9ae,-62px -10px 0 -6px #f09a45,62px -14px 0 -6px #f09a45,0 -34px 0 -6px #ffc65c}
 .react-zero .pl-dust::before{background:#ffe14d;box-shadow:-46px -12px 0 -2px #6fe0b0,46px -20px 0 -3px #ff5a47,-26px -50px 0 -4px #4a9dff,30px -46px 0 -3px #ffe14d,0 -66px 0 -4px #ff78b2}
 .pl-stage.thud{animation:pl-thud .5s ease-out var(--thud,1.5s) both}
 .pl-stage.jackpot::after{content:"";position:absolute;inset:-60%;z-index:4;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffe14d88 0 10deg,#0000 10deg 20deg);animation:pl-rays 2.2s ease-out .8s both}
 .pl-stage.thud::before{content:"✕";position:absolute;left:50%;top:44%;z-index:8;translate:-50% -50%;color:#ff3b30;font:900 clamp(11rem,8rem + 14vw,22rem)/1 'Nunito',sans-serif;text-shadow:7px 0 0 var(--ink),-7px 0 0 var(--ink),0 7px 0 var(--ink),0 -7px 0 var(--ink),5px 5px 0 var(--ink),-5px 5px 0 var(--ink),5px -5px 0 var(--ink),-5px -5px 0 var(--ink),0 18px 0 var(--ink);pointer-events:none;animation:pl-xslam 1.1s cubic-bezier(.2,1.6,.4,1) both}
 .pl-stage.thud::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;background:radial-gradient(circle,#ff2e2055,#a00000aa);animation:pl-redflash 1s ease-out both}
-@keyframes pl-fall{0%{top:var(--from)}14%{top:calc(var(--from) - 7%)}100%{top:var(--to)}}
 @keyframes pl-dig{0%,14%{height:calc(var(--from) + var(--b)*.2 + 5px)}100%{height:calc(var(--to) + var(--b)*.2 + 5px)}}
 @keyframes pl-launch{0%{top:var(--from)}35%{top:calc(var(--to) - 18%)}100%{top:var(--to)}}
 @keyframes pl-squash{0%{transform:scale(1.35,.6)}35%{transform:scale(.86,1.16)}65%{transform:scale(1.07,.94)}100%{transform:none}}
@@ -339,3 +334,38 @@ body.playing:has(.pl-stage) .container{max-width:none;padding:0}
 @media(max-width:760px){.pl-v2 .pl-pillars{height:clamp(150px,23vh,240px)}.pl-pillar.main :is(.pl-cap,.pl-base){height:26px}.pl-v2 :is(.phase-reveal,.phase-feedback) .sand-sky{min-height:calc(var(--b)*1.05)}.pl-count-head{padding:2px 18px 5px}.pl-count-num{font-size:5.4rem}}
 @media(max-width:760px) and (max-height:760px){.sand-ground{min-height:215px}}
 @media(max-width:760px){.phase-write .pl-chips>span:not(.pl-level,.max-score,.closed-badge):first-of-type,.phase-write .pl-chips>.pl-level+span{display:none}.pl-used>span{display:none}.pl-v2 .pl-entry-foot{margin-top:12px}.pl-v2 .pl-used{margin-top:9px}.phase-write .pl-overlay{padding-top:2px}}
+
+/* The fall runs together with the countdown (updatePointlessFall moves it every frame). */
+.sand-buddy.sinking{z-index:8;will-change:top}
+.sand-buddy.sinking .pl-face[hidden]{display:none}
+.sand-buddy.sinking svg{transform-origin:50% 60%;animation:pl-teeter .34s ease-in-out infinite alternate}
+.sand-buddy.sinking.fast svg{animation:pl-flail .17s ease-in-out infinite alternate}
+.sand-buddy.sinking .sand-mound{opacity:.0}
+.sand-buddy.sinking:not(.fast) .sand-mound{opacity:1}
+.pl-wind{position:absolute;left:12%;right:12%;bottom:78%;height:calc(var(--b)*1.05);opacity:0;transition:opacity .12s;pointer-events:none;background:linear-gradient(#fff,#fff) 8% 30%/5px 46% no-repeat,linear-gradient(#fff,#fff) 38% 0/4px 62% no-repeat,linear-gradient(#fff,#fff) 66% 60%/5px 40% no-repeat,linear-gradient(#fff,#fff) 94% 20%/4px 54% no-repeat;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000);animation:pl-wind .22s linear infinite}
+.sand-buddy.fast .pl-wind{opacity:.85}
+.sand-buddy.sinking .pl-dust{animation:pl-dust .7s ease-out infinite}
+.sand-buddy.settling{animation:pl-settle .6s cubic-bezier(.3,1.2,.4,1) both}
+.sand-col:has(.sinking) .sand-label{transform:translateY(-6px)}
+.pl-rank{display:inline-flex;align-items:center;gap:9px;margin-top:7px;font-weight:800;font-size:.92rem;color:var(--ink)}
+.pl-rank i{position:relative;flex:none;width:92px;height:12px;border:2.5px solid var(--ink);border-radius:99px;background:linear-gradient(90deg,#6fe0b0,#ffd84d 45%,#ff5a47)}
+.pl-rank i::after{content:"";position:absolute;left:var(--r);top:50%;width:9px;height:19px;translate:-50% -50%;border:2.5px solid var(--ink);border-radius:5px;background:#fff}
+@keyframes pl-teeter{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes pl-flail{from{transform:rotate(-11deg) scale(.93,1.1)}to{transform:rotate(11deg) scale(.93,1.1)}}
+@keyframes pl-wind{from{transform:translateY(9px)}to{transform:translateY(-9px)}}
+@keyframes pl-settle{from{top:var(--was)}}
+
+/* Feel: everything answers when it is touched. */
+.pl-v2 button,.w-keyart button,.game-card,.primary{transition:transform .09s ease-out,box-shadow .09s ease-out,filter .15s}
+@media(hover:hover){.pl-v2 button.primary:hover:not(:disabled){filter:brightness(1.06) saturate(1.08);transform:translateY(-2px)}}
+.pl-entry.has-text .primary{animation:pl-ready .9s ease-in-out infinite}
+.pl-entry input:focus{outline:0;border-color:var(--buddy-color)}
+.pl-entry:has([role=alert]:not(:empty)) .secret-answer-row{animation:pl-shake .38s ease-out}
+.pl-entry [role=alert]:not(:empty){display:inline-block;margin-top:8px;padding:6px 16px;border:3px solid var(--ink);border-radius:99px;background:#ff5a47;color:#fff;font-weight:800;font-size:1rem}
+.sand-buddy.eager:has(~ *) svg,.sand-buddy.cheer svg{animation:pl-hop .28s ease-out}
+.rarity-card{animation:pl-card-in .5s cubic-bezier(.2,1.5,.4,1) var(--reveal-delay,0s) both}
+@keyframes pl-card-in{from{opacity:0;transform:translateY(46px) rotate(-4deg) scale(.86)}}
+@keyframes pl-ready{50%{transform:scale(1.045)}}
+.pl-stage.bump{animation:pl-thud .38s ease-out both}
+.pl-v2 .pl-verdict.found-answer .pl-verdict-score.warm{background:#c98500}.pl-v2 .pl-verdict.found-answer .pl-verdict-score.hot{background:#d9591f}
+@media(max-width:760px){.sand-buddy .pl-bubble{left:50%;translate:-50% 0;bottom:calc(100% + 38px);border-radius:18px;font-size:1rem;white-space:nowrap}}

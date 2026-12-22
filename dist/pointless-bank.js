@@ -2,7 +2,7 @@
 // countries, all animals …) once, and each question as answer/score pairs.
 // This expands it into ordinary question objects. `others` is the rest of the
 // universe, so a real-but-wrong answer is recognised as wrong; it is built
-// lazily, because 9500 questions × whole universes would be a lot of memory.
+// lazily, because hundreds of questions × whole universes would be a lot of memory.
 import {normalizePointlessAnswer} from './pointless-match.js';
 export const POINTLESS_LEVELS = [
  {id:'let',name:'Let',note:'Brede emner, alle kan være med (også børn fra 7 år)'},

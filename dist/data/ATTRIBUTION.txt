@@ -60,3 +60,7 @@ Tilføjet brugerens nye pakke. Mindst 12 forskellige betydninger kræves. Dokume
 }
 
 Fuld kildeangivelse: POINTLESS-SOURCES.txt
+
+Pointless · ordhyppighed: Dansk hyppighedsliste fra FrequencyWords (Hermit Dave), udledt af OpenSubtitles 2018
+(opensubtitles.org). Indhold: CC BY-SA 4.0. Bruges kun som ét af flere input til de anslåede point (logaritmeret).
+https://github.com/hermitdave/FrequencyWords

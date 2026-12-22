@@ -92,101 +92,22 @@ betydning sammen. Søg et kendt synonym, ret stavningen eller bekræft at svaret
 vises først efter bekræftelse. En staverevision fortsætter med den resterende tid, ikke en ny timer.
 Efter runden kan en fejlagtig fortolkning rettes. Et allerede brugt svar kan stadig ikke overtages.
 I kan annullere en fejlbehæftet runde for alle og skjule spørgsmålet fra fremtidige spil.
-Pointless · sandgraven: 9500 spørgsmål med komplette facitlister (lande, flag, hovedstæder, dyr, frugt, grønt,
-farver, krop, tøj, sport, instrumenter, job, kommuner,
-byer, grundstoffer, Pokémon, konger, statsministre, Pixar, OL-byer, F1-mestre, Matador-gader m.fl.).
-Alt, der passer til spørgsmålet, står på listen. Et svar uden for listen eller et rigtigt svar, der ikke
-passer (fx en delfin i et fiskespørgsmål), giver straks 100. Små stavefejl rettes automatisk.
-Point = anslået andel af spillere, der ville komme på svaret. Hvert svar har et absolut kendthedstrin (1-10,
-hvor 10 = ca. 80 % kommer på det); jo færre svar en kategori har, jo flere point giver hvert. Kun reelt obskure
-svar (trin 1-2) giver 0, ca. 17 % af alle svar. Det er modeller, ikke målinger.
-Hvert point er sand: under nedtællingen viser en stiplet ring, hvor figuren lander; bagefter synker figuren
-de point ned (+N-skilt og sandsprøjt), eller flyder op ved et nul. Jo dybere, jo mere nervøs og svedende.
-Fire sværhedsgrader vælges i opsætningen: Let 3000 (brede emner, også for børn fra 7 år), Normal 5000,
-Svær 1000 (kræver kendskab til et emne) og Ekspert 500. Standard er en blanding af Let og Normal.
-Sværhedsgraden beregnes ud fra emnets almene kendthed, hvor mange regler spørgsmålet har, og hvor mange svar
-folk typisk kender; spørgsmålstyper og emner er spredt, så ingen type fylder over ca. en fjerdedel af en grad.
-Banken gemmes kompakt (pointless-sand-3) og pakkes ud i browseren af dist/pointless-bank.js.
-Banken bygges med: node scripts/sand/build.mjs (lister i scripts/sand/lists.mjs, lists2.mjs og lists3.mjs, kendthed i fame.mjs,
-lande/kommuner/grundstoffer m.m. i scripts/sand/harvest.json, udtrukket fra de tidligere pakker).
-Kilder for de oprindelige universer findes i ATTRIBUTION.txt og POINTLESS-SOURCES.txt.
-Spil igen bevarer hold, spørgsmålsvalg, emne, antal spørgsmål og timer, og blander nye spørgsmål.
-
-UNQUALIFIED HEROES
-Vælg 1–4 helte og en unik klasse hver: ridder, troldmand, præst eller tyv.
-Vælg 4, 6 eller 8 kampe inklusive slutbossen. Ved hvert kryds stemmer alle på A, B eller C.
-Hver vej viser emne, monster, skade og belønning. Flest stemmer afgør valget; lighed giver omvalg.
-Alle svarer på samme spørgsmål. Hvert rigtigt svar giver normalt 2 skade til monstret;
-hvert forkert eller manglende svar koster holdet det viste antal liv. Begge dele sker samtidig.
-Et rigtigt svar beskytter den spiller. Holdet taber ved nul liv, også hvis monstret dør samtidig.
-Bogormen kræver et forkert svar; spejlmøllet skjuler mulighederne efter 6 sekunders hukommelsestid;
-rustgolemen kræver valg af angreb eller værn; spøgelset giver en helt rampelys; hydraen kræver
-fordeling på to rigtige svar. Ved solospil bruger hydraen ét spørgsmål.
-Brug rød én gang pr. helt pr. kamp for klassens evne, før alle har svaret.
-Forsyninger efter sejre og et lejrbål halvvejs forbedrer holdet. Rektor Hex er slutbossen.
-De syv emneområder bruger generel viden, Disney og udvalgte logikspørgsmål fra de eksisterende pakker.
-
-SUE THE QUIZMASTER
-Vælg 1–4 deltagere, 8/10/12 runder og en reaktionsfrist på 1–3 sekunder.
-Originalkortet og den underskrevne aftale bliver stående. Værten kan ændre ord eller svar,
-indføre et gebyr, regne forkert eller undlade en lovet dobbeltbonus.
-Snyd kan begynde efter første svar eller under afregningen, efter alle har svaret.
-Snydet sker uannonceret og på varierende tidspunkter. Der er ingen synlig reaktionsnedtælling.
-Quizkortet bliver på skærmen efter første protest, og de øvrige kan stadig svare.
-Tryk rød inden fristen fra selve ændringen. Råb til hinanden: hver rettidig buzzer giver 100 ekstra point
-ved en rigtig anklage. Fristen regnes fra ændringen, ikke fra den første protest.
-Når den skjulte frist er udløbet, får de rettidige spillere 12 sekunder til at vælge A–D: ændret spørgsmål, ombyttede svar, regnefejl
-eller et konkret gebyr/den manglende dobbeltbonus. Den relevante anklage er altid blandt de fire.
-Én korrekt anklage fra en rettidig buzzer er nok for hele holdet; uenighed kan ikke annullere den.
-En rigtig protest annullerer tricket og giver ét bevis. Forkerte og falske protester koster 100 point.
-Ærlige runder forekommer. Der er højst ét trick pr. spørgsmål, også i finalen med højst 2 sekunders reaktion.
-Ændret spørgsmål eller ombyttede svar ændrer ikke også regnskabet.
-Nå både det viste pointmål og bevismål for at vinde. Spil igen bevarer hele opsætningen.
-Viggo Vindfidus kommenterer spillet og reagerer med seks udtryk. Svindelmåleren stiger
-ved beviste anklager, og hans selvtillid falder. Hemmelige tricks giver ingen lyd eller humørskift.
-Buzzerlyde, fanget-fanfare, publikumsreaktioner og finale-stik følger holdets handlinger.
-Kendelser vises i ca. 4 sekunder og runderegnskaber i ca. 7, før showet går videre automatisk.
-Pause stopper både reaktionsfrister og automatiske overgange. Videre kan bruges til at gå hurtigere frem.
-
-TIMER, RESULTATER OG MUSIK
-Vælg Ingen tidsgrænse eller en tidsfrist til hvert spørgsmål i spilindstillingerne.
-De fire klassiske spil tilbyder 10–120 sekunder; heltene og quizværten tilbyder 15–90 sekunder.
-Quizværtens særskilte protestfrist gælder også uden spørgsmålstimer.
-Nedtællingen stopper ved pause og afsløring. En ny runde eller omstemning får den fulde tid igen.
-Manglende svar tæller som forkert i konkurrence. I samarbejde bruges de afgivne stemmer;
-hvis ingen stemmer, tæller det som en fejl. Vennekender giver hovedperson og gættere hver deres timer.
-Svarer hovedpersonen ikke, springes turen over uden point eller straf til de andre.
-I Den varme kartoffel koster et ubesvaret spørgsmål 3 sekunder af lunten og giver et nyt spørgsmål.
-Efter spillet vises point, fremskridt og figurer. De fire klassiske spil har konfetti og lokale rekorder,
-som gemmes på denne computer
-og sammenlignes kun med samme spilopsætning, herunder mode, antal spillere og tidsgrænse.
-Original baggrundsmusik spiller efter første klik eller tastetryk: rolig quizmusik, spænding
-i de sidste sekunder og en sejrsfanfare. Musik pauses med spillet og når fanen skjules.
-Brug Musik til/fra øverst eller juster Musikstyrke i Opsætning. Musik virker også offline.
-
-Ét sæt med fire PlayStation Buzz! håndcontrollere understøttes.
-Holdte knapper afgiver kun ét svar. Flere farver samtidig afvises.
-Den indbyggede hurtighedstest viser uafgjort, hvis røde tryk kommer i samme USB-pakke.
-Spillet pauses, hvis en tilsluttet buzzer-enhed frakobles, eller fanen skjules.
-WebHID bruges til direkte USB-adgang; Gamepad-input bruges, hvis browseren genkender sættet dér.
-Den faktiske controller-forbindelse skal afprøves med dit udstyr. Begge inputveje er testet med simulerede controllere.
-Indbyggede app-browsere kan blokere USB-adgang; brug den almindelige Chrome- eller Edge-browser.
-
-TASTATUR TIL AFPRØVNING
-Vælg antal spillere, klik Prøv med tastatur, og tilmeld med tasterne 1–4.
-Tilmeldingsrækkefølgen bestemmer, hvilken figur der hører til hvert sæt taster.
-Buzzer 1: Q W E R (A B C D); 1 er rød.
-Buzzer 2: A S D F (A B C D); 2 er rød.
-Buzzer 3: Z X C V (A B C D); 3 er rød.
-Buzzer 4: 7 8 9 0 (A B C D); 4 er rød.
-Mellemrum: pause/fortsæt. Enter: næste efter afsløring.
-Tastaturet skal have fokus på spillet, ikke i et tekstfelt eller en rullemenu.
-Skærmknapper svarer som spilleren valgt i rullemenuen under spørgsmålet.
+Pointless · sandgraven: 870 håndudvalgte spørgsmål med komplette facitlister (lande, flag, hovedstæder, dyr, frugt,
+grønt, krop, tøj, sport, instrumenter, job, kommuner, byer, grundstoffer, Pokémon, konger, statsministre, film,
+serier, musik, OL-byer, F1-mestre, Matador-gader m.fl.). Gåder om bogstavplaceringer, tabeller og åbne emner uden
+en komplet liste er taget ud. Alt, der passer til spørgsmålet, står på listen. Et svar uden for listen eller et
+rigtigt svar, der ikke passer (fx en delfin i et fiskespørgsmål), giver straks 100. Små stavefejl rettes automatisk.
+Point = anslået antal af 100 spillere, der ville komme på svaret. Modellen (scripts/sand/scoring.mjs) kombinerer et
+kendthedstrin sat i hånden med, hvor ofte ordet bruges på dansk, og fordeler svarene, så de næsten aldrig deler tal
+over 5 point. Et nul er kun de mest obskure ca. 4 % af svarene. Det er skøn, ikke målinger.
+Hvert point er sand: figuren falder, mens tallet tæller ned, og rammer bunden, når det stopper. Et nul sender den op.
+Fire sværhedsgrader vælges i opsætningen: Let 430, Normal 191, Svær 92 og Ekspert 157. Standard er Let + Normal.
+Disney- og DreamWorks-pointene sættes af scripts/score-animation.mjs (kør den efter scripts/sand/build.mjs).
 Tastatur og skærmknapper afgiver kun spilsvar i den særskilte tastaturtest.
 Vælg Brug rigtige buzzere på tilmeldingssiden for at tilmelde USB-controllerne.
 
 SPØRGSMÅL
-70.657 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 9500 (sandgraven).
+70.607 spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 870 (sandgraven) m.m.
 Struktur og facitfelter er automatisk kontrolleret. Indholdet er ikke fuldt faktatjekket.
 3.235 generelle spørgsmål har kildens kontrolmarkering og udelades fra spil.
 Den generelle bank indeholder også fejl i ikke-markerede spørgsmål. Brug Spring spørgsmål over og Skjul fra mine spil.

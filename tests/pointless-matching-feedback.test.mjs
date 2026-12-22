@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import {expandPointlessPack} from '../dist/pointless-bank.js';
 import {resolvePointlessAnswer as resolve} from '../dist/pointless-match.js';
 import {matchPointlessAnswer} from '../dist/pointless.js';
+import {withNumberCards} from './number-cards.mjs';
 
 const json=name=>JSON.parse(fs.readFileSync(new URL('../dist/data/'+name+'.json',import.meta.url)));
-const sand=expandPointlessPack(json('pointless-sand'));
+const sand=expandPointlessPack(withNumberCards(json('pointless-sand')));
 const card=id=>sand.find(q=>q.id==='sand:'+id);
 const scored=(id,text)=>matchPointlessAnswer(card(id),text);
 
@@ -24,7 +25,7 @@ test('General film aliases share identity without making another studio or seque
 test('Aliases identify the answer but do not grant eligibility via a translated initial',()=>{
  assert.equal(scored('country_start_s','Sweden').matchedId,'country:SWE');
  assert.equal(scored('country_start_s','Germany').score,100);
- assert.equal(scored('disney_start_f','Moana').score,100);
+ assert.equal(scored('country_start_g','Germany').score,100);
 });
 
 test('Literal spelling beats lossy normalization but true alias collisions require review',()=>{
