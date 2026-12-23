@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "language": "da",
- "total": 70607,
- "defaultTotal": 67362,
+ "total": 70761,
+ "defaultTotal": 67516,
  "packs": [
   {
    "id": "general",
@@ -475,15 +475,29 @@
    "id": "pointless",
    "title": "Pointless · sandgraven",
    "kind": "rarity",
-   "file": "pointless-sand.json",
-   "count": 870,
-   "defaultCount": 870,
+   "count": 896,
+   "defaultCount": 896,
    "reviewCount": 0,
    "categories": [
     {
-     "name": "Danmark",
-     "count": 46,
-     "friendlyCount": 46
+     "name": "Lande og flag",
+     "count": 156,
+     "friendlyCount": 156
+    },
+    {
+     "name": "Sport",
+     "count": 49,
+     "friendlyCount": 49
+    },
+    {
+     "name": "Musik og underholdning",
+     "count": 36,
+     "friendlyCount": 36
+    },
+    {
+     "name": "Hovedstæder",
+     "count": 45,
+     "friendlyCount": 45
     },
     {
      "name": "Dyr",
@@ -491,9 +505,9 @@
      "friendlyCount": 120
     },
     {
-     "name": "Film og tv",
-     "count": 36,
-     "friendlyCount": 36
+     "name": "Danmark",
+     "count": 46,
+     "friendlyCount": 46
     },
     {
      "name": "Historie",
@@ -501,9 +515,14 @@
      "friendlyCount": 22
     },
     {
-     "name": "Hovedstæder",
-     "count": 45,
-     "friendlyCount": 45
+     "name": "Videnskab og rummet",
+     "count": 23,
+     "friendlyCount": 23
+    },
+    {
+     "name": "Film og tv",
+     "count": 56,
+     "friendlyCount": 56
     },
     {
      "name": "Hverdag og leg",
@@ -516,46 +535,6 @@
      "friendlyCount": 46
     },
     {
-     "name": "Kultur og litteratur",
-     "count": 9,
-     "friendlyCount": 9
-    },
-    {
-     "name": "Lande og flag",
-     "count": 156,
-     "friendlyCount": 156
-    },
-    {
-     "name": "Mad og drikke",
-     "count": 85,
-     "friendlyCount": 85
-    },
-    {
-     "name": "Musik og underholdning",
-     "count": 36,
-     "friendlyCount": 36
-    },
-    {
-     "name": "Mytologi",
-     "count": 3,
-     "friendlyCount": 3
-    },
-    {
-     "name": "Natur",
-     "count": 17,
-     "friendlyCount": 17
-    },
-    {
-     "name": "Spil og popkultur",
-     "count": 14,
-     "friendlyCount": 14
-    },
-    {
-     "name": "Sport",
-     "count": 49,
-     "friendlyCount": 49
-    },
-    {
      "name": "Sprog og bogstaver",
      "count": 22,
      "friendlyCount": 22
@@ -566,26 +545,47 @@
      "friendlyCount": 15
     },
     {
-     "name": "Videnskab og rummet",
-     "count": 23,
-     "friendlyCount": 23
+     "name": "Kultur og litteratur",
+     "count": 14,
+     "friendlyCount": 14
+    },
+    {
+     "name": "Spil og popkultur",
+     "count": 15,
+     "friendlyCount": 15
+    },
+    {
+     "name": "Mad og drikke",
+     "count": 85,
+     "friendlyCount": 85
+    },
+    {
+     "name": "Mytologi",
+     "count": 3,
+     "friendlyCount": 3
+    },
+    {
+     "name": "Natur",
+     "count": 17,
+     "friendlyCount": 17
     }
    ],
-   "friendlyCount": 870,
+   "friendlyCount": 896,
    "files": [
-    "pointless-sand.json"
+    "pointless-sand.json",
+    "story-characters.json"
    ],
    "notes": [
     "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
     "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
    ],
    "difficulties": {
-    "Let": 430,
-    "Normal": 191,
-    "Svær": 92,
+    "Let": 447,
+    "Normal": 199,
+    "Svær": 93,
     "Ekspert": 157
    },
-   "dataRevision": "pointless-deep-fall-1"
+   "dataRevision": "pointless-characters-1"
   },
   {
    "id": "birthday",
@@ -610,38 +610,55 @@
    "id": "birthday-pointless",
    "title": "Disney & tegnefilm",
    "kind": "rarity",
-   "file": "birthday-pointless.json",
-   "count": 53,
-   "defaultCount": 53,
-   "friendlyCount": 53,
+   "count": 166,
+   "defaultCount": 166,
+   "friendlyCount": 166,
    "reviewCount": 0,
    "categories": [
     {
      "name": "Disney",
-     "count": 51,
-     "friendlyCount": 51
+     "count": 141,
+     "friendlyCount": 141
     },
     {
      "name": "Pixar",
-     "count": 2,
-     "friendlyCount": 2
+     "count": 25,
+     "friendlyCount": 25
     }
    ],
-   "dataRevision": "pointless-deep-fall-1"
+   "dataRevision": "pointless-characters-1",
+   "files": [
+    "birthday-pointless.json",
+    "disney-characters.json"
+   ]
   },
   {
    "id": "pointless-mixed",
    "title": "Alle emner inkl. Disney",
    "kind": "rarity",
-   "file": "pointless-sand.json",
-   "count": 923,
-   "defaultCount": 923,
+   "count": 1062,
+   "defaultCount": 1062,
    "reviewCount": 0,
    "categories": [
     {
-     "name": "Danmark",
-     "count": 46,
-     "friendlyCount": 46
+     "name": "Lande og flag",
+     "count": 156,
+     "friendlyCount": 156
+    },
+    {
+     "name": "Sport",
+     "count": 49,
+     "friendlyCount": 49
+    },
+    {
+     "name": "Musik og underholdning",
+     "count": 36,
+     "friendlyCount": 36
+    },
+    {
+     "name": "Hovedstæder",
+     "count": 45,
+     "friendlyCount": 45
     },
     {
      "name": "Dyr",
@@ -649,9 +666,9 @@
      "friendlyCount": 120
     },
     {
-     "name": "Film og tv",
-     "count": 36,
-     "friendlyCount": 36
+     "name": "Danmark",
+     "count": 46,
+     "friendlyCount": 46
     },
     {
      "name": "Historie",
@@ -659,9 +676,14 @@
      "friendlyCount": 22
     },
     {
-     "name": "Hovedstæder",
-     "count": 45,
-     "friendlyCount": 45
+     "name": "Videnskab og rummet",
+     "count": 23,
+     "friendlyCount": 23
+    },
+    {
+     "name": "Film og tv",
+     "count": 56,
+     "friendlyCount": 56
     },
     {
      "name": "Hverdag og leg",
@@ -674,24 +696,29 @@
      "friendlyCount": 46
     },
     {
-     "name": "Kultur og litteratur",
-     "count": 9,
-     "friendlyCount": 9
+     "name": "Sprog og bogstaver",
+     "count": 22,
+     "friendlyCount": 22
     },
     {
-     "name": "Lande og flag",
-     "count": 156,
-     "friendlyCount": 156
+     "name": "Tal og matematik",
+     "count": 15,
+     "friendlyCount": 15
+    },
+    {
+     "name": "Kultur og litteratur",
+     "count": 14,
+     "friendlyCount": 14
+    },
+    {
+     "name": "Spil og popkultur",
+     "count": 15,
+     "friendlyCount": 15
     },
     {
      "name": "Mad og drikke",
      "count": 85,
      "friendlyCount": 85
-    },
-    {
-     "name": "Musik og underholdning",
-     "count": 36,
-     "friendlyCount": 36
     },
     {
      "name": "Mytologi",
@@ -704,108 +731,88 @@
      "friendlyCount": 17
     },
     {
-     "name": "Spil og popkultur",
-     "count": 14,
-     "friendlyCount": 14
-    },
-    {
-     "name": "Sport",
-     "count": 49,
-     "friendlyCount": 49
-    },
-    {
-     "name": "Sprog og bogstaver",
-     "count": 22,
-     "friendlyCount": 22
-    },
-    {
-     "name": "Tal og matematik",
-     "count": 15,
-     "friendlyCount": 15
-    },
-    {
-     "name": "Videnskab og rummet",
-     "count": 23,
-     "friendlyCount": 23
-    },
-    {
      "name": "Disney",
-     "count": 51,
-     "friendlyCount": 51
+     "count": 141,
+     "friendlyCount": 141
     },
     {
      "name": "Pixar",
-     "count": 2,
-     "friendlyCount": 2
+     "count": 25,
+     "friendlyCount": 25
     }
    ],
-   "friendlyCount": 923,
+   "friendlyCount": 1062,
    "files": [
     "pointless-sand.json",
-    "birthday-pointless.json"
+    "story-characters.json",
+    "birthday-pointless.json",
+    "disney-characters.json"
    ],
    "notes": [
     "Komplette facitlister fra lukkede lister (lande, kommuner, grundstoffer, dyrelister m.m.).",
     "Pointene er modellerede skøn over, hvor mange der ville komme på svaret, ikke en spørgeundersøgelse."
    ],
    "difficulties": {
-    "Let": 430,
-    "Normal": 191,
-    "Svær": 92,
+    "Let": 555,
+    "Normal": 232,
+    "Svær": 97,
     "Ekspert": 157
    },
-   "dataRevision": "pointless-deep-fall-1"
+   "dataRevision": "pointless-characters-1"
   },
   {
    "id": "dreamworks-pointless",
    "title": "DreamWorks",
    "files": [
-    "dreamworks-pointless.json"
+    "dreamworks-pointless.json",
+    "dreamworks-characters.json"
    ],
-   "count": 25,
-   "defaultCount": 25,
-   "friendlyCount": 25,
+   "count": 40,
+   "defaultCount": 40,
+   "friendlyCount": 40,
    "reviewCount": 0,
    "categories": [
     {
      "name": "DreamWorks",
-     "count": 25,
-     "friendlyCount": 25
+     "count": 40,
+     "friendlyCount": 40
     }
    ],
    "kind": "rarity",
-   "dataRevision": "pointless-deep-fall-1"
+   "dataRevision": "pointless-characters-1"
   },
   {
    "id": "pointless-animation",
    "title": "Disney/Pixar + DreamWorks",
    "files": [
     "birthday-pointless.json",
-    "dreamworks-pointless.json"
+    "disney-characters.json",
+    "dreamworks-pointless.json",
+    "dreamworks-characters.json"
    ],
-   "count": 78,
-   "defaultCount": 78,
-   "friendlyCount": 78,
+   "count": 206,
+   "defaultCount": 206,
+   "friendlyCount": 206,
    "reviewCount": 0,
    "categories": [
     {
      "name": "Disney",
-     "count": 51,
-     "friendlyCount": 51
+     "count": 141,
+     "friendlyCount": 141
     },
     {
      "name": "Pixar",
-     "count": 2,
-     "friendlyCount": 2
+     "count": 25,
+     "friendlyCount": 25
     },
     {
      "name": "DreamWorks",
-     "count": 25,
-     "friendlyCount": 25
+     "count": 40,
+     "friendlyCount": 40
     }
    ],
    "kind": "rarity",
-   "dataRevision": "pointless-deep-fall-1"
+   "dataRevision": "pointless-characters-1"
   }
  ]
 }

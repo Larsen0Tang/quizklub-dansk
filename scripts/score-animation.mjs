@@ -74,8 +74,19 @@ for (const pack of Object.values(packs)) for (const q of pack) if (!isHand(q)) f
 }
 const known = familiarity([...films.values()], POPULARITY, 0.5);
 // Puzzles about the letters of the Danish title are retired.
-const RETIRED = new Set(['disney-pool-3', 'disney-pool-4', 'disney-pool-5', 'disney-pool-8', 'disney-pool-9']);
+const B = 'disney-broad:', D = 'dreamworks:';
+const RETIRED = new Set(['disney-pool-3', 'disney-pool-4', 'disney-pool-5', 'disney-pool-8', 'disney-pool-9',
+  // Overlapping year lists, and lists nobody at a party knows.
+  'disney-pool-1', 'disney-pool-2', 'disney-pool-13', 'disney-pool-14',
+  ...['letters-A', 'letters-G', 'letters-Q', 'videofilm', 'renewal', 'two-periods', 'golden', 'pixar-era', 'stemmer-fire-klassikere'].map(x => B + x),
+  ...['early-dreamworks', 'films-0407', 'egypt-album', 'spirit-album', 'trolls-world-tour-songs', 'trolls-band-songs'].map(x => D + x),
+  // »Figures with their own profile on Pixar's site«: replaced by »Nævn en figur fra …« with every character.
+  ...['woody-riley', 'biler', 'biler-2', 'nemo', 'monsters-inc', 'ratatouille', 'coco', 'de-utrolige', 'graesroedderne', 'luca', 'sjael', 'op', 'find-dory', 'toy-story-3', 'monsters-university', 'disney-heste', 'disney-insekter', 'lilo-stitch', 'mulan'].map(x => B + 'figurer-' + x),
+  ...['madagascar-animals', 'croods-families', 'panda-masters', 'guardian-team', 'bad-guys-crew', 'monster-team', 'dragon-vikings', 'puss-last-wish-figurer', 'wild-robot-figurer'].map(x => D + x)]);
 for (const f in packs) packs[f] = packs[f].filter(q => !RETIRED.has(q.id));
+// The small print belongs under the question, not in it.
+const VIDEO = ' Nummererede Disney-videofilm på D23’s liste tæller også.';
+for (const q of Object.values(packs).flat()) if (q.question.includes(VIDEO)) { q.question = q.question.replace(VIDEO, ''); q.scope = ((q.scope || '').includes('D23') ? q.scope : (q.scope || '') + VIDEO).trim(); }
 let answers = 0, tied = 0;
 for (const [file, pack] of Object.entries(packs)) {
   for (const q of pack) {
@@ -92,24 +103,30 @@ for (const [file, pack] of Object.entries(packs)) {
 }
 console.log(`${answers} answers, ${tied} share a number with another answer in the same question.`);
 
-// Every pack that is built from these files gets fresh counts, and the totals follow.
+// Every rarity pack gets fresh counts from its files, and the totals follow.
+const FILES = {
+  pointless: ['pointless-sand.json', 'story-characters.json'],
+  'pointless-mixed': ['pointless-sand.json', 'story-characters.json', 'birthday-pointless.json', 'disney-characters.json'],
+  'birthday-pointless': ['birthday-pointless.json', 'disney-characters.json'],
+  'dreamworks-pointless': ['dreamworks-pointless.json', 'dreamworks-characters.json'],
+  'pointless-animation': ['birthday-pointless.json', 'disney-characters.json', 'dreamworks-pointless.json', 'dreamworks-characters.json'],
+};
+const REVISION = 'pointless-characters-1', LEVELS = ['', 'Let', 'Normal', 'Svær', 'Ekspert'];
 const manifestUrl = url('manifest.json'), manifest = JSON.parse(fs.readFileSync(manifestUrl, 'utf8'));
-const sand = JSON.parse(fs.readFileSync(url('pointless-sand.json'), 'utf8')), main = manifest.packs.find(p => p.id === 'pointless');
+const cards = f => { const p = packs[f] || JSON.parse(fs.readFileSync(url(f), 'utf8')); return Array.isArray(p) ? p.map(q => ({ category: q.category })) : p.questions.map(q => ({ category: p.categories[q.c], level: LEVELS[q.d] })); };
 const total = () => manifest.packs.filter(p => ['pointless', 'birthday-pointless', 'dreamworks-pointless'].includes(p.id)).reduce((s, p) => s + p.count, 0);
 const before = total();
 for (const p of manifest.packs) {
-  const files = p.files || [p.file], own = files.filter(f => packs[f]);
-  if (!own.length) continue;
-  const n = own.reduce((s, f) => s + packs[f].length, 0), withSand = files.includes('pointless-sand.json');
-  const cats = {};
-  if (withSand) for (const c of main.categories) cats[c.name] = c.count;
-  for (const f of own) for (const q of packs[f]) cats[q.category] = (cats[q.category] || 0) + 1;
-  p.count = n + (withSand ? sand.questions.length : 0);
-  p.defaultCount = p.friendlyCount = n + (withSand ? main.defaultCount : 0);
+  if (!FILES[p.id]) continue;
+  const list = FILES[p.id].flatMap(cards), cats = {};
+  for (const q of list) cats[q.category] = (cats[q.category] || 0) + 1;
+  delete p.file;
+  p.files = FILES[p.id];
+  p.count = p.defaultCount = p.friendlyCount = list.length;
   p.categories = Object.entries(cats).map(([name, count]) => ({ name, count, friendlyCount: count }));
-  if (withSand) { p.difficulties = main.difficulties; p.notes = main.notes; p.reviewCount = main.reviewCount; }
+  if (p.difficulties) { p.difficulties = {}; for (const l of LEVELS.slice(1)) p.difficulties[l] = list.filter(q => q.level === l).length; }
+  p.dataRevision = REVISION;
 }
-for (const p of manifest.packs) if ((p.files || [p.file]).some(f => /pointless/.test(f))) p.dataRevision = 'pointless-deep-fall-1';
 const change = total() - before;
 manifest.total += change; manifest.defaultTotal += change;
 fs.writeFileSync(manifestUrl, JSON.stringify(manifest, null, 1));

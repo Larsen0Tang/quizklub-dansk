@@ -5,8 +5,9 @@ import {categoryView} from '../dist/category-view.js';
 import {CATEGORY_STORAGE_KEY,filterQuestions,loadCategories,saveCategories,sessionCategoriesAllowed,toggleCategory} from '../dist/categories.js';
 import {pointlessDeck} from '../dist/pointless.js';
 
+import {expandPointlessPack} from '../dist/pointless-bank.js';
 const read=name=>JSON.parse(fs.readFileSync(new URL('../dist/data/'+name+'.json',import.meta.url)));
-const disney=read('birthday-pointless'),dream=read('dreamworks-pointless'),manifest=read('manifest');
+const disney=[...read('birthday-pointless'),...expandPointlessPack(read('disney-characters'))],dream=[...read('dreamworks-pointless'),...expandPointlessPack(read('dreamworks-characters'))],manifest=read('manifest');
 const all=[...disney,...dream], opts={pack:'pointless-animation',pointlessRounds:11};
 const isDream=q=>q.category==='DreamWorks';
 

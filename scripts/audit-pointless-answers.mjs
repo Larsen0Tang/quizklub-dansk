@@ -9,8 +9,8 @@ import {expandPointlessPack} from '../dist/pointless-bank.js';
 import {reviewedQuestion} from '../dist/question-review.js';
 import {resolvePointlessAnswer} from '../dist/pointless-match.js';
 
-const pack = JSON.parse(fs.readFileSync(new URL('../dist/data/pointless-sand.json', import.meta.url), 'utf8'));
-const cards = expandPointlessPack(pack).map(reviewedQuestion).filter(q => !q.needsReview);
+const FILES = process.argv.find(a => a.startsWith('--files='))?.slice(8).split(',') || ['pointless-sand', 'story-characters', 'dreamworks-characters', 'disney-characters'];
+const cards = FILES.flatMap(f => expandPointlessPack(JSON.parse(fs.readFileSync(new URL(`../dist/data/${f}.json`, import.meta.url), 'utf8')))).map(reviewedQuestion).filter(q => !q.needsReview);
 const show = process.argv.includes('--show'), fast = process.argv.includes('--fast');
 const terms = a => [a.text, ...(a.aliases || [])].filter(Boolean);
 const slip = t => t.length >= 6 ? t.slice(0, 3) + t.slice(4) : null; // drop the 4th letter

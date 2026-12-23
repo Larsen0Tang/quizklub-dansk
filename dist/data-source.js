@@ -5,7 +5,7 @@ export async function readQuizData(file, {
 }={}){
  const embedded=documentRef?.getElementById('quiz-data-'+file);
  if(embedded)return JSON.parse(embedded.textContent);
- const refresh=/^(?:manifest|pointless-sand|birthday-pointless|dreamworks-pointless)\.json$/.test(file);
+ const refresh=/^(?:manifest|pointless-sand|birthday-pointless|dreamworks-pointless|(?:disney|dreamworks|story)-characters)\.json$/.test(file);
  const response=await fetchData('data/'+file,refresh?{cache:'no-cache'}:undefined);
  if(!response.ok)throw new Error(errorMessage);
  return response.json();

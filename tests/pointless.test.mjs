@@ -29,7 +29,7 @@ function answer(s,text,now=1){assert(pointlessStartTurn(s,now));assert(pointless
 const next=s=>assert(pointlessAdvance(s));
 
 test('The bank is wired into the manifest and every question has a complete, consistent answer list',()=>{
- assert.equal(pack.files.length,1);assert.equal(pack.count,bank.length);assert(bank.length>=100);
+ assert.deepEqual(pack.files,['pointless-sand.json','story-characters.json']);assert.equal(pack.count,bank.length);assert(bank.length>=100);
  assert.equal(new Set(bank.map(q=>q.id)).size,bank.length);
  for(const q of bank){
   assert(q.question&&q.scope&&q.category&&q.family,q.id);assert.equal(q.answer_set_complete,true);assert(q.answers.length>=5,q.id);

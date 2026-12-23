@@ -64,3 +64,8 @@ Fuld kildeangivelse: POINTLESS-SOURCES.txt
 Pointless · ordhyppighed: Dansk hyppighedsliste fra FrequencyWords (Hermit Dave), udledt af OpenSubtitles 2018
 (opensubtitles.org). Indhold: CC BY-SA 4.0. Bruges kun som ét af flere input til de anslåede point (logaritmeret).
 https://github.com/hermitdave/FrequencyWords
+
+Pointless · figurspørgsmål (disney-characters.json, dreamworks-characters.json, story-characters.json): Figurnavne og
+egenskaber er samlet i hånden og suppleret med kategorier og rollelister fra Disney Wiki, DreamWorks Wiki og andre
+fanwikier på Fandom (https://www.fandom.com/licensing, CC BY-SA) samt danske navne fra dansk Wikipedia (CC BY-SA 4.0).
+Listerne er bearbejdet og rettet. Pointene er skøn. Figurer og titler tilhører deres rettighedshavere.

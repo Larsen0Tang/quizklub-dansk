@@ -103,7 +103,7 @@ Tastatur og skærmknapper afgiver kun spilsvar i den særskilte tastaturtest.
 Vælg Brug rigtige buzzere på tilmeldingssiden for at tilmelde USB-controllerne.
 
 SPØRGSMÅL
-70.657 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 1.058.
+70.761 importerede spørgsmål: generelt 49.599, Disney 5.000, logik 10.000, præferencer 5.000, Pointless 1.062.
 Struktur og facitfelter er automatisk kontrolleret. Indholdet er ikke fuldt faktatjekket.
 3.235 generelle spørgsmål har kildens kontrolmarkering og udelades fra spil.
 Den generelle bank indeholder også fejl i ikke-markerede spørgsmål. Brug Spring spørgsmål over og Skjul fra mine spil.
@@ -145,7 +145,7 @@ Frontend: buildless HTML/CSS/JavaScript. Spilmotorer: dist/engine.js, heroes.js,
 Fælles integration: dist/modes.js. USB: dist/buzz.js.
 Kør test: node --test tests/*.test.mjs
 Spilmotoren tester scoring, elimination, flertalsvalg, stemmelighed, ligelig rotation, timer/pauser,
-USB-bitlayout, holdte knapper og strukturen af alle 70.657 spørgsmål.
+USB-bitlayout, holdte knapper og strukturen af alle 70.761 spørgsmål.
 Controller- og tilmeldingstest dækker første tryk, Gamepad-reservevej, dobbeltinput, frakobling,
 tilmeldingsrækkefølge, adskilt testtilstand og hemmelige svar før den fælles afsløring.
 Ekstra test dækker genstart med bevarede indstillinger, tidsfrister, manglende svar, pause/genoptagelse,
@@ -170,6 +170,8 @@ Forkert svar trækker 3 sekunder uden nulstilling. Spillet bruger korte, lette h
 En lille rettelsesliste i `dist/question-review.js` bevarer de importerede originaler og holder ubesvarlige spørgsmål ude af spillet uden at slette dem. Kilder står ved de verificerede rettelser. Pointless bruger danske standardnavne som grundlag for bogstavkrav, mens kendte aliaser fortsat identificerer samme land. Frankrigs grænsespørgsmål inkluderer Nederlandene, fordi spørgsmålet medregner oversøiske områder og [Frankrig og Kongeriget Nederlandene deler grænse på Saint-Martin/Sint Maarten](https://www.interieur.gouv.fr/actualites/communiques-de-presse/signature-dun-accord-entre-france-et-pays-bas-relatif-a-frontiere-commune-a-saint-martin).
 
 ## Pointless: Disney/Pixar & DreamWorks
+
+Hver film har sit eget »Nævn en figur fra …«, og en stor gruppe spørgsmål går på tværs: blå øjne, kongelige, magi, hunde, skurke og meget mere. Spørgsmålene trækkes tilfældigt, og dem, I ikke har fået før, kommer altid først. Figurlisterne bygges med `node scripts/disney/build.mjs`, `node scripts/universes/build.mjs` og til sidst `node scripts/score-animation.mjs`.
 
 Vælg **Disney og tegnefilm**, **DreamWorks** eller **Disney/Pixar + DreamWorks** i Pointless. Den fælles pakke skifter mellem studierne, når ingen kategori er valgt. De tre pakker bruger ét fælles tastatur eller en telefon på skift. Navne og titler vises på dansk, hvor der findes etablerede danske udgaver; engelske alternativer kan accepteres af facit. De lave point er redaktionelle skøn, ikke en spørgeundersøgelse.
 

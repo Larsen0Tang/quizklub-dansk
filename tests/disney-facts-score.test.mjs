@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {resolvePointlessAnswer} from '../dist/pointless-match.js';
 const bank=JSON.parse(fs.readFileSync(new URL('../dist/data/birthday-pointless.json',import.meta.url)));
 test('short sequel names resolve to the intended film, not the original or the wrong number',()=>{
-  const q=bank.find(q=>q.id==='disney-broad:videofilm');
+  const q=bank.find(q=>q.id==='disney-broad:new2000');
   const get=(q,name)=>resolvePointlessAnswer(q,name).answer?.text;
   assert.equal(get(q,'Kvik på eventyr i London'),'101 dalmatinere 2: Kvik på eventyr i London');
   assert.equal(get(q,'Cinderella III'),'Askepot 3: Den magiske tryllestav');
@@ -42,7 +42,7 @@ test('Answers in a Disney or DreamWorks question practically never share a numbe
 });
 
 test('New film-knowledge cards offer several scarcity tiers',()=>{
- const ids=['figurer-nemo','figurer-ratatouille','sange-fire-klassikere','stemmer-fire-klassikere'];
+ const ids=['sange-frost','sange-fire-klassikere','figurer-encanto'];
  for(const id of ids){
   const q=bank.find(q=>q.factKey===id);
   assert(q, id);

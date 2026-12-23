@@ -52,6 +52,33 @@ function countryDisplayMeetsClue(id,value){
  }
 }
 
+// Character questions. The same name can belong to people in several films (Anna, Penny, Max …), so
+// somebody else with a right answer's name never gets in the way. In a question about one film the
+// film's name after the character (»Penny (Bolt)«) is left out.
+function characterCard(q,u,pairs,{scope,category}){
+ const oneFilm=q.th==='figurer',bare=t=>t.replace(/ \([^)]*\)$/,''),seen=new Map();
+ if(oneFilm)for(const [e] of pairs){const k=normalizePointlessAnswer(bare(e.text));seen.set(k,(seen.get(k)||0)+1);}
+ const answers=pairs.map(([e,score])=>{
+  const text=oneFilm&&seen.get(normalizePointlessAnswer(bare(e.text)))===1?bare(e.text):e.text;
+  return {id:e.id,text,aliases:[...new Set([e.text,...e.aliases])].filter(t=>t!==text),score,estimated_score:score,zero_reviewed:true};
+ }).sort((a,b)=>a.text.localeCompare(b.text,'da',{numeric:true}));
+ // »Bonnie (Lilo & Stitch)« also answers to plain Bonnie, unless another right answer already does.
+ const main=new Map(answers.map(a=>[nameKey(a.text),a.id]));
+ for(const a of answers)a.aliases=a.aliases.filter(t=>(main.get(nameKey(t))||a.id)===a.id);
+ const taken=new Set(answers.flatMap(a=>[a.text,...a.aliases]).map(nameKey));
+ for(const a of answers){const t=bare(a.text);if(t!==a.text&&!taken.has(nameKey(t))){a.aliases.push(t);taken.add(nameKey(t));}}
+ const card={id:'sand:'+q.i,family:q.f,category,question:q.q,scope,name_based:false,theme:q.th,subjectGroup:q.sg,difficulty:LEVEL_BY_NUMBER[q.d]||'normal',answer_count:answers.length,answer_set_complete:true,party_friendly:true,scoring_mode:'simulation',answers};
+ let cache=null;
+ Object.defineProperty(card,'others',{enumerable:true,configurable:true,set(v){cache=v;},get(){
+  if(cache)return cache;
+  const ids=new Set(answers.map(a=>a.id)),names=new Set(answers.flatMap(a=>[a.text,...a.aliases]).map(nameKey));
+  return cache=u.items.filter(e=>!ids.has(e.id)).map(e=>[e.text,...e.aliases].some(t=>names.has(nameKey(t)))?
+   {...e,aliases:e.aliases.filter(t=>!names.has(nameKey(t))),drop:names.has(nameKey(e.text))}:e).filter(e=>!e.drop);
+ }});
+ return card;
+}
+const nameKey=t=>normalizePointlessAnswer(t).replace(/ /g,'');
+
 export function expandPointlessPack(pack){
  if(Array.isArray(pack))return pack;
  const universes={};
@@ -120,6 +147,7 @@ export function expandPointlessPack(pack){
    scope=scope.replace('Det er stavningen af det danske navn, der tæller.','')
     .trim()+' Bogstavkravet gælder landets danske navn i facit; almindelige aliaser identificerer landet, men ændrer ikke dets bogstaver.';
   }
+  if(q.th==='figurer'||q.th==='figurtræk')return characterCard(q,u,pairs,{scope,category:pack.categories[q.c]});
   const question=q.u==='country'&&q.n&&!q.t?q.q+' Brug landets danske standardnavn.':q.q;
   return finish({id:'sand:'+q.i,family:q.f,category:pack.categories[q.c],question,scope,name_based:!!q.n,needsReview:q.u==='disney'&&!!q.n,difficulty:LEVEL_BY_NUMBER[q.d]||'normal'},u,pairs);
  });

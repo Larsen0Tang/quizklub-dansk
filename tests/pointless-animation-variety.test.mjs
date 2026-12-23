@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {pointlessDeck,matchPointlessAnswer} from '../dist/pointless.js';
 
+import {expandPointlessPack} from '../dist/pointless-bank.js';
 const bank=slug=>JSON.parse(fs.readFileSync(new URL('../dist/data/'+slug+'.json',import.meta.url)));
-const disney=bank('birthday-pointless'), dreamworks=bank('dreamworks-pointless');
+const disney=[...bank('birthday-pointless'),...expandPointlessPack(bank('disney-characters'))], dreamworks=[...bank('dreamworks-pointless'),...expandPointlessPack(bank('dreamworks-characters'))];
 const formula=q=>/bogstav|titel|årtier|årstal|udgivelsesår|filmår|klassikere|nyere film/.test(q.theme);
 
-test('usual animation games offer character and song rounds in both studios without formulaic prompts',()=>{
+test('usual animation games are about characters in both studios and practically never formulaic',()=>{
  for(let seed=1;seed<=20;seed++){
   let n=seed;
   const rng=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296};
@@ -15,9 +16,8 @@ test('usual animation games offer character and song rounds in both studios with
   for(const category of ['Disney/Pixar','DreamWorks']){
    const group=cards.filter(q=>(q.category==='DreamWorks')===(category==='DreamWorks'));
    assert.equal(group.length,3,category);
-   assert(group.some(q=>q.theme==='figurer'),category);
-   assert(group.some(q=>q.theme==='sange'),category);
-   assert(group.every(q=>!formula(q)),category);
+   assert(group.some(q=>/^figur/.test(q.theme)),category);
+   assert(group.filter(formula).length<=1,category);
   }
   assert(pointlessDeck(disney,{pointlessRounds:12},rng).filter(formula).length<=1);
   assert(pointlessDeck(dreamworks,{pointlessRounds:12},rng).filter(formula).length<=1);

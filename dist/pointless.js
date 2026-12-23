@@ -33,61 +33,43 @@ export function pointlessDeck(bank,{pointlessRounds,rounds=6,pointlessPool='frie
    return a.slice(0,paired).flatMap((q,i)=>[q,b[i]]).concat(a.slice(paired),b.slice(paired));
   }
  }
- const pool=bank.filter(eligible);for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
- const seen=new Set(),groups=new Map();
- for(const q of pool){const key=q.family||normalizePointlessAnswer(q.question);if(seen.has(key)||q.answer_set_complete!==true||q.answers?.length<5||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}seen.add(key);const family=q.closedSet?(q.theme||q.category):q.category;if(!groups.has(family))groups.set(family,[]);groups.get(family).push(q);}
- const deck=[];
- if(bank.length&&bank.every(q=>q.broad===true)){
-  const all=[...groups.values()].flat();
-  const normalized=q=>new Set(q.answers.map(a=>normalizePointlessAnswer(a.text)));
-  const sets=new Map(all.map(q=>[q.id,normalized(q)]));
-  const overlap=(a,b)=>{const aSet=sets.get(a.id),bSet=sets.get(b.id),n=[...aSet].filter(x=>bSet.has(x)).length;return n/(aSet.size+bSet.size-n);};
-  const pool=all.slice();const countTheme=q=>deck.filter(p=>p.theme===q.theme).length;
-  const story=q=>['figurer','sange','handling','steder','filmpriser','filmserier','stemmer','filmmusik','instruktører'].includes(q.theme);
-  const formula=q=>/bogstav|titel|årtier|årstal|udgivelsesår|filmår|klassikere|nyere film/.test(q.theme);
-  const subject=q=>q.subjectGroup||q.factKey||q.id;
-  const lastSeen=new Map(pointlessHistory.map((id,i)=>[id,i]));
-  const recency=q=>lastSeen.get(q.id)??-1;
-  function choose(test){
-   const ranked=pool.filter(test).sort((a,b)=>countTheme(a)-countTheme(b)||recency(a)-recency(b));
-   const pick=ranked.find(q=>deck.every(p=>overlap(q,p)<0.70))||ranked[0];
-   if(!pick)return false;deck.push(pick);pool.splice(pool.indexOf(pick),1);return true;
-  }
-  const unseenGroup=q=>!deck.some(p=>subject(p)===subject(q));
-  // A normal animation game is about the films, not spelling or calendar arithmetic.
-  const keyThemes=rng()<0.5?['sange','figurer']:['figurer','sange'];
-  for(const kind of keyThemes)if(deck.length<count){if(!choose(q=>q.theme===kind&&!q.id.endsWith('sange-skurke')&&!q.id.endsWith('sange-prinsesser')))choose(q=>q.theme===kind);}
-  while(deck.length<count&&choose(q=>story(q)&&unseenGroup(q))) {}
-  while(deck.length<count&&choose(q=>story(q))) {}
-  while(deck.length<count&&choose(q=>!formula(q)&&unseenGroup(q))) {}
-  while(deck.length<count&&choose(q=>!formula(q))) {}
-  while(deck.length<count&&choose(q=>formula(q)&&unseenGroup(q))) {}
-  while(deck.length<count&&choose(()=>true)) {}
-  for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
- }else{
-  // The standard bank has many more generated spelling clues than fact cards.
-  // Don't sample by raw card count: balance subjects and take fact cards first.
-  const formula=q=>q.name_based===true||/bogstav|titel|årtier|årstal|udgivelsesår|filmår|klassikere|nyere film/.test(q.theme||'');
-  // Hand-made category questions (family without ":") are the most fun: about 70 % of a game.
-  // Of the letter puzzles, position and letter-combination ones ("S som næstsidste bogstav") come last.
-  const hand=q=>!!q.family&&!String(q.family).includes(":"),handTarget=Math.ceil(count*0.7);let handTaken=0;
-  const fiddly=q=>/:(pos|double|same|startend|lacks|both|endhas|startlen|pre)$|^numword/.test(String(q.family||''));
-  const seenCategories=new Map(),seenLevels=new Map();
-  const candidates=[...groups].flatMap(([group,items])=>items.map(q=>({group,q})));
-  while(deck.length<count&&candidates.length){
-   const wantHand=handTaken<handTarget;
-   candidates.sort((a,b)=>(wantHand?Number(hand(b.q))-Number(hand(a.q)):0) || Number(fiddly(a.q))-Number(fiddly(b.q)) || Number(formula(a.q))-Number(formula(b.q)) ||
-    (seenCategories.get(a.group)||0)-(seenCategories.get(b.group)||0) ||
-    (seenLevels.get(a.q.difficulty)||0)-(seenLevels.get(b.q.difficulty)||0));
-   const {group,q}=candidates.shift();
-   deck.push(q);if(hand(q))handTaken++;
-   seenCategories.set(group,(seenCategories.get(group)||0)+1);
-   seenLevels.set(q.difficulty,(seenLevels.get(q.difficulty)||0)+1);
-  }
-  for(let i=deck.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+ // One card per family, and only cards that can actually be played.
+ const seenKeys=new Set(),groups=new Map(),pool=[];
+ for(const q of shuffled(bank.filter(eligible),rng)){
+  const key=q.family||normalizePointlessAnswer(q.question);
+  if(seenKeys.has(key)||q.answers?.length<5||new Set(q.answers.map(a=>a.id)).size!==q.answers.length)continue;
+  try{q.answers.forEach(a=>pointlessScore(q,a));}catch{continue;}
+  seenKeys.add(key);pool.push(q);groups.set(groupOf(q),(groups.get(groupOf(q))||0)+1);
  }
- if(deck.length<count)throw Error('Der er ikke nok Pointless-spørgsmål med de valgte emner. Vælg færre runder, en anden sværhedsgrad eller flere emner.');return deck;
+ // A question comes back only when every other one has been played, and then the oldest ones first.
+ const lastSeen=new Map(pointlessHistory.map((id,i)=>[id,i]));
+ const unseen=pool.filter(q=>!lastSeen.has(q.id)),seen=pool.filter(q=>lastSeen.has(q.id)).sort((x,y)=>lastSeen.get(x.id)-lastSeen.get(y.id));
+ const byId=new Map(bank.map(q=>[q.id,q])),recent=pointlessHistory.slice(-24).map(id=>byId.get(id)).filter(Boolean);
+ const recentSubjects=new Set(recent.map(subjectOf)),deck=[],names=new Map();
+ const answersOf=q=>{if(!names.has(q))names.set(q,new Set(q.answers.map(a=>a.id.includes(':')&&!q.closedSet?a.id:normalizePointlessAnswer(a.text))));return names.get(q);};
+ const alike=(x,y)=>{const p=answersOf(x),r=answersOf(y);let n=0;for(const v of p)if(r.has(v))n++;return n/(p.size+r.size-n);};
+ // Chance of being drawn. Small topics may not crowd out large ones, spelling puzzles are rare,
+ // and a topic already in this game (or a film played a moment ago) steps back.
+ const weight=q=>Math.pow(groups.get(groupOf(q)),-0.25)*(isFormula(q)?0.12:1)*Math.pow(0.2,deck.filter(d=>groupOf(d)===groupOf(q)).length)*Math.pow(0.6,deck.filter(d=>q.theme&&d.theme===q.theme).length)*(recentSubjects.has(subjectOf(q))?0.15:1);
+ function draw(from,strict){
+  let open=from.filter(q=>!deck.includes(q)&&(!strict||!deck.some(d=>subjectOf(d)===subjectOf(q))));
+  while(open.length){
+   const w=open.map(weight);let at=rng()*w.reduce((x,y)=>x+y,0),i=0;while(i<open.length-1&&(at-=w[i])>=0)i++;
+   const q=open[i];
+   if(!strict||(deck.every(d=>alike(q,d)<0.5)&&recent.slice(-12).every(d=>alike(q,d)<0.7))){deck.push(q);return true;}
+   open=open.filter(x=>x!==q);
+  }
+  return false;
+ }
+ const oldest=()=>{const left=seen.filter(q=>!deck.includes(q));return left.slice(0,Math.max(count,Math.ceil(left.length/3)));};
+ while(deck.length<count&&(draw(unseen,true)||draw(unseen,false)||draw(oldest(),true)||draw(oldest(),false))) {}
+ if(deck.length<count)throw Error('Der er ikke nok Pointless-spørgsmål med de valgte emner. Vælg færre runder, en anden sværhedsgrad eller flere emner.');
+ return shuffled(deck,rng);
 }
+function shuffled(items,rng){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const groupOf=q=>q.category==='Pixar'?'Disney':q.category;
+const subjectOf=q=>q.subjectGroup||q.factKey||q.id;
+const isFormula=q=>q.name_based===true||/bogstav|titel|årtier|årstal|udgivelsesår|filmår|klassikere|nyere film/.test(q.theme||'')||/:(pos|double|same|startend|lacks|both|endhas|startlen|pre)$|^numword/.test(String(q.family||''));
 export function makePointless({players,questions,pointlessRounds=6,questionSeconds=0,clock=0}){
  if(!players.length||players.length>4)throw Error('Vælg 1–4 spillere eller hold.');if(!questions.length)throw Error('Der mangler Pointless-spørgsmål.');
  const total=Math.min(Math.max(1,Math.min(12,Number(pointlessRounds)||6)),questions.length),seconds=Math.max(0,Math.min(300,Number(questionSeconds)||0));
